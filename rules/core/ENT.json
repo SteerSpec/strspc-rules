@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.18.0",
-    "timestamp": "2026-11-28T07:43:22Z",
-    "hash": "blake3:4808c913a7972d4126532c2be8e056ef5b379b5b593e5ed195ea23d04f8aa78d"
+    "version": "0.18.1",
+    "timestamp": "2026-11-28T23:15:04Z",
+    "hash": "blake3:f40f81a89a8dafcfb9113ce28e32eb0825ceb8df420818fb5f2664af8e94f779"
   },
   "rules": [
     {
@@ -288,10 +288,10 @@
       "id": "ENT-020/02",
       "rule_ref": "ENT-020",
       "type": "example",
-      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and Entity C inherits B. B adds a Rule S that overrides R. While S is in Draft, the effective rule sets of B and C both hold R. Once S is Published, both hold S and not R: C can then override S, and R is no longer a Rule that C inherits. The effective rule set of A holds R throughout.",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and Entity C inherits B. B adds a Rule S that overrides R. While S is in Draft, the effective rule sets of B and C both hold R. Once S is Published, both hold S and not R: R is no longer a Rule that C inherits, and C cannot override S, because S itself declares `overrides` (RUL-026). The effective rule set of A holds R throughout.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "ENT-011/01",

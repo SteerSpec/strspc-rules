@@ -79,8 +79,8 @@ Three of the issue's open questions are already answered by existing rules:
 
 - Names exactly one rule present in the child's inherited effective set: the parent's
   effective rule set after every ancestor's overrides have been applied. A rule that an
-  ancestor already replaced is not a valid target; to override it again, name the
-  ancestor's overriding rule instead. Same qualified /
+  Entity in the inheritance chain already replaced is not a valid target, and neither is
+  that Entity's overriding rule: an override has one layer (RUL-026). Same qualified /
   short form as NTE-007. *My call on the name:* `overrides`, not `supersedes`, because the
   lifecycle differs (no Retired obligation, parent untouched).
 - Semantics: in the child's effective set, the overriding rule replaces the target. Outside
