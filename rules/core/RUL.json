@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.20",
-    "timestamp": "2026-11-29T12:31:56Z",
-    "hash": "blake3:9d8f3ba3bac49e94d9465a82fbb59a0840e2b55480eb1e07a17ece314a0a44f8"
+    "version": "0.28.21",
+    "timestamp": "2026-11-29T12:39:56Z",
+    "hash": "blake3:ee2258277ea4cd399a3db3b4cb6874550424d2c9554cbfc91f6ce3e73bf782cf"
   },
   "rules": [
     {
@@ -267,7 +267,7 @@
       "id": "RUL-029",
       "revision": 0,
       "state": "D",
-      "body": "A citation of a Rule IS that Rule's identifier `<EUID>-NNN`, or its qualified form `<realm-id>:<EUID>-NNN`, written in a text and neither preceded by a letter, a digit or a colon nor followed by a letter or a digit.",
+      "body": "A citation of a Rule IS that Rule's identifier `<EUID>-NNN`, or its qualified form `<realm-id>:<EUID>-NNN`, written in a text and neither preceded by a letter, a digit, a colon or a dot nor followed by a letter or a digit.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
       "supersedes": null
