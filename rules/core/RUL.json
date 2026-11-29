@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.21",
-    "timestamp": "2026-11-29T12:39:56Z",
-    "hash": "blake3:ee2258277ea4cd399a3db3b4cb6874550424d2c9554cbfc91f6ce3e73bf782cf"
+    "version": "0.28.25",
+    "timestamp": "2026-11-29T13:47:52Z",
+    "hash": "blake3:8e37e242b1f95405235170dcfee3808d3582ecc7a476ba72e8c26a0136f0ba75"
   },
   "rules": [
     {
@@ -193,9 +193,9 @@
     },
     {
       "id": "RUL-021",
-      "revision": 1,
+      "revision": 2,
       "state": "D",
-      "body": "An overriding Rule in state Published MUST be evaluated and enforced as Implemented when the inherited Rule it replaces is Implemented.",
+      "body": "An overriding Rule in state Published MUST be evaluated and enforced as Implemented when the inherited Rule it replaces is Implemented and no Implemented Rule of its Entity replaces that inherited Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
       "supersedes": null
@@ -523,10 +523,10 @@
       "id": "RUL-021/01",
       "rule_ref": "RUL-021",
       "type": "clarification",
-      "content": "A Published Rule that overrides an Implemented Rule has no period in which it is published and not yet enforced: its violations count as those of an Implemented Rule from the change that publishes it. Where a consumer fails on Implemented Rules, that change fails as long as the governed code does not comply; keeping the Rule in Draft until it does avoids this. Enforcement as Implemented also starts, with no change to the overriding Rule, when a dependency bump brings in the inherited Rule as Implemented.",
+      "content": "A Published Rule that alone replaces an Implemented Rule has no period in which it is published and not yet enforced: its violations count as those of an Implemented Rule from the change that publishes it. Where a consumer fails on Implemented Rules, that change fails as long as the governed code does not comply; keeping the Rule in Draft until it does avoids this. Enforcement as Implemented also starts with no change to the overriding Rule: when a dependency bump brings in the inherited Rule as Implemented, and when an Implemented Rule of the same Entity that replaced the inherited Rule is Retired. It ends the same way: once the inherited Rule is no longer an Implemented Rule that the Entity inherits, the overriding Rule is enforced by its own state. An overriding Rule that has entered Implemented does not depend on the inherited Rule for its enforcement.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-25",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "RUL-024/01",
@@ -577,10 +577,10 @@
       "id": "RUL-026/01",
       "rule_ref": "RUL-026",
       "type": "rationale",
-      "content": "With one layer of override, no overriding Rule names another, so an override never rests on a second override, and its enforced state (RUL-024) follows the state of the inherited Rule alone. The limit can be lifted later without breaking a Realm that complies with it.",
+      "content": "With one layer of override, no overriding Rule names another, so an override never rests on a second override, and its enforced state (RUL-024) depends only on the inherited Rule and on the Rules of its own Entity. The limit can be lifted later without breaking a Realm that complies with it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-28",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "RUL-026/02",
@@ -623,6 +623,15 @@
       "rule_ref": "RUL-028",
       "type": "rationale",
       "content": "A Draft Rule is not inherited (ENT-009), so such an override would replace nothing, and it would be acknowledged against a text that may still change. The inheriting Entity waits until the Rule it wants to override is Published; inside one Realm tree both may be Published in the same change.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "RUL-021/02",
+      "rule_ref": "RUL-021",
+      "type": "example",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Rule S overrides R. While S is Published, S is enforced as Implemented. Once S is Implemented, B's Rule S2, which supersedes S and restates the override, is Published: S is enforced by its own state and S2 is not enforced as Implemented, so S2 has the usual period between Published and Implemented. Once S is Retired, S2 alone replaces R and is enforced as Implemented. If S and S2 are both Published, both are enforced as Implemented until S is Terminated (RULST-012) or enters Implemented.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
       "revision": 0

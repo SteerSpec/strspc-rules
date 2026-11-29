@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.44.0",
-    "timestamp": "2026-11-29T10:16:15Z",
-    "hash": "blake3:b3121fa76b3f6e68d986fdbd514d2205e84b9ad63577b09ab17b96884af6368a"
+    "version": "0.44.1",
+    "timestamp": "2026-11-29T13:47:52Z",
+    "hash": "blake3:659b052e5f28b5af92c5eb359d872166b5941f20301392b1707149d62ce0fad9"
   },
   "rules": [
     {
@@ -472,9 +472,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.18.0",
-        "timestamp": "2026-11-28T07:43:22Z",
-        "hash": "blake3:b347be1c92511492e92f6815e56fc9bbb1abf0f890b6f1a95c34a20b10c7591a"
+        "version": "0.18.1",
+        "timestamp": "2026-11-29T13:47:52Z",
+        "hash": "blake3:a918c51289543d790dc971763bc107b879c7f4b04d866281b0f2ce6c139db39d"
       },
       "rules": [
         {
@@ -888,10 +888,10 @@
           "id": "STDREF-012/02",
           "rule_ref": "STDREF-012",
           "type": "clarification",
-          "content": "The enforced state is that of RUL-024, so a Published Rule that overrides an Implemented Rule covers a clause through its own `standard` Notes. An override without such a Note does not cover or map the clause (STDREF-016); the clause is then lapsed only where no other Rule in the coverage rule set covers or maps it (STDREF-015).",
+          "content": "The enforced state is that of RUL-024, so a Published Rule enforced as Implemented covers a clause through its own `standard` Notes. An override without such a Note does not cover or map the clause (STDREF-016); the clause is then lapsed only where no other Rule in the coverage rule set covers or maps it (STDREF-015).",
           "added_by": "github:pleberre",
           "added_at": "2026-11-25",
-          "revision": 0
+          "revision": 1
         }
       ]
     },
