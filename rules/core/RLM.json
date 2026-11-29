@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.43.0",
-    "timestamp": "2026-11-28T07:43:23Z",
-    "hash": "blake3:8bbab3b6e0f911f5f054422c2fb282c49ec4f197e24354319271d42932ef9b54"
+    "version": "0.43.1",
+    "timestamp": "2026-11-29T08:25:29Z",
+    "hash": "blake3:173db7530a1819d2a39e5b7ef1c972be92821d7844b8707ce57a50a268f1d9ef"
   },
   "rules": [
     {
@@ -247,9 +247,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.23.0",
-        "timestamp": "2026-11-28T07:43:22Z",
-        "hash": "blake3:b605bca1193216bbba6a535b2c5a8ebe219f9556f940f68f6ec74f0758c91da7"
+        "version": "0.23.1",
+        "timestamp": "2026-11-29T08:25:29Z",
+        "hash": "blake3:93a7e3367bfc419367a503a14a4c0bde85b875b5c8f310c4f9fe9211458c4c1f"
       },
       "rules": [
         {
@@ -438,10 +438,10 @@
           "id": "RLMMNFST-012/01",
           "rule_ref": "RLMMNFST-012",
           "type": "clarification",
-          "content": "A sub-realm's manifest can hold Realm Notes too: no rule limits them to the top-level Realm, as RLM-022 does for language. An exclusion's ref names a Standard Reference of the same manifest (NTE-034), so a sub-realm that declares its own linked Standard Reference keeps that reference's exclusions in its own manifest.",
+          "content": "A sub-realm's manifest can hold Realm Notes too: no rule limits them to the top-level Realm. An exclusion's ref names a Standard Reference of the same manifest (NTE-034), so a sub-realm that declares its own linked Standard Reference keeps that reference's exclusions in its own manifest.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
-          "revision": 0
+          "revision": 1
         },
         {
           "id": "RLMMNFST-016/01",
