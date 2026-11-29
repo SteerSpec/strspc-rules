@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.25",
-    "timestamp": "2026-11-29T13:47:52Z",
-    "hash": "blake3:8e37e242b1f95405235170dcfee3808d3582ecc7a476ba72e8c26a0136f0ba75"
+    "version": "0.28.26",
+    "timestamp": "2026-11-29T13:52:50Z",
+    "hash": "blake3:a277c39df84132f1764dc128b31612ad5ba9f3867270c838f548bf918ace30b2"
   },
   "rules": [
     {
@@ -523,7 +523,7 @@
       "id": "RUL-021/01",
       "rule_ref": "RUL-021",
       "type": "clarification",
-      "content": "A Published Rule that alone replaces an Implemented Rule has no period in which it is published and not yet enforced: its violations count as those of an Implemented Rule from the change that publishes it. Where a consumer fails on Implemented Rules, that change fails as long as the governed code does not comply; keeping the Rule in Draft until it does avoids this. Enforcement as Implemented also starts with no change to the overriding Rule: when a dependency bump brings in the inherited Rule as Implemented, and when an Implemented Rule of the same Entity that replaced the inherited Rule is Retired. It ends the same way: once the inherited Rule is no longer an Implemented Rule that the Entity inherits, the overriding Rule is enforced by its own state. An overriding Rule that has entered Implemented does not depend on the inherited Rule for its enforcement.",
+      "content": "A Published Rule that replaces an Implemented Rule, while no Implemented Rule of its Entity also replaces that Rule, has no period in which it is published and not yet enforced: its violations count as those of an Implemented Rule from the change that publishes it. Where a consumer fails on Implemented Rules, that change fails as long as the governed code does not comply; keeping the Rule in Draft until it does avoids this. Enforcement as Implemented also starts with no change to the overriding Rule, when both conditions come to hold: a dependency bump brings in the inherited Rule as Implemented, or the last Implemented Rule of the same Entity that replaced the inherited Rule is Retired. It ends the same way, when either condition stops holding: the inherited Rule is no longer an Implemented Rule that the Entity inherits, or another Rule of the same Entity that replaces the inherited Rule enters Implemented. The overriding Rule is then enforced by its own state. An overriding Rule that has entered Implemented does not depend on the inherited Rule for its enforcement.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-25",
       "revision": 1
