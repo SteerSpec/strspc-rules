@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.8",
-    "timestamp": "2026-11-29T10:13:08Z",
-    "hash": "blake3:d77811357b92edb535cdd45e9199a6a3142ab39511589cfebbe9c78d877bda0b"
+    "version": "0.28.19",
+    "timestamp": "2026-11-29T11:07:16Z",
+    "hash": "blake3:da54348d41b63920c2b917ac5ea3c8423e45c00012cddb3a6ea016d317f412b5"
   },
   "rules": [
     {
@@ -202,9 +202,9 @@
     },
     {
       "id": "RUL-022",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "A Rule that overrides a Published or Implemented Rule MUST NOT enter state Published without a Note of type `override_ack` whose content is the Rule's current `revision`.",
+      "body": "A Rule in state Published or Implemented that declares `overrides` MUST hold a Note of type `override_ack` whose content is the Rule's `revision`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
       "supersedes": null
@@ -244,6 +244,42 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-28",
       "supersedes": null
+    },
+    {
+      "id": "RUL-027",
+      "revision": 0,
+      "state": "D",
+      "body": "HAS a `revision` that is 0 when the Rule is added and increments by one on each change to its body, `overrides`, `supersedes`, `clause` or `profiles`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-028",
+      "revision": 0,
+      "state": "D",
+      "body": "A Rule in state Published or Implemented MUST NOT declare `overrides` naming a Draft Rule.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-029",
+      "revision": 0,
+      "state": "D",
+      "body": "A citation of a Rule IS that Rule's identifier in the stored form `<EUID>-NNN`, with or without a `<realm-id>:` qualifier, written in a text and neither preceded nor followed by a letter or a digit.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-030",
+      "revision": 0,
+      "state": "D",
+      "body": "A range written as two identifiers of one Entity joined by `to` IS a citation of each Rule of that Entity from the first to the last.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -256,9 +292,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.23.0",
-        "timestamp": "2026-11-28T07:43:22Z",
-        "hash": "blake3:b90b00959e65266f7b927998e2dbb1ef1f31032b49015998232ae1f91bdc3748"
+        "version": "0.23.2",
+        "timestamp": "2026-11-29T11:07:16Z",
+        "hash": "blake3:46c6228449d1713031a14abd4aa8be8c4300ea1bb47c4a2db8e97e27f0d80d6d"
       },
       "rules": [
         {
@@ -371,9 +407,9 @@
         },
         {
           "id": "RULST-013",
-          "revision": 0,
+          "revision": 1,
           "state": "D",
-          "body": "A Rule MUST NOT enter Published while its body cites a Draft Rule of its own Realm tree.",
+          "body": "The body of a Rule in state Published or Implemented MUST NOT cite a Draft Rule of its own Realm tree.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-27",
           "supersedes": null
@@ -450,6 +486,15 @@
           "content": "A Rule of another Realm tree may cite a Draft Rule, as a tool may implement one. A dependency pinned to a release (RLMMNFST-003) keeps the cited text as it was at that release; a local path or a moving source does not, and the risk of Draft remains. The rule speaks of citations because they can be checked; a Rule that uses a term only a Draft Rule defines rests on it in the same way.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-27",
+          "revision": 0
+        },
+        {
+          "id": "RULST-013/03",
+          "rule_ref": "RULST-013",
+          "type": "clarification",
+          "content": "The condition holds for as long as the Rule is Published or Implemented, and is read on the result of a change. A change that publishes a Rule together with the Draft Rule its body cites meets it. A change that adds a Draft Rule whose identifier a Published body already cites breaks it. What counts as a citation is set by RUL-029 and RUL-030. An Abandoned, Retired or Terminated Rule may be cited, since its text no longer changes.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
           "revision": 0
         }
       ]
@@ -544,6 +589,42 @@
       "content": "Entity A owns a Rule R. Entity B inherits A, and B's Rule S overrides R. Entity C inherits B. A Rule of C cannot override S, because S declares `overrides`. Once S is Published it cannot override R either, because R is no longer in the effective rule set that C acquires from B (ENT-020). To change the override, B supersedes S.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-28",
+      "revision": 0
+    },
+    {
+      "id": "RUL-022/01",
+      "rule_ref": "RUL-022",
+      "type": "rationale",
+      "content": "The condition holds for as long as the Rule is Published or Implemented, whatever path it took to that state. The content is the revision (RUL-027) so that an acknowledgement given for an earlier body or an earlier target does not carry over: either change moves the revision. The text of the overridden Rule needs no pin, since a Published or Implemented Rule is immutable (RUL-007) and a Draft Rule cannot be the target (RUL-028).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "RUL-022/02",
+      "rule_ref": "RUL-022",
+      "type": "example",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Draft Rule S, at revision 0, declares `overrides: R`. A contributor adds to S an `override_ack` Note with content `0`. The body of S is then reworded, which moves its revision to 1: the Note no longer matches, and S cannot be Published until a second `override_ack` Note with content `1` is added. If R were still in Draft, S could not be Published at all (RUL-028).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "RUL-027/01",
+      "rule_ref": "RUL-027",
+      "type": "rationale",
+      "content": "The revision counts edits to the Rule itself. A Rule is immutable once it has left Draft (RUL-007), so its revision moves only in Draft. A change of `overrides` counts because an acknowledgement of an override names this revision (RUL-022).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "RUL-028/01",
+      "rule_ref": "RUL-028",
+      "type": "rationale",
+      "content": "A Draft Rule is not inherited (ENT-009), so such an override would replace nothing, and it would be acknowledged against a text that may still change. The inheriting Entity waits until the Rule it wants to override is Published; inside one Realm tree both may be Published in the same change.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
       "revision": 0
     }
   ]
