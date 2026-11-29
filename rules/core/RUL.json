@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.0",
-    "timestamp": "2026-11-28T07:43:23Z",
-    "hash": "blake3:d3248252ed72942fa57be2f0dda7706ec9aed2d4e0fd6e85b065b7a39c5d647f"
+    "version": "0.28.8",
+    "timestamp": "2026-11-29T10:13:08Z",
+    "hash": "blake3:d77811357b92edb535cdd45e9199a6a3142ab39511589cfebbe9c78d877bda0b"
   },
   "rules": [
     {
@@ -193,9 +193,9 @@
     },
     {
       "id": "RUL-021",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "An overriding Rule in state Published MUST be evaluated and enforced as Implemented when the inherited Rule it replaces is Implemented or is itself enforced as Implemented.",
+      "body": "An overriding Rule in state Published MUST be evaluated and enforced as Implemented when the inherited Rule it replaces is Implemented.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
       "supersedes": null
@@ -225,6 +225,24 @@
       "body": "The enforced state of a Rule IS Implemented when RUL-021 requires it to be enforced as Implemented, and its State otherwise.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-25",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-025",
+      "revision": 0,
+      "state": "D",
+      "body": "An overriding Rule in state Abandoned, Retired or Terminated MUST NOT replace the inherited Rule it overrides.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-28",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-026",
+      "revision": 0,
+      "state": "D",
+      "body": "An `overrides` declaration on a Rule that is not Abandoned, Retired or Terminated MUST NOT name a Rule that itself declares `overrides`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-28",
       "supersedes": null
     }
   ],
@@ -490,6 +508,42 @@
       "content": "A `clause` or `profiles` is fixed once its Rule leaves Draft (RUL-007), so such a Rule outside a Standard Realm is repaired by superseding it, and the superseded Rule keeps the field as history. A Draft Rule is abandoned and added again.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "revision": 0
+    },
+    {
+      "id": "RUL-025/01",
+      "rule_ref": "RUL-025",
+      "type": "rationale",
+      "content": "An override lasts while the overriding Rule is Published or Implemented (RUL-019). Once the overriding Rule leaves those states, the inherited Rule is in the inheriting Entity's effective rule set again (ENT-020), unless another Rule of that Entity replaces it, as a successor that restates the override does. An Abandoned Rule never left Draft, so it never replaced anything (RUL-018).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-28",
+      "revision": 0
+    },
+    {
+      "id": "RUL-025/02",
+      "rule_ref": "RUL-025",
+      "type": "example",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Rule S overrides R. If S is Retired with no successor, R is in B's effective rule set again. If B's Rule S2 supersedes S and restates the override, S and S2 both replace R once S2 is Published, and S2 alone does after S is Retired. If S2 supersedes S without `overrides`, S replaces R until S is Retired or Terminated; R is then in B's effective rule set again, beside S2.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-28",
+      "revision": 0
+    },
+    {
+      "id": "RUL-026/01",
+      "rule_ref": "RUL-026",
+      "type": "rationale",
+      "content": "With one layer of override, no overriding Rule names another, so an override never rests on a second override, and its enforced state (RUL-024) follows the state of the inherited Rule alone. The limit can be lifted later without breaking a Realm that complies with it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-28",
+      "revision": 0
+    },
+    {
+      "id": "RUL-026/02",
+      "rule_ref": "RUL-026",
+      "type": "example",
+      "content": "Entity A owns a Rule R. Entity B inherits A, and B's Rule S overrides R. Entity C inherits B. A Rule of C cannot override S, because S declares `overrides`. Once S is Published it cannot override R either, because R is no longer in the effective rule set that C acquires from B (ENT-020). To change the override, B supersedes S.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-28",
       "revision": 0
     }
   ]
