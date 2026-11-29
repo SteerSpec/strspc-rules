@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.7",
-    "timestamp": "2026-11-28T23:15:04Z",
-    "hash": "blake3:72a98aec2242a0a78618bad5142e5fd33fcee66265871d758ed531968af0b45a"
+    "version": "0.28.8",
+    "timestamp": "2026-11-29T10:13:08Z",
+    "hash": "blake3:d77811357b92edb535cdd45e9199a6a3142ab39511589cfebbe9c78d877bda0b"
   },
   "rules": [
     {
@@ -532,7 +532,7 @@
       "id": "RUL-026/01",
       "rule_ref": "RUL-026",
       "type": "rationale",
-      "content": "With one layer of override, no overriding Rule depends on another: when an overriding Rule is superseded or retired, no Rule of an inheriting Entity loses the Rule it overrides, and none changes its enforced state (RUL-024). The limit can be lifted later without breaking a Realm that complies with it.",
+      "content": "With one layer of override, no overriding Rule names another, so an override never rests on a second override, and its enforced state (RUL-024) follows the state of the inherited Rule alone. The limit can be lifted later without breaking a Realm that complies with it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-28",
       "revision": 0
