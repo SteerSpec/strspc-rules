@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.12.24",
-    "timestamp": "2026-11-26T20:06:21Z",
-    "hash": "blake3:0f623f98a2cc7062d4eac9527968a30b4cf1fecbe8db445592e9a1805e18a460"
+    "version": "0.12.30",
+    "timestamp": "2026-11-29T19:10:59Z",
+    "hash": "blake3:4b7b0f63bbe6e41a7d8dd40c86e9357ce10a910b05fb3d8417e0c19689a506a2"
   },
   "rules": [
     {
@@ -108,6 +108,24 @@
       "body": "MAY declare citation coverage as one or more coverage entries, each naming the Entities whose Rules a set of files has to cite.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
+      "supersedes": null
+    },
+    {
+      "id": "SPCFG-012",
+      "revision": 0,
+      "state": "D",
+      "body": "An absent `evaluate_on` IS equivalent to the state codes D, P and I.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "supersedes": null
+    },
+    {
+      "id": "SPCFG-013",
+      "revision": 0,
+      "state": "D",
+      "body": "Each state code of `fail_on` MUST be a state code of `evaluate_on`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
       "supersedes": null
     }
   ],
@@ -486,10 +504,10 @@
       "id": "SPCFG-009/01",
       "rule_ref": "SPCFG-009",
       "type": "clarification",
-      "content": "When absent, the evaluator receives rules in states Draft (D), Published (P) and Implemented (I). `evaluate_on` narrows which rules are evaluated; `fail_on` (SPCFGFAIL) decides which violations fail the run.",
+      "content": "`evaluate_on` narrows which rules are evaluated; `fail_on` (SPCFGFAIL) decides which violations fail the run. SPCFG-012 gives the list that applies when `evaluate_on` is absent. An empty array is not absent: it names no state, so no Rule is sent to the evaluator.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-18",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "SPCFG-001/02",
@@ -516,6 +534,33 @@
       "content": "A consumer that evaluates or fails only on Implemented Rules would otherwise skip a Published override together with the Implemented Rule it overrides, leaving neither enforced. The consumer still decides which states fail (SPCFG-008); the enforced state (RUL-024) only says which state such an override counts as.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-25",
+      "revision": 0
+    },
+    {
+      "id": "SPCFG-012/01",
+      "rule_ref": "SPCFG-012",
+      "type": "rationale",
+      "content": "SPCFG-013 needs a list to compare with when `evaluate_on` is absent. The codes are matched against the enforced state of a Rule (SPCFG-010), as declared ones are.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "SPCFG-013/01",
+      "rule_ref": "SPCFG-013",
+      "type": "rationale",
+      "content": "A violation is found only by evaluating a Rule, so a state in `fail_on` that is not in `evaluate_on` can never fail the run: the configuration would read as strict and block nothing. This Rule relates the two lists only. It does not require an evaluator to be configured (SPCFG-006), and a run with none evaluates no Rule whatever the lists say.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "SPCFG-013/02",
+      "rule_ref": "SPCFG-013",
+      "type": "example",
+      "content": "`fail_on: [I]` with no `evaluate_on` is valid, since the list that then applies holds I (SPCFG-012). `fail_on: [I]` with `evaluate_on: [D]` or `evaluate_on: []` is not. `fail_on: [R]` with no `evaluate_on` is not either; `evaluate_on: [D, P, I, R]` makes it valid. A configuration with no `fail_on` is valid with any `evaluate_on`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
       "revision": 0
     }
   ]
