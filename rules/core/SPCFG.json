@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.12.30",
-    "timestamp": "2026-11-29T19:10:59Z",
-    "hash": "blake3:4b7b0f63bbe6e41a7d8dd40c86e9357ce10a910b05fb3d8417e0c19689a506a2"
+    "version": "0.12.32",
+    "timestamp": "2026-11-29T19:21:02Z",
+    "hash": "blake3:3837c38bd5937b52819dca7f95d3f7b67282958a6b45b3ae196a41a83bc70d94"
   },
   "rules": [
     {
@@ -540,7 +540,7 @@
       "id": "SPCFG-012/01",
       "rule_ref": "SPCFG-012",
       "type": "rationale",
-      "content": "SPCFG-013 needs a list to compare with when `evaluate_on` is absent. The codes are matched against the enforced state of a Rule (SPCFG-010), as declared ones are.",
+      "content": "SPCFG-013 needs a list to compare with when `evaluate_on` is absent.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
       "revision": 0
@@ -549,7 +549,7 @@
       "id": "SPCFG-013/01",
       "rule_ref": "SPCFG-013",
       "type": "rationale",
-      "content": "A violation is found only by evaluating a Rule, so a state in `fail_on` that is not in `evaluate_on` can never fail the run: the configuration would read as strict and block nothing. This Rule relates the two lists only. It does not require an evaluator to be configured (SPCFG-006), and a run with none evaluates no Rule whatever the lists say.",
+      "content": "A violation is found only by evaluating a Rule, so no violation of a Rule whose state is in `fail_on` and not in `evaluate_on` can fail the run: the configuration would read as strict for that state and block nothing in it. Checks that need no evaluator are not affected. This Rule relates the two lists only. It does not require an evaluator to be configured (SPCFG-006), and a run with none evaluates no Rule whatever the lists say.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
       "revision": 0
