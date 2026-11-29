@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.50.0",
-    "timestamp": "2026-11-28T07:43:23Z",
-    "hash": "blake3:5f96d7180f0f274b7131e1bc88a3bff4864808952ca6c158fb7f45ea68f5eaff"
+    "version": "0.50.3",
+    "timestamp": "2026-11-29T08:25:29Z",
+    "hash": "blake3:5e97248fdef1511bc879a7e4128571428e7f792bcf371485e13d3245e5c90ff7"
   },
   "rules": [
     {
@@ -406,6 +406,15 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
       "supersedes": null
+    },
+    {
+      "id": "NTE-045",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note on a Rule in state Published or Implemented MUST NOT cite a Draft Rule of its own Realm tree.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "supersedes": null
     }
   ],
   "notes": [
@@ -539,9 +548,18 @@
       "id": "NTE-010/01",
       "rule_ref": "NTE-010",
       "type": "clarification",
-      "content": "For these types, `added_by` is attribution, and a rewrite of contributor identifiers may change it. An `override_ack` Note differs (NTE-044).",
+      "content": "For these types, `added_by` is attribution, and a rewrite of contributor identifiers may change it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "revision": 1
+    },
+    {
+      "id": "NTE-045/01",
+      "rule_ref": "NTE-045",
+      "type": "rationale",
+      "content": "Published and Implemented text is final (RUL-007), and a Note that explains it by citing a Draft Rule rests on text that may still change. RULST-013 holds a Rule's body to this; this Rule holds its Notes to it. A Note on a Draft Rule may cite a Draft Rule, since both can still be revised before either is Published.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
       "revision": 0
     }
   ]
