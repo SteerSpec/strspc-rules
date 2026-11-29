@@ -158,6 +158,8 @@ itself. Together these keep exactly one transcription of each rule live at any t
   all 503 of its rules start "Verify that…", and 138 hold "e.g." or "such as".
 - The rules are Published once the transcription is checked. They never enter Implemented
   (STDRLM-010), and tools never evaluate them against code (STDRLM-011).
+  For the same reason they override nothing (STDRLM-022): an override would replace an enforced rule
+  with one that is never evaluated.
 - **Generated.** A script reads the publisher's machine-readable release and runs
   `strspc entity add` and `strspc rule add`, so hashes stay valid and no rule JSON is written by hand.
 - **Transcription fixes.** A fix supersedes the rule within its section entity (RUL-014, RUL-012) and

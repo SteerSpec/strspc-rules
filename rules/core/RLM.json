@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.44.1",
-    "timestamp": "2026-11-29T13:47:52Z",
-    "hash": "blake3:659b052e5f28b5af92c5eb359d872166b5941f20301392b1707149d62ce0fad9"
+    "version": "0.44.4",
+    "timestamp": "2026-11-29T15:00:18Z",
+    "hash": "blake3:f2bdaa84cc92807bc7472b2577b95b4df243511228586af9a62b05cc42e4e320"
   },
   "rules": [
     {
@@ -904,9 +904,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.20.0",
-        "timestamp": "2026-11-28T07:43:22Z",
-        "hash": "blake3:5c65e2511cbe1f241d46321fda2ecbaa5dccd3e657d4f36d62386ec8d4e70874"
+        "version": "0.20.3",
+        "timestamp": "2026-11-29T15:00:18Z",
+        "hash": "blake3:86244a4af05ad160ddf2b480c8b4287df7741f8a8233bb76315afcc1652d1cba"
       },
       "rules": [
         {
@@ -1097,6 +1097,15 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-09",
           "supersedes": null
+        },
+        {
+          "id": "STDRLM-022",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule of a Standard Realm that is not Abandoned, Retired or Terminated MUST NOT declare `overrides`.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "supersedes": null
         }
       ],
       "sub_entities": [
@@ -1207,6 +1216,24 @@
           "content": "ASVS writes its requirements as \"Verify that …\", with no RFC 2119 Key Word.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-09",
+          "revision": 0
+        },
+        {
+          "id": "STDRLM-022/01",
+          "rule_ref": "STDRLM-022",
+          "type": "rationale",
+          "content": "A Standard Realm transcribes a standard, and its Rules are never evaluated against code. A Rule of a Standard Realm that overrode an Implemented Rule would replace it, for every Entity that inherits it from there, with a Rule that nothing evaluates. The limit can be lifted later without breaking a Standard Realm that complies with it.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "revision": 0
+        },
+        {
+          "id": "STDRLM-022/02",
+          "rule_ref": "STDRLM-022",
+          "type": "example",
+          "content": "Entity A of a code Realm owns an Implemented Rule R. Entity E of a Standard Realm inherits A. No Rule of E may declare `overrides` naming R. Entity C of a code Realm that inherits E therefore still has R in its effective rule set, and R is evaluated on C's code.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
           "revision": 0
         }
       ]
