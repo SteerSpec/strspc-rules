@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.43.1",
-    "timestamp": "2026-11-29T08:25:29Z",
-    "hash": "blake3:173db7530a1819d2a39e5b7ef1c972be92821d7844b8707ce57a50a268f1d9ef"
+    "version": "0.44.0",
+    "timestamp": "2026-11-29T10:16:15Z",
+    "hash": "blake3:b3121fa76b3f6e68d986fdbd514d2205e84b9ad63577b09ab17b96884af6368a"
   },
   "rules": [
     {
@@ -140,7 +140,7 @@
     {
       "id": "RLM-015",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A sub-realm MUST inherit its parent Realm's Rule Identifier Format.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-28",
