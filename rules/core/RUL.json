@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.26",
-    "timestamp": "2026-11-29T13:52:50Z",
-    "hash": "blake3:a277c39df84132f1764dc128b31612ad5ba9f3867270c838f548bf918ace30b2"
+    "version": "0.28.27",
+    "timestamp": "2026-11-29T14:01:09Z",
+    "hash": "blake3:ece361b62f5190b7ea02973decd5abecc78b1c0f9914f9c31a2ae9efe1127645"
   },
   "rules": [
     {
@@ -631,7 +631,7 @@
       "id": "RUL-021/02",
       "rule_ref": "RUL-021",
       "type": "example",
-      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Rule S overrides R. While S is Published, S is enforced as Implemented. Once S is Implemented, B's Rule S2, which supersedes S and restates the override, is Published: S is enforced by its own state and S2 is not enforced as Implemented, so S2 has the usual period between Published and Implemented. Once S is Retired, S2 alone replaces R and is enforced as Implemented. If S and S2 are both Published, both are enforced as Implemented until S is Terminated (RULST-012) or enters Implemented.",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Rule S overrides R. While S is Published, S is enforced as Implemented. Once S is Implemented, B's Rule S2, which supersedes S and restates the override, is Published: S is enforced by its own state and S2 is not enforced as Implemented, so S2 has the usual period between Published and Implemented. Once S is Retired, S2 alone replaces R and is enforced as Implemented. If S and S2 are both Published, both are enforced as Implemented until one of them enters Implemented, after which the other is enforced by its own state, or until S is Terminated (RULST-012), after which S2 alone is enforced as Implemented.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
       "revision": 0
