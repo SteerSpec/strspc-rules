@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.44.16",
-    "timestamp": "2026-11-29T21:22:14Z",
-    "hash": "blake3:f05f73e1a14a8f28984ceba032e55fc7e9d1edb56ddfc2db0015c58fae92e888"
+    "version": "0.44.17",
+    "timestamp": "2026-11-29T21:28:27Z",
+    "hash": "blake3:deabf60aa2a10826b3b3be88d8c7db75800e747efff5b53f501f8a26a3d974be"
   },
   "rules": [
     {
@@ -472,9 +472,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.18.13",
-        "timestamp": "2026-11-29T21:22:14Z",
-        "hash": "blake3:0eacc5d340b7462ba72ad800c56137f2a9e958df603bec1917e3ec154f20027a"
+        "version": "0.18.14",
+        "timestamp": "2026-11-29T21:28:27Z",
+        "hash": "blake3:52d597d1e177f9e370a35f89ed2fc956c863ba8a0fe81dbc73d044a0128f2c56"
       },
       "rules": [
         {
@@ -924,7 +924,7 @@
           "id": "STDREF-012/03",
           "rule_ref": "STDREF-012",
           "type": "clarification",
-          "content": "Covered says that the Realm maps the clause to a Rule it enforces. It does not say that the Rule requires what the clause requires: a mapping is the Realm's own claim (NTE-013, STDREF-005). What is checked is that the clause is in a linked clause list (STDREF-021) and that the Rule's enforced state is Implemented.",
+          "content": "Covered says that the Realm maps the clause to a Rule it enforces. It does not say that the Rule requires what the clause requires: a mapping is the Realm's own claim (NTE-013, STDREF-005). What is checked is that the Rule's enforced state is Implemented and, when the Standard Reference has a `realm`, that the clause is in the clause list of that Realm (STDREF-021).",
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
           "revision": 0
