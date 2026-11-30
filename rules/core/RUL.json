@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.46",
-    "timestamp": "2026-11-30T14:45:52Z",
-    "hash": "blake3:37c185fa86575aeff1cd8387b07eaec17d69c04ef9dbca31e1053d0c1c4022c6"
+    "version": "0.28.48",
+    "timestamp": "2026-11-30T14:58:41Z",
+    "hash": "blake3:a06ad925606faf9a83c678a2d6d3fee694ca6a0dcc6ce4ebd2a8e717952a6088"
   },
   "rules": [
     {
@@ -319,9 +319,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.23.8",
-        "timestamp": "2026-11-30T14:45:51Z",
-        "hash": "blake3:1e0dbbec9558334acf9fe825ae2aad1e460e4b83de8e5143665f5ce290b3f5e9"
+        "version": "0.23.10",
+        "timestamp": "2026-11-30T14:58:41Z",
+        "hash": "blake3:4b67f60279ccd159b88b38805fc44c84bf15a1626e4259ece4764bd4ba4d5507"
       },
       "rules": [
         {
@@ -546,7 +546,7 @@
           "id": "RULST-014/01",
           "rule_ref": "RULST-014",
           "type": "rationale",
-          "content": "A Published Rule is not yet enforced, so once a Rule that supersedes it is Published nothing is lost by ending it, and keeping both would leave two final texts for one requirement. RULST-012 allows the Rule to enter Terminated in that change; this Rule requires it. When several Rules name the same Rule, the first of them to be Published ends it.",
+          "content": "Keeping a Rule Published beside a Published Rule that supersedes it would leave two final texts for one requirement. The Rule usually enters Terminated in that change, which RULST-012 allows; it may enter Implemented instead, and may then stay Implemented until the Rules that supersede it are Implemented. When several Rules name the same Rule, this applies from the first of them to be Published.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
           "revision": 0
@@ -564,7 +564,7 @@
           "id": "RULST-015/01",
           "rule_ref": "RULST-015",
           "type": "rationale",
-          "content": "An Implemented Rule stays enforced while a Rule that supersedes it is Published, so that publishing a new text never leaves the requirement unenforced. Once every such Rule is Implemented, the old text has nothing left to enforce and is Retired (RULST-010). A Rule that is split into several stays Implemented until the last of them is Implemented.",
+          "content": "An Implemented Rule may stay Implemented while a Rule that supersedes it is Draft or Published, so that publishing a new text need not leave the requirement unenforced. Once every such Rule is Implemented, the old text has nothing left to enforce and is Retired (RULST-010). A Rule that is split into several may stay Implemented until the last of them is Implemented; one that is Abandoned is not waited for.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
           "revision": 0
