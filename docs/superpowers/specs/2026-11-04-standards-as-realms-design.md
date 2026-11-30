@@ -261,7 +261,7 @@ The Standard Reference gains two optional fields:
 
   The kinds are `moved`, `modified`, `split`, `merged`, `covered_by` and `deleted` (STDCWK-004). They
   come from OWASP's YAML, which combines them: of the 278 entries of its mapping from 4.0.3 to 5.0.0,
-  125 carry two or three tags, such as `MODIFIED, MOVED TO …, SPLIT TO …`. How combined tags reduce to
+  131 carry two or three tags, such as `MODIFIED, MOVED TO …, SPLIT TO …`. How combined tags reduce to
   one kind isn't decided.
   - Every kind but `deleted` lists targets from the realm's clause list (STDCWK-005).
   - A `deleted` entry has a `reason` and no targets (STDCWK-006, STDCWK-009). OWASP's
