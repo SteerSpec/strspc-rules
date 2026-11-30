@@ -248,8 +248,10 @@ The Standard Reference gains two optional fields:
 
 - **One realm per edition:** `…owasp.asvs.v4` and `…owasp.asvs.v5`. The realm `version` tracks
   transcription fixes. The edition is the Standard Reference `version`.
-- A newer edition's realm may ship `_crosswalk/<previous-edition>.json` (STDCWK-002). For each old
-  clause it gives a kind and its targets:
+- A newer edition's realm may ship a crosswalk as a `.json` file of its `_crosswalk` directory
+  (STDCWK-002). The file name is free, since an edition such as `ISO 27001:2022` is no file name. The
+  `from` field names the previous edition, and a realm holds at most one crosswalk per `from`
+  (STDCWK-008). For each old clause it gives a kind and its targets:
 
   ```json
   { "from": "4.0.3", "entries": [
@@ -257,10 +259,20 @@ The Standard Reference gains two optional fields:
       { "clause": "1.1.1", "kind": "deleted", "reason": "not in scope" } ] }
   ```
 
-  The kinds are `moved`, `modified`, `split`, `merged`, `covered_by` and `deleted`, as in OWASP's YAML
-  (STDCWK-004). Every kind but `deleted` lists targets from the realm's clause list (STDCWK-005), and an
-  old clause appears in at most one entry (STDCWK-007). The rules define the format. No JSON Schema
-  ships for it yet.
+  The kinds are `moved`, `modified`, `split`, `merged`, `covered_by` and `deleted` (STDCWK-004). They
+  come from OWASP's YAML, which combines them: of the 278 entries of its mapping from 4.0.3 to 5.0.0,
+  125 carry two or three tags, such as `MODIFIED, MOVED TO …, SPLIT TO …`. How combined tags reduce to
+  one kind isn't decided.
+  - Every kind but `deleted` lists targets from the realm's clause list (STDCWK-005).
+  - A `deleted` entry has a `reason` and no targets (STDCWK-006, STDCWK-009). OWASP's
+    `DELETED, MERGED TO …` and `DELETED, COVERED BY …` are `merged` and `covered_by`.
+  - An old clause appears in at most one entry (STDCWK-007). One that no entry names isn't read as
+    `deleted` (STDCWK-010): OWASP's mapping names 278 of the 286 clauses of 4.0.3.
+  - A crosswalk gives no coverage: it isn't read in deciding whether a clause is covered, mapped,
+    lapsed, unmapped or excluded (STDCWK-011).
+
+  The rules define the format. No JSON Schema ships for it yet. What a crosswalk does when two editions
+  are compared isn't set by a rule yet; the contract below is the intent.
 - **Contract for strspc-manager:**
   - A `migrate` operation proposes new `standard` notes for a project's old mappings.
   - `coverage.Compare` (#269) classifies an edition upgrade from the crosswalk:
@@ -304,6 +316,8 @@ The Standard Reference gains two optional fields:
   (NTE-035).
 - A crosswalk entry's `clause` isn't in the previous edition, a target isn't in this one, or an old
   clause appears twice (STDCWK-005, STDCWK-007).
+- A `deleted` crosswalk entry has no `reason`, or has a `to` (STDCWK-006, STDCWK-009).
+- Two crosswalks of one realm have the same `from` (STDCWK-008).
 - The manifest `hash` doesn't match (RLMMNFST-013).
 
 ## What this repo ships

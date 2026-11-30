@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.12.32",
-    "timestamp": "2026-11-29T19:21:02Z",
-    "hash": "blake3:3837c38bd5937b52819dca7f95d3f7b67282958a6b45b3ae196a41a83bc70d94"
+    "version": "0.12.44",
+    "timestamp": "2026-11-30T11:56:03Z",
+    "hash": "blake3:9aff320067a8c94af9e2302145d4ba3ade0da6f3a8387c51f23d49cbc20f4467"
   },
   "rules": [
     {
@@ -372,9 +372,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.1.12",
-        "timestamp": "2026-11-26T19:38:55Z",
-        "hash": "blake3:f58819e5900974d8a0edd7c5034a7faa48b5731377a867d1033b739b1ff35257"
+        "version": "0.1.24",
+        "timestamp": "2026-11-30T11:56:03Z",
+        "hash": "blake3:68b024dc8f8f4440c8229489c77553d97f1c50b78508b852a3e815f4eff93c12"
       },
       "rules": [
         {
@@ -406,20 +406,47 @@
         },
         {
           "id": "SPCFGCOV-004",
-          "revision": 0,
+          "revision": 1,
           "state": "D",
-          "body": "MAY have a `states` property holding an array of rule lifecycle state codes.",
+          "body": "MAY have a `states` property holding an array of at least one rule lifecycle state code.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-26",
           "supersedes": null
         },
         {
           "id": "SPCFGCOV-005",
-          "revision": 0,
+          "revision": 1,
           "state": "D",
-          "body": "Each Rule of an Entity in `entities` whose state `states` names MUST be cited in at least one file that a pattern in `files` matches.",
+          "body": "Each Rule in a state that `states` names, owned by an Entity in `entities` or by an Entity it contains at any depth, MUST be cited in at least one file that a pattern in `files` matches.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-26",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGCOV-006",
+          "revision": 0,
+          "state": "D",
+          "body": "An absent `states` IS equivalent to the state codes D, P and I.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGCOV-007",
+          "revision": 0,
+          "state": "D",
+          "body": "A citation in an Entity file or a Realm manifest MUST NOT count toward a coverage entry.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGCOV-008",
+          "revision": 0,
+          "state": "D",
+          "body": "Each Entity Unique Identifier in `entities` MUST name an Entity of a local Realm that is a rule source (SPCFG-005), or of one of its sub-realms.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
           "supersedes": null
         }
       ],
@@ -446,10 +473,10 @@
           "id": "SPCFGCOV-004/01",
           "rule_ref": "SPCFGCOV-004",
           "type": "clarification",
-          "content": "An absent `states` is read as Draft (D), Published (P) and Implemented (I), so that a Realm whose Rules are all Draft is checked too.",
+          "content": "SPCFGCOV-006 gives the list that applies when `states` is absent. An empty array is not absent and is not valid: it would name no state and ask for no citation.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-26",
-          "revision": 0
+          "revision": 1
         },
         {
           "id": "SPCFGCOV-005/01",
@@ -458,6 +485,51 @@
           "content": "Prompts, agent instructions and documents often list rule identifiers by hand. When a Rule is added, such a list goes stale and nothing fails. A coverage entry turns the missing citation into a finding.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-26",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGCOV-005/02",
+          "rule_ref": "SPCFGCOV-005",
+          "type": "clarification",
+          "content": "What counts as a citation is set by RUL-029 and RUL-030. A Rule that the Entity inherits is owned by another Entity (ENT-009) and is not counted. A coverage entry checks that a citation exists, not what the file says about the Rule: a generated list of identifiers meets it.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGCOV-005/03",
+          "rule_ref": "SPCFGCOV-005",
+          "type": "example",
+          "content": "Entity ORD contains Entity ORDLINE and inherits Entity DOC. With `entities: [ORD]`, ORD-001 and ORDLINE-001 have to be cited, and DOC-001 does not.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGCOV-006/01",
+          "rule_ref": "SPCFGCOV-006",
+          "type": "rationale",
+          "content": "The default includes Draft so that a Realm whose Rules are all Draft is checked too. Abandoned, Retired and Terminated Rules are left out by default; an entry that wants them names them.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGCOV-007/01",
+          "rule_ref": "SPCFGCOV-007",
+          "type": "rationale",
+          "content": "An Entity file holds the identifier of each of its Rules as the Rule's `id`, and that is a citation under RUL-029. A pattern that matches the rule directory would have every Rule cited by its own definition.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGCOV-008/01",
+          "rule_ref": "SPCFGCOV-008",
+          "type": "rationale",
+          "content": "An identifier that names no Entity would ask for nothing, so a mistyped entry would pass unseen. A local Realm is one the project holds in its own files (SPCFG-005), as against a dependency; it is not the `scope` value `local` of a rule source (SPCFGSRC-003). Rules of a dependency are not counted: the project doesn't choose when they are added.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
           "revision": 0
         }
       ]
