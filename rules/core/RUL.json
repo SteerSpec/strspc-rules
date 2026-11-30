@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.31",
-    "timestamp": "2026-11-29T19:21:30Z",
-    "hash": "blake3:9c316f08c6784f68d5b4fe89522ad95b492203a030674443cf29ab1f5daa5a10"
+    "version": "0.28.46",
+    "timestamp": "2026-11-30T14:45:52Z",
+    "hash": "blake3:37c185fa86575aeff1cd8387b07eaec17d69c04ef9dbca31e1053d0c1c4022c6"
   },
   "rules": [
     {
@@ -289,6 +289,24 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
       "supersedes": null
+    },
+    {
+      "id": "RUL-032",
+      "revision": 0,
+      "state": "D",
+      "body": "A Rule IS superseded when a Published, Implemented, Retired or Terminated Rule names it in `supersedes`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-033",
+      "revision": 0,
+      "state": "D",
+      "body": "The `supersedes` of a Rule MUST NOT name a Draft or Abandoned Rule.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -301,9 +319,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.23.2",
-        "timestamp": "2026-11-29T11:07:16Z",
-        "hash": "blake3:46c6228449d1713031a14abd4aa8be8c4300ea1bb47c4a2db8e97e27f0d80d6d"
+        "version": "0.23.8",
+        "timestamp": "2026-11-30T14:45:51Z",
+        "hash": "blake3:1e0dbbec9558334acf9fe825ae2aad1e460e4b83de8e5143665f5ce290b3f5e9"
       },
       "rules": [
         {
@@ -422,6 +440,24 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-27",
           "supersedes": null
+        },
+        {
+          "id": "RULST-014",
+          "revision": 0,
+          "state": "D",
+          "body": "A superseded Rule MUST NOT be Published.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
+        },
+        {
+          "id": "RULST-015",
+          "revision": 0,
+          "state": "D",
+          "body": "A superseded Rule MUST NOT be Implemented when each Rule that names it in `supersedes` is Implemented or Abandoned.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -505,6 +541,42 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
           "revision": 0
+        },
+        {
+          "id": "RULST-014/01",
+          "rule_ref": "RULST-014",
+          "type": "rationale",
+          "content": "A Published Rule is not yet enforced, so once a Rule that supersedes it is Published nothing is lost by ending it, and keeping both would leave two final texts for one requirement. RULST-012 allows the Rule to enter Terminated in that change; this Rule requires it. When several Rules name the same Rule, the first of them to be Published ends it.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-014/02",
+          "rule_ref": "RULST-014",
+          "type": "example",
+          "content": "Entity ORD owns a Published Rule ORD-004. ORD-007, a Draft Rule of ORD, names ORD-004 in `supersedes`. The change that makes ORD-007 Published also makes ORD-004 Terminated.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-015/01",
+          "rule_ref": "RULST-015",
+          "type": "rationale",
+          "content": "An Implemented Rule stays enforced while a Rule that supersedes it is Published, so that publishing a new text never leaves the requirement unenforced. Once every such Rule is Implemented, the old text has nothing left to enforce and is Retired (RULST-010). A Rule that is split into several stays Implemented until the last of them is Implemented.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-015/02",
+          "rule_ref": "RULST-015",
+          "type": "example",
+          "content": "Entity ORD owns an Implemented Rule ORD-004 that holds two requirements. ORD-007 and ORD-008, two Rules of ORD, each name ORD-004 in `supersedes` and hold one of them. While ORD-007 is Implemented and ORD-008 is Published, ORD-004 stays Implemented. The change that makes ORD-008 Implemented also makes ORD-004 Retired.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
         }
       ]
     }
@@ -577,10 +649,10 @@
       "id": "RUL-025/02",
       "rule_ref": "RUL-025",
       "type": "example",
-      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Rule S overrides R. If S is Retired with no successor, R is in B's effective rule set again. If B's Rule S2 supersedes S and restates the override, S and S2 both replace R once S2 is Published, and S2 alone does after S is Retired. If S2 supersedes S without `overrides`, S replaces R until S is Retired or Terminated; R is then in B's effective rule set again, beside S2.",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Implemented Rule S overrides R. If S is Retired with no successor, R is in B's effective rule set again. If B's Rule S2 supersedes S and restates the override, S and S2 both replace R once S2 is Published, and S2 alone does after S is Retired. If S2 supersedes S without `overrides`, S replaces R until S is Retired or Terminated; R is then in B's effective rule set again, beside S2.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-28",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "RUL-026/01",
@@ -640,10 +712,10 @@
       "id": "RUL-021/02",
       "rule_ref": "RUL-021",
       "type": "example",
-      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Rule S overrides R. While S is Published, S is enforced as Implemented. Once S is Implemented, B's Rule S2, which supersedes S and restates the override, is Published: S is enforced by its own state and S2 is not enforced as Implemented, so S2 has the usual period between Published and Implemented. Once S is Retired, S2 alone replaces R and is enforced as Implemented. If S and S2 are both Published, both are enforced as Implemented until one of them enters Implemented, after which the other is enforced by its own state, or until S is Terminated (RULST-012), after which S2 alone is enforced as Implemented.",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Rule S overrides R. While S is Published, S is enforced as Implemented. Once S is Implemented, B's Rule S2, which supersedes S and restates the override, is Published: S is enforced by its own state and S2 is not enforced as Implemented, so S2 has the usual period between Published and Implemented. Once S is Retired, S2 alone replaces R and is enforced as Implemented. If S is still Published when S2 is Published, S enters Terminated in that change (RULST-014), and S2 alone replaces R and is enforced as Implemented.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "RUL-031/01",
@@ -670,6 +742,51 @@
       "content": "Leaving Draft covers entering Published and entering Abandoned. A Rule added in a state other than Draft is not a case of this Rule: Draft is the initial state (RULST-003).",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "RUL-032/01",
+      "rule_ref": "RUL-032",
+      "type": "rationale",
+      "content": "A Draft Rule may still change or be abandoned, so naming a Rule in `supersedes` has no effect before the naming Rule is Published. The status then stays, since a Rule never returns to Draft (RULST-002) and only a Draft Rule can be Abandoned (RULST-004).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-032/02",
+      "rule_ref": "RUL-032",
+      "type": "clarification",
+      "content": "Other Rules say that a Rule supersedes another for the declaration itself, whatever the state of the Rule that makes it. Superseded is the status of the Rule named, and it starts when the Rule that makes the declaration is Published.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-032/03",
+      "rule_ref": "RUL-032",
+      "type": "example",
+      "content": "Entity ORD owns an Implemented Rule ORD-004. ORD-007, a Draft Rule of ORD, names ORD-004 in `supersedes`: ORD-004 is not superseded. Once ORD-007 is Published, ORD-004 is superseded, and it stays so when ORD-007 is later Implemented or Retired. Had ORD-007 been Abandoned instead, ORD-004 would never have been superseded.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-033/01",
+      "rule_ref": "RUL-033",
+      "type": "rationale",
+      "content": "A Draft Rule is changed by editing it, and an Abandoned Rule never had a final text, so neither has a text for another Rule to come after. A Retired or Terminated Rule may be named: the declaration stays on a Rule after the Rule it names has retired, and it records which Rule a new one comes after.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-033/02",
+      "rule_ref": "RUL-033",
+      "type": "example",
+      "content": "Entity ORD owns a Draft Rule ORD-004. A Rule ORD-007 that names ORD-004 in `supersedes` does not comply: ORD-004 can still be edited. Once ORD-004 is Published, ORD-007 can name it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
       "revision": 0
     }
   ]

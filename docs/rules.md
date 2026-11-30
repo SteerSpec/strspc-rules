@@ -90,4 +90,9 @@ flowchart LR
 A Published rule can also go straight to Terminated once a rule that supersedes it has reached Published.
 `RULST-012` states that transition, and `strspc diff` accepts it.
 
+Two Draft rules make the hand-over to a successor a requirement.
+A Published rule is Terminated in the change that publishes a rule superseding it (`RULST-014`).
+An Implemented rule stays enforced while its successor is Published.
+It is Retired in the change that makes every rule superseding it Implemented (`RULST-015`).
+
 Rule text is immutable once a rule leaves Draft. CI fails only on Implemented rules (`fail_on: [I]`).
