@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.71",
-    "timestamp": "2026-11-30T16:22:24Z",
-    "hash": "blake3:5d64ece7b9e7b6543b215a1047e652dfbcc2d6e2ec7b310983e0f3a1b2fc9cff"
+    "version": "0.28.73",
+    "timestamp": "2026-11-30T16:27:39Z",
+    "hash": "blake3:aac25e8d8cf11cd6217759f5e45ce7d21ec39256a7e526377c2db0bbf49d3849"
   },
   "rules": [
     {
@@ -346,9 +346,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.23.21",
-        "timestamp": "2026-11-30T16:22:24Z",
-        "hash": "blake3:a5033c5f0e9ddd6147440da7ef99719fe7a0d6c29f954c0afc8fb9af6df62e55"
+        "version": "0.23.23",
+        "timestamp": "2026-11-30T16:27:39Z",
+        "hash": "blake3:d7867c62493d08c1ee8712fa0bf03be83e1637d7e08fae170fa710cea1e113b4"
       },
       "rules": [
         {
@@ -672,10 +672,10 @@
           "id": "RULST-018/01",
           "rule_ref": "RULST-018",
           "type": "rationale",
-          "content": "A Rule passes through Published first, so the step that makes its text final and the step that records that the code complies (RULST-009) stay apart. A Retired or Terminated Rule cannot be made Implemented again: a new Rule is added instead.",
+          "content": "A Rule passes through Published first, so making its text final and recording that the code complies (RULST-009) are two steps. A Retired or Terminated Rule cannot be made Implemented again: a new Rule is added instead.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
-          "revision": 0
+          "revision": 1
         },
         {
           "id": "RULST-019/01",
@@ -700,6 +700,15 @@
           "rule_ref": "RULST-020",
           "type": "example",
           "content": "Entity ORD owns a Published Rule ORD-004 and an Implemented Rule ORD-005. ORD-007, a Published Rule of ORD, names ORD-004 in `supersedes`: ORD-004 can enter Terminated. ORD-005 reaches Terminated only after it has been Retired. ORD-006, a Published Rule of ORD that no Rule supersedes, cannot enter Terminated: it ends by being superseded, or by becoming Implemented and then Retired.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-020/03",
+          "rule_ref": "RULST-020",
+          "type": "clarification",
+          "content": "Whether the Rule is superseded is read on the result of the change: a Published Rule may enter Terminated in the change that makes a Rule that supersedes it Published.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
           "revision": 0
