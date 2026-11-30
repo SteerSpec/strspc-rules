@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.51",
-    "timestamp": "2026-11-30T15:03:00Z",
-    "hash": "blake3:7f9ab79eb340f5eefa34af5decb1bdc873cc6d3ed686a462a1ad218a43027658"
+    "version": "0.28.53",
+    "timestamp": "2026-11-30T15:21:41Z",
+    "hash": "blake3:0c597dadfbb4c230950e08aee08d874df7474d92b11806a620b2f0f7654eb673"
   },
   "rules": [
     {
@@ -721,7 +721,7 @@
       "id": "RUL-021/02",
       "rule_ref": "RUL-021",
       "type": "example",
-      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Rule S overrides R. While S is Published, S is enforced as Implemented. Once S is Implemented, B's Rule S2, which supersedes S and restates the override, is Published: S is enforced by its own state and S2 is not enforced as Implemented, so S2 has the usual period between Published and Implemented. Once S is Retired, S2 alone replaces R and is enforced as Implemented. If S is still Published when S2 is Published, S enters Terminated in that change (RULST-014), and S2 alone replaces R and is enforced as Implemented.",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Rule S overrides R. While S is Published, S is enforced as Implemented. Once S is Implemented, B's Rule S2, which supersedes S and restates the override, is Published: S is enforced by its own state and S2 is not enforced as Implemented, so S2 has the usual period between Published and Implemented. Once S is Retired, S2 alone replaces R and is enforced as Implemented. If S is still Published when S2 is Published, S cannot stay Published (RULST-014): once it enters Terminated, S2 alone replaces R and is enforced as Implemented.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
       "revision": 1
@@ -812,6 +812,15 @@
       "rule_ref": "RUL-034",
       "type": "example",
       "content": "Entity ORD owns Rules ORD-004, ORD-007 and ORD-009. ORD-007 names ORD-004 in `supersedes`. ORD-004 cannot name ORD-007, and no Rule can name itself. If ORD-009 names ORD-007, ORD-004 cannot name ORD-009 either: it would supersede itself through ORD-009 and ORD-007.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-034/03",
+      "rule_ref": "RUL-034",
+      "type": "clarification",
+      "content": "In other Rules, a Rule supersedes only the Rule that its own `supersedes` names. This Rule alone also counts the Rules reached by following `supersedes` from that one.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
       "revision": 0
