@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.60",
-    "timestamp": "2026-11-30T15:44:50Z",
-    "hash": "blake3:b7cf753a6815c4e101ad9450df83fa94c1c5c5e1ba6b5ef95c991fbe402a8729"
+    "version": "0.28.71",
+    "timestamp": "2026-11-30T16:22:24Z",
+    "hash": "blake3:5d64ece7b9e7b6543b215a1047e652dfbcc2d6e2ec7b310983e0f3a1b2fc9cff"
   },
   "rules": [
     {
@@ -346,9 +346,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.23.10",
-        "timestamp": "2026-11-30T14:58:41Z",
-        "hash": "blake3:4b67f60279ccd159b88b38805fc44c84bf15a1626e4259ece4764bd4ba4d5507"
+        "version": "0.23.21",
+        "timestamp": "2026-11-30T16:22:24Z",
+        "hash": "blake3:a5033c5f0e9ddd6147440da7ef99719fe7a0d6c29f954c0afc8fb9af6df62e55"
       },
       "rules": [
         {
@@ -485,6 +485,51 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
           "supersedes": null
+        },
+        {
+          "id": "RULST-016",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule MUST NOT enter Published except from Draft.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
+        },
+        {
+          "id": "RULST-017",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule MUST NOT enter Abandoned except from Draft.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
+        },
+        {
+          "id": "RULST-018",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule MUST NOT enter Implemented except from Published.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
+        },
+        {
+          "id": "RULST-019",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule MUST NOT enter Retired except from Implemented.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
+        },
+        {
+          "id": "RULST-020",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule MUST NOT enter Terminated except from Retired, or from Published when it is superseded.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -601,6 +646,60 @@
           "rule_ref": "RULST-015",
           "type": "example",
           "content": "Entity ORD owns an Implemented Rule ORD-004 that holds two requirements. ORD-007 and ORD-008, two Rules of ORD, each name ORD-004 in `supersedes` and hold one of them. While ORD-007 is Implemented and ORD-008 is Published, ORD-004 stays Implemented. The change that makes ORD-008 Implemented also makes ORD-004 Retired.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-016/01",
+          "rule_ref": "RULST-016",
+          "type": "rationale",
+          "content": "Published is where the text of a Rule becomes final (RUL-007). A Rule that has been Abandoned, or that has moved on to a later state, does not return to it: a new Rule is added instead.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-017/01",
+          "rule_ref": "RULST-017",
+          "type": "rationale",
+          "content": "RULST-004 says that Abandoned applies to Rules that were previously in Draft, which every Rule was. This Rule says it plainly: only a Draft Rule can be dropped this way, and a Rule whose text is final ends as Terminated.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-018/01",
+          "rule_ref": "RULST-018",
+          "type": "rationale",
+          "content": "A Rule passes through Published first, so the step that makes its text final and the step that records that the code complies (RULST-009) stay apart. A Retired or Terminated Rule cannot be made Implemented again: a new Rule is added instead.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-019/01",
+          "rule_ref": "RULST-019",
+          "type": "rationale",
+          "content": "Retired marks a Rule that was Implemented and is due to be removed (RULST-010). A Rule that was never Implemented has nothing to remove.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-020/01",
+          "rule_ref": "RULST-020",
+          "type": "rationale",
+          "content": "A Rule ends through Retired, so that an Implemented Rule is marked as due to be removed before it is closed. The one other way is for a Published Rule that is superseded: it was never Implemented, so Retired does not fit, and RULST-012 lets it enter Terminated. A Draft Rule is Abandoned instead.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-020/02",
+          "rule_ref": "RULST-020",
+          "type": "example",
+          "content": "Entity ORD owns a Published Rule ORD-004 and an Implemented Rule ORD-005. ORD-007, a Published Rule of ORD, names ORD-004 in `supersedes`: ORD-004 can enter Terminated. ORD-005 reaches Terminated only after it has been Retired. ORD-006, a Published Rule of ORD that no Rule supersedes, cannot enter Terminated: it ends by being superseded, or by becoming Implemented and then Retired.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
           "revision": 0
