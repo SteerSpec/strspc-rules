@@ -70,8 +70,8 @@ flowchart LR
     A["<b>Abandoned</b><br/>dropped from Draft"]
     P["<b>Published</b><br/>validated, not yet implemented"]
     I["<b>Implemented</b><br/>in force"]
-    R["<b>Retired</b><br/>in force or present, must be removed"]
-    T["<b>Terminated</b><br/>no longer in force"]
+    R["<b>Retired</b><br/>no longer in force, due to be removed"]
+    T["<b>Terminated</b><br/>not in force, nothing left to remove"]
 
     D --> P --> I --> R --> T
     D --> A
