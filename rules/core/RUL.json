@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.53",
-    "timestamp": "2026-11-30T15:21:41Z",
-    "hash": "blake3:0c597dadfbb4c230950e08aee08d874df7474d92b11806a620b2f0f7654eb673"
+    "version": "0.28.60",
+    "timestamp": "2026-11-30T15:44:50Z",
+    "hash": "blake3:b7cf753a6815c4e101ad9450df83fa94c1c5c5e1ba6b5ef95c991fbe402a8729"
   },
   "rules": [
     {
@@ -316,6 +316,24 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
       "supersedes": null
+    },
+    {
+      "id": "RUL-035",
+      "revision": 0,
+      "state": "D",
+      "body": "Within an Entity, two Rules that are not Abandoned, Retired or Terminated MUST NOT override the same inherited Rule unless one supersedes the other, directly or through other Rules.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": "RUL-010"
+    },
+    {
+      "id": "RUL-036",
+      "revision": 0,
+      "state": "D",
+      "body": "The `overrides` of a Rule MUST NOT be read as applying to a Rule that supersedes it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": "RUL-011"
     }
   ],
   "sub_entities": [
@@ -820,7 +838,43 @@
       "id": "RUL-034/03",
       "rule_ref": "RUL-034",
       "type": "clarification",
-      "content": "In other Rules, a Rule supersedes only the Rule that its own `supersedes` names. This Rule alone also counts the Rules reached by following `supersedes` from that one.",
+      "content": "A Rule supersedes only the Rule that its own `supersedes` names, unless a Rule says 'directly or through other Rules', as this one does: such a Rule also counts the Rules reached by following `supersedes` from that one.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 1
+    },
+    {
+      "id": "RUL-035/01",
+      "rule_ref": "RUL-035",
+      "type": "rationale",
+      "content": "RUL-010 leaves every superseded Rule out of its count. A superseded override may stay Implemented, and so keep replacing the inherited Rule (RUL-019), while the Rule that supersedes it is Published. If that Rule declares no `overrides`, RUL-010 lets the Entity add an unrelated override beside the old one, and nothing says which of the two applies. Here only the Rules of one line of supersession may override the same Rule side by side. A Retired Rule is not counted because it replaces nothing (RUL-025).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-035/02",
+      "rule_ref": "RUL-035",
+      "type": "example",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Implemented Rule S overrides R. B's Published Rule S2 supersedes S and declares no `overrides`. A Rule S3 of B that supersedes neither S nor S2 cannot override R while S is Implemented. Once S is Retired, S3 can. If instead S2 overrides R, and a Draft Rule S3 of B supersedes S2 and overrides R, S3 may stand beside S and S2, since S3 supersedes S through S2.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-036/01",
+      "rule_ref": "RUL-036",
+      "type": "rationale",
+      "content": "RUL-011 says that an override lapses when the Rule that supersedes it does not restate it, which reads as an immediate end. That is so only for a Published override, which cannot stay Published once the Rule that supersedes it is Published (RULST-014). An Implemented override may stay Implemented, and replaces the inherited Rule until it is Retired (RUL-019, RUL-025). In neither case does supersession pass the override on: the Rule that supersedes replaces the inherited Rule only when its own `overrides` names it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-036/02",
+      "rule_ref": "RUL-036",
+      "type": "example",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Implemented Rule S overrides R. B's Rule S2 supersedes S and declares no `overrides`. Once S2 is Published, S still replaces R and S2 does not. Once S is Retired, R is in B's effective rule set again, beside S2.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
       "revision": 0
