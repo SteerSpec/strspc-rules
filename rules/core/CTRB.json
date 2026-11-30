@@ -6,9 +6,9 @@
     "description": "A person or account that adds Rules and Notes to a Realm, named by a contributor identifier."
   },
   "rule_set": {
-    "version": "0.17.0",
-    "timestamp": "2026-11-07T09:51:02Z",
-    "hash": "blake3:749c94c695c4b6b3693993001f049790fc0191b4912f98dac7113cc23f97b680"
+    "version": "0.17.2",
+    "timestamp": "2026-11-30T19:24:39Z",
+    "hash": "blake3:3cbb88379274b69a522153bfc7c046443cbab5fc324edd1fab30d43956acb549"
   },
   "rules": [
     {
@@ -82,6 +82,15 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-02",
       "supersedes": null
+    },
+    {
+      "id": "CTRB-009",
+      "revision": 0,
+      "state": "D",
+      "body": "`github` IS an identity provider listed by core.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
     }
   ],
   "notes": [
@@ -137,6 +146,15 @@
       "content": "A GitHub login can be renamed or reused; the numeric ID can't.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-02",
+      "revision": 0
+    },
+    {
+      "id": "CTRB-009/01",
+      "rule_ref": "CTRB-009",
+      "type": "rationale",
+      "content": "CTRB-002 points at a list that only a Note held. A Note can be reworded in place, so the list could change with no Rule changing state. Each provider is now listed by a Rule of its own, and a later provider is a new Rule.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
       "revision": 0
     }
   ]

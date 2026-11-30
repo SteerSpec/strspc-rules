@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.50.4",
-    "timestamp": "2026-11-29T11:07:16Z",
-    "hash": "blake3:52d1ad35e11199cc329ada0dcec2ca60a030190b5e34bb0aceffe18e82d93df3"
+    "version": "0.50.12",
+    "timestamp": "2026-11-30T19:24:39Z",
+    "hash": "blake3:658c26e3c819c39e3b82f4b92928a2c31c1b7961ec9013efd481a6dad3db0bce"
   },
   "rules": [
     {
@@ -415,6 +415,33 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
       "supersedes": null
+    },
+    {
+      "id": "NTE-046",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note of type `applies_to` IS a statement of where its Rule applies.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
+    },
+    {
+      "id": "NTE-047",
+      "revision": 0,
+      "state": "D",
+      "body": "A Rule MUST NOT hold more than one Note of type `applies_to`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
+    },
+    {
+      "id": "NTE-048",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note of type `applies_to` MUST NOT be added, changed or retyped in or after the change in which its Rule leaves Draft.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
     }
   ],
   "notes": [
@@ -569,6 +596,51 @@
       "content": "The condition is read on the result of a change: a change that publishes a Rule while one of its Notes cites a Draft Rule breaks it, unless the cited Rule is Published in the same change. That holds also for a Note of a type that never changes (NTE-010), so the cited Rule is Published first. What counts as a citation is set by RUL-029 and RUL-030.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "NTE-046/01",
+      "rule_ref": "NTE-046",
+      "type": "rationale",
+      "content": "The type is in the list of Note types and is given to an evaluator with the Rule, and no Rule said what it is. It differs from the other types in purpose: a rationale or a clarification explains what the Body says, and this one limits where the Body applies.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "NTE-046/02",
+      "rule_ref": "NTE-046",
+      "type": "example",
+      "content": "Note STDREF-002/01 is of this type and reads: \"The `standards` array of a Realm manifest or an Entity file in a rule directory, not any other data of that name.\"",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "NTE-047/01",
+      "rule_ref": "NTE-047",
+      "type": "rationale",
+      "content": "With two such Notes, nothing says whether the Rule applies where both hold or where either does. One Note states the whole scope.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "NTE-048/01",
+      "rule_ref": "NTE-048",
+      "type": "rationale",
+      "content": "Where a Rule applies is part of what it requires. A Note of this type added to a Published or Implemented Rule, or changed there, would narrow or widen the Rule with no change of state and no new Rule, which RUL-007 and RUL-014 exist to prevent. The scope is set while the Rule is in Draft and is published with it; a different scope takes a new Rule that supersedes this one. Retyping is covered because a Note of another type is no longer read as scope.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "NTE-048/02",
+      "rule_ref": "NTE-048",
+      "type": "example",
+      "content": "Entity ORD owns a Published Rule ORD-004 with an `applies_to` Note that limits it to the public API. Rewording that Note, or retyping it to `reference`, does not comply. To widen the requirement to internal calls, a Rule ORD-007 supersedes ORD-004 and carries its own `applies_to` Note, added while ORD-007 is in Draft.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
       "revision": 0
     }
   ]
