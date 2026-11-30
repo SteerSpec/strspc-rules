@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.73",
-    "timestamp": "2026-11-30T16:27:39Z",
-    "hash": "blake3:aac25e8d8cf11cd6217759f5e45ce7d21ec39256a7e526377c2db0bbf49d3849"
+    "version": "0.28.79",
+    "timestamp": "2026-11-30T16:48:23Z",
+    "hash": "blake3:06730401afca1ff2dd93e5ec434f91d76fe040d5830e7b89e0b751d64ec10304"
   },
   "rules": [
     {
@@ -346,9 +346,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.23.23",
-        "timestamp": "2026-11-30T16:27:39Z",
-        "hash": "blake3:d7867c62493d08c1ee8712fa0bf03be83e1637d7e08fae170fa710cea1e113b4"
+        "version": "0.23.28",
+        "timestamp": "2026-11-30T16:48:23Z",
+        "hash": "blake3:46a464bb7aa8a7dbb834c3284aeed612677db3243215f25639ff4c8bdc30388d"
       },
       "rules": [
         {
@@ -530,6 +530,24 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
           "supersedes": null
+        },
+        {
+          "id": "RULST-021",
+          "revision": 0,
+          "state": "D",
+          "body": "Retired IS the State of a Rule that is no longer in force and is due to be removed.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": "RULST-010"
+        },
+        {
+          "id": "RULST-022",
+          "revision": 0,
+          "state": "D",
+          "body": "Terminated IS the State of a Rule that is not in force and has nothing left to remove.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": "RULST-008"
         }
       ],
       "notes": [
@@ -564,10 +582,10 @@
           "id": "RULST-012/01",
           "rule_ref": "RULST-012",
           "type": "rationale",
-          "content": "A Published Rule may not be edited, so a wrong text is fixed by a superseding Rule; the old Rule was never in force, so Retired, which is for a Rule still in force, does not fit, and Terminated marks it out of force.",
+          "content": "A Published Rule may not be edited, so a wrong text is fixed by a superseding Rule; the old Rule was never in force, so Retired, which is for a Rule that was in force, does not fit, and Terminated marks it out of force.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-09",
-          "revision": 0
+          "revision": 1
         },
         {
           "id": "RULST-012/02",
@@ -712,6 +730,24 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
           "revision": 0
+        },
+        {
+          "id": "RULST-021/01",
+          "rule_ref": "RULST-021",
+          "type": "rationale",
+          "content": "RULST-010 says a Retired Rule is still in force or present. No other Rule treats it as in force: it is not inherited (ENT-009), and the Rules that speak of a Rule that has ended group Retired with Abandoned and Terminated (NTE-020, STDRLM-014). This Rule keeps the part that holds: the Rule is due to be removed. What a run evaluates or fails on stays with the configuration of the consumer (SPCFG-008).",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-022/01",
+          "rule_ref": "RULST-022",
+          "type": "rationale",
+          "content": "RULST-008 says a Terminated Rule is not in force anymore, which implies that it once was. A Published Rule that is superseded enters Terminated without having been Implemented (RULST-012). Retired and Terminated differ by one thing: whether something is left to remove.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
         }
       ]
     }
@@ -721,10 +757,10 @@
       "id": "RUL-009/01",
       "rule_ref": "RUL-009",
       "type": "rationale",
-      "content": "An override is distinct from supersession. Supersession replaces a Rule within the same Entity and obliges the superseded Rule to retire once the new one is Implemented; a child can never retire a parent Rule because inherited Rules are read-only references owned by the parent (ENT-009), and across Realms they are dependency imports (RLM-005). An override therefore leaves the parent Rule untouched: it is replaced only inside the inheriting Entity's effective rule set and keeps applying to the parent's own subject and to every other child. The supersedes and overrides fields are orthogonal and may coexist on one Rule.",
+      "content": "An override is distinct from supersession. Supersession replaces a Rule within the same Entity and obliges the superseded Rule to end: to retire once the new one is Implemented, or to be Terminated if it is still Published; a child can never retire a parent Rule because inherited Rules are read-only references owned by the parent (ENT-009), and across Realms they are dependency imports (RLM-005). An override therefore leaves the parent Rule untouched: it is replaced only inside the inheriting Entity's effective rule set and keeps applying to the parent's own subject and to every other child. The supersedes and overrides fields are orthogonal and may coexist on one Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-27",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "RUL-015/01",
