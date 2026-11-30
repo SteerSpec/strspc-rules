@@ -93,7 +93,7 @@ A Published rule can also go straight to Terminated once a rule that supersedes 
 Two Draft rules make the hand-over to a successor a requirement.
 A rule can't stay Published once a rule superseding it is Published (`RULST-014`).
 It is Terminated in that change, or made Implemented when the code already complies with it.
-An Implemented rule stays enforced while a rule superseding it is Draft or Published.
-It is Retired in the change that leaves every rule superseding it Implemented or Abandoned (`RULST-015`).
+An Implemented rule may stay Implemented while a rule superseding it is Draft or Published.
+It is Retired at the latest in the change that leaves every rule superseding it Implemented or Abandoned (`RULST-015`).
 
 Rule text is immutable once a rule leaves Draft. CI fails only on Implemented rules (`fail_on: [I]`).
