@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.48",
-    "timestamp": "2026-11-30T14:58:41Z",
-    "hash": "blake3:a06ad925606faf9a83c678a2d6d3fee694ca6a0dcc6ce4ebd2a8e717952a6088"
+    "version": "0.28.51",
+    "timestamp": "2026-11-30T15:03:00Z",
+    "hash": "blake3:7f9ab79eb340f5eefa34af5decb1bdc873cc6d3ed686a462a1ad218a43027658"
   },
   "rules": [
     {
@@ -304,6 +304,15 @@
       "revision": 0,
       "state": "D",
       "body": "The `supersedes` of a Rule MUST NOT name a Draft or Abandoned Rule.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-034",
+      "revision": 0,
+      "state": "D",
+      "body": "A Rule MUST NOT supersede itself, directly or through other Rules.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
       "supersedes": null
@@ -785,6 +794,24 @@
       "rule_ref": "RUL-033",
       "type": "example",
       "content": "Entity ORD owns a Draft Rule ORD-004. A Rule ORD-007 that names ORD-004 in `supersedes` does not comply: ORD-004 can still be edited. Once ORD-004 is Published, ORD-007 can name it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-034/01",
+      "rule_ref": "RUL-034",
+      "type": "rationale",
+      "content": "The other Rules on supersession refuse a Rule that names itself, or two Rules that name each other, only while one of them is Draft, Published or Implemented. This Rule refuses the declaration itself, in any state, and gives a check one Rule to cite.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-034/02",
+      "rule_ref": "RUL-034",
+      "type": "example",
+      "content": "Entity ORD owns Rules ORD-004, ORD-007 and ORD-009. ORD-007 names ORD-004 in `supersedes`. ORD-004 cannot name ORD-007, and no Rule can name itself. If ORD-009 names ORD-007, ORD-004 cannot name ORD-009 either: it would supersede itself through ORD-009 and ORD-007.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
       "revision": 0
