@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.44.29",
-    "timestamp": "2026-11-30T11:56:03Z",
-    "hash": "blake3:daddcbced84ba3b57d38159a06153760098d55ba388e9263c77333d5288caff7"
+    "version": "0.44.32",
+    "timestamp": "2026-11-30T19:50:31Z",
+    "hash": "blake3:0f13768915c4abb8240a2d150452f2f71e9983fad0f8e6b7689cb8d3f838c4b4"
   },
   "rules": [
     {
@@ -235,6 +235,15 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-05",
       "supersedes": "RLM-009"
+    },
+    {
+      "id": "RLM-026",
+      "revision": 0,
+      "state": "D",
+      "body": "The manifest of a sub-realm MUST NOT declare a Rule Identifier Format.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -1464,6 +1473,24 @@
       "content": "Reverse domain notation keeps Realm identifiers unique across organizations.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-03",
+      "revision": 0
+    },
+    {
+      "id": "RLM-026/01",
+      "rule_ref": "RLM-026",
+      "type": "rationale",
+      "content": "RLM-015 has a sub-realm inherit its parent's format and does not say whether its manifest may also set one of its own. Two Rules leave room for it: RLMMNFST-004 lets a manifest override the format defaults, and RLM-014 uses the same verb for dependencies, to which a sub-realm may add. A sub-realm shares its parent's identifier namespace (RLM-013), so a format of its own would render the identifiers of one namespace in two ways.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RLM-026/02",
+      "rule_ref": "RLM-026",
+      "type": "clarification",
+      "content": "A `rule_identifier_format` field that is null or absent declares none.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
       "revision": 0
     }
   ]
