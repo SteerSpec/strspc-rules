@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.44.4",
-    "timestamp": "2026-11-29T15:00:18Z",
-    "hash": "blake3:f2bdaa84cc92807bc7472b2577b95b4df243511228586af9a62b05cc42e4e320"
+    "version": "0.44.17",
+    "timestamp": "2026-11-29T21:28:27Z",
+    "hash": "blake3:deabf60aa2a10826b3b3be88d8c7db75800e747efff5b53f501f8a26a3d974be"
   },
   "rules": [
     {
@@ -472,9 +472,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.18.1",
-        "timestamp": "2026-11-29T13:47:52Z",
-        "hash": "blake3:a918c51289543d790dc971763bc107b879c7f4b04d866281b0f2ce6c139db39d"
+        "version": "0.18.14",
+        "timestamp": "2026-11-29T21:28:27Z",
+        "hash": "blake3:52d597d1e177f9e370a35f89ed2fc956c863ba8a0fe81dbc73d044a0128f2c56"
       },
       "rules": [
         {
@@ -677,18 +677,18 @@
         },
         {
           "id": "STDREF-023",
-          "revision": 0,
+          "revision": 1,
           "state": "D",
-          "body": "A clause of the clause list of a Standard Reference that is neither covered, mapped, lapsed nor excluded in an Entity IS unmapped there.",
+          "body": "A clause of the clause list of a Standard Reference that is not excluded for it and is neither covered, mapped nor lapsed in an Entity IS unmapped there.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
           "supersedes": null
         },
         {
           "id": "STDREF-024",
-          "revision": 1,
+          "revision": 2,
           "state": "D",
-          "body": "The coverage figure of an Entity for a Standard Reference with a `realm` IS the number of its clauses covered and not excluded there divided by the number in its clause list less those excluded there.",
+          "body": "The coverage figure of an Entity for a Standard Reference with a `realm` IS, among the clauses of the reference's clause list that are not excluded for it, the number covered in that Entity divided by their number.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
           "supersedes": null
@@ -727,6 +727,33 @@
           "body": "A coverage figure whose divisor is zero IS undefined.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
+          "supersedes": null
+        },
+        {
+          "id": "STDREF-029",
+          "revision": 0,
+          "state": "D",
+          "body": "A coverage figure MUST be stated with the number of clauses in its clause list and the number of those excluded.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "supersedes": null
+        },
+        {
+          "id": "STDREF-030",
+          "revision": 0,
+          "state": "D",
+          "body": "A coverage figure of a Standard Reference MUST count only the Entities for whose own Rules the reference's `id` resolves to it under NTE-016.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "supersedes": null
+        },
+        {
+          "id": "STDREF-031",
+          "revision": 0,
+          "state": "D",
+          "body": "The `<clause>` of the `ref` of an `exclusion` Note MUST be in the clause list of the Realm that its Standard Reference names, matched exactly.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
           "supersedes": null
         }
       ],
@@ -892,6 +919,69 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-25",
           "revision": 1
+        },
+        {
+          "id": "STDREF-012/03",
+          "rule_ref": "STDREF-012",
+          "type": "clarification",
+          "content": "Covered says that the Realm maps the clause to a Rule it enforces. It does not say that the Rule requires what the clause requires: a mapping is the Realm's own claim (NTE-013, STDREF-005). What is checked is that the Rule's enforced state is Implemented and, when the Standard Reference has a `realm`, that the clause is in the clause list of that Realm (STDREF-021).",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "revision": 0
+        },
+        {
+          "id": "STDREF-029/01",
+          "rule_ref": "STDREF-029",
+          "type": "rationale",
+          "content": "Exclusions take clauses out of the divisor, and nothing limits their number. Stated alone, 12 of 12 reads the same whether no clause or 241 clauses were excluded. The two counts show how much of the list the figure is about.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "revision": 0
+        },
+        {
+          "id": "STDREF-029/02",
+          "rule_ref": "STDREF-029",
+          "type": "example",
+          "content": "Realm `com.acme.pay` declares the Standard Reference `owasp.asvs` with a `realm` and the profile `L1`, whose clause list has 70 clauses. Its manifest excludes 52 of them, and its Entity PAYAPI covers 6 of the other 18. The figure of PAYAPI is stated as 6 of 18 covered, with 52 of 70 excluded, not as 33 % alone.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "revision": 0
+        },
+        {
+          "id": "STDREF-030/01",
+          "rule_ref": "STDREF-030",
+          "type": "rationale",
+          "content": "A clause is identified by its label with the `id` and `version` of a reference (STDREF-011), so two declarations with the same `id` and `version` name the same clauses. Without this Rule, a figure of one declaration would count clauses covered in Entities that never resolve to it. A sub-realm that declares the `id` again declares a separate reference, with its own exclusions (STDREF-025).",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "revision": 0
+        },
+        {
+          "id": "STDREF-030/02",
+          "rule_ref": "STDREF-030",
+          "type": "example",
+          "content": "Realm `com.acme.pay` declares `owasp.asvs`, and the Implemented Rules of its Entity PAYAPI map 12 clauses, which are covered in PAYAPI. Its sub-realm `com.acme.pay.sec` declares `owasp.asvs` again, with 241 exclusions, and owns no Entity. For the Rules of PAYAPI, `owasp.asvs` resolves to the declaration of `com.acme.pay`, so the figures of the sub-realm's reference count no clause covered in PAYAPI. Entity SHOP of `com.acme.pay` inherits Entity BASE of another Realm that declares `owasp.asvs` with the same `version`, and the Implemented Rule BASE-001 maps clause V1.2.5, which is then covered in SHOP. For SHOP's own Rules, `owasp.asvs` resolves to the declaration of `com.acme.pay`, so the figures of that reference count V1.2.5 as covered in SHOP.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "revision": 0
+        },
+        {
+          "id": "STDREF-031/01",
+          "rule_ref": "STDREF-031",
+          "type": "rationale",
+          "content": "An exclusion that names a clause outside the list excludes nothing and gives no sign of it. The check is the one a `standard` Note gets (STDREF-021), against the whole clause list of the Realm and not the list narrowed by `profile`. When a release of the Standard Realm drops a clause, an exclusion of it no longer complies until it is withdrawn (NTE-035).",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "revision": 0
+        },
+        {
+          "id": "STDREF-031/02",
+          "rule_ref": "STDREF-031",
+          "type": "example",
+          "content": "Realm `com.acme.pay` declares `owasp.asvs` with the `realm` `dev.steerspec.std.owasp.asvs.v5`. A Realm Note of type `exclusion` with the `ref` `owasp.asvs:V3.2.1` complies, as V3.2.1 is a clause of that Realm. One with the `ref` `owasp.asvs:V3.21` does not: no live Rule of that Realm carries a clause V3.21.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-29",
+          "revision": 0
         }
       ]
     },

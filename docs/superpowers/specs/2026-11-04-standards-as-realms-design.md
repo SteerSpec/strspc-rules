@@ -231,6 +231,13 @@ The Standard Reference gains two optional fields:
 - **Realm figure** (STDREF-025): the same, with a clause covered when any entity of the realm tree
   covers it. The exclusions are those of the declaring manifest only (STDREF-025/01). A sub-realm
   reference with the same id is a separate reference, with its own exclusions and figure.
+- **Which entities count** (STDREF-030): a figure of a reference counts only the entities for whose
+  own rules the reference's `id` resolves to it (NTE-016). An entity of the parent realm doesn't count
+  in the figure of a reference that a sub-realm declares again.
+- **Stating a figure** (STDREF-029): a figure is stated with the number of clauses in the list and the
+  number excluded, as in "6 of 18 covered, 52 of 70 excluded", never as a percentage alone.
+- **What covered means** (STDREF-012/03): the realm maps the clause to a rule it enforces. Nothing
+  checks that the rule requires what the clause requires.
 - **Profiles**: when a Standard Realm declares `profiles`, every live rule declares `profiles`
   (STDRLM-018), so each clause belongs to at least one profile's list.
 - A figure whose divisor is zero, because every clause in the list is excluded, is undefined
@@ -292,6 +299,7 @@ The Standard Reference gains two optional fields:
 - A realm note's ID isn't sequential, or its type isn't allowed (NTE-030, NTE-031).
 - An `exclusion` on a rule, without a `ref`, or with a `ref` naming no linked Standard Reference
   (NTE-032, NTE-034).
+- An `exclusion` names a clause the linked realm's list doesn't have (STDREF-031).
 - A `ref` on a realm note that is neither an `exclusion` nor a `reference` withdrawn from one
   (NTE-035).
 - A crosswalk entry's `clause` isn't in the previous edition, a target isn't in this one, or an old
