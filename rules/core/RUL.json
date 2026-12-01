@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.86",
-    "timestamp": "2026-12-01T08:17:56Z",
-    "hash": "blake3:45c57433b01a5c0a61ca1b8d5992d4fd4567faad998f1a7352fae2732426c346"
+    "version": "0.28.92",
+    "timestamp": "2026-12-01T08:31:21Z",
+    "hash": "blake3:e13d18406f9df2c98af49f51f783c425131146a6acfbb18624bc0679e03e67b1"
   },
   "rules": [
     {
@@ -340,6 +340,24 @@
       "revision": 0,
       "state": "D",
       "body": "An `overrides` declaration on a Rule that is not Abandoned, Retired or Terminated MUST name a Rule owned by an Entity that its Entity inherits, directly or through other Entities.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-038",
+      "revision": 0,
+      "state": "D",
+      "body": "A Rule MUST NOT be removed once added.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-039",
+      "revision": 0,
+      "state": "D",
+      "body": "The identifier `<EUID>-NNN` of a Rule MUST NOT change once the Rule is added.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
       "supersedes": null
@@ -1049,6 +1067,42 @@
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
       "revision": 1
+    },
+    {
+      "id": "RUL-038/01",
+      "rule_ref": "RUL-038",
+      "type": "rationale",
+      "content": "RUL-003 bars the reuse of an identifier and speaks of a deleted Rule, and no Rule barred the deletion. A Rule that is no longer wanted changes state and stays in its Rule Set with its Notes, as the record of what was required; NTE-009 has the same for a Note. With no Rule removed, an identifier cannot be reused unseen.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RUL-038/02",
+      "rule_ref": "RUL-038",
+      "type": "example",
+      "content": "Entity ORD owns five Rules. Deleting ORD-003 from the file of ORD does not comply, whatever its state. Deleting that file, or a sub-Entity that owns Rules, removes each of its Rules and does not comply either.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RUL-039/01",
+      "rule_ref": "RUL-039",
+      "type": "rationale",
+      "content": "Notes, other Rules and code point at a Rule by its identifier (RUL-002). The identifier holds the Entity Unique Identifier and the number of the Rule, so a pointer written before a change of either names nothing afterwards, or another Rule. How an identifier is rendered may change with the Rule Identifier Format (RLIFRMT-008); the stored form may not.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RUL-039/02",
+      "rule_ref": "RUL-039",
+      "type": "example",
+      "content": "Entity ORD owns ORD-004. Renumbering it to ORD-009 does not comply. Renaming Entity ORD to ORDER does not comply either: ORD-004 would become ORDER-004. Moving ORD-004 to Entity PAY as PAY-002 does not comply.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
     }
   ]
 }
