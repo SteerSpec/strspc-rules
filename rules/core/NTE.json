@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.50.13",
-    "timestamp": "2026-11-30T19:31:18Z",
-    "hash": "blake3:d377f65b0a43574462261143af633460175dedc2ddf71843fff8ffdee19da31c"
+    "version": "0.50.15",
+    "timestamp": "2026-11-30T19:56:41Z",
+    "hash": "blake3:5a4f17582803a6eb85e72643a02cd3fb6eb3814d255f0f6a398fff6fd94fbd05"
   },
   "rules": [
     {
@@ -436,9 +436,9 @@
     },
     {
       "id": "NTE-048",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "A Note of type `applies_to` MUST NOT be added, changed or retyped in or after the change in which its Rule leaves Draft.",
+      "body": "The Notes of type `applies_to` on a Rule MUST NOT change in or after the change in which the Rule leaves Draft.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
       "supersedes": null
@@ -647,10 +647,10 @@
       "id": "NTE-048/03",
       "rule_ref": "NTE-048",
       "type": "clarification",
-      "content": "A Note of another type that is retyped to `applies_to` is added as a Note of this type.",
+      "content": "The Notes of this type on a Rule change when one is added, when the content of one changes, and when a Note is retyped to or from this type.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
-      "revision": 0
+      "revision": 1
     }
   ]
 }
