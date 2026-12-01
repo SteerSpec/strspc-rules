@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.12.44",
-    "timestamp": "2026-11-30T11:56:03Z",
-    "hash": "blake3:9aff320067a8c94af9e2302145d4ba3ade0da6f3a8387c51f23d49cbc20f4467"
+    "version": "0.12.51",
+    "timestamp": "2026-12-01T09:27:36Z",
+    "hash": "blake3:416338ec6aeccae827134de020afa85622b99d0f2d805d28c9501d148b8aa337"
   },
   "rules": [
     {
@@ -139,9 +139,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.5.1",
-        "timestamp": "2026-11-05T06:40:58Z",
-        "hash": "blake3:5eda82c40b529d8e2c9bf1dc324866db2d84d484ba0664abea1bbca86f6ddad5"
+        "version": "0.5.6",
+        "timestamp": "2026-12-01T09:27:36Z",
+        "hash": "blake3:6936d5223c52f458fe682f756fb7f69c4f646e56f74ca1638686d7a02a4fb1dd"
       },
       "rules": [
         {
@@ -170,6 +170,24 @@
           "added_by": "github:pleberre",
           "added_at": "2026-03-23",
           "supersedes": null
+        },
+        {
+          "id": "SPCFGSRC-004",
+          "revision": 0,
+          "state": "D",
+          "body": "Scope `global` IS the application of the Rules of a Rule Source to every file of the project.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGSRC-005",
+          "revision": 0,
+          "state": "D",
+          "body": "Scope `local` IS the application of the Rules of a Rule Source only to the files within the directory tree of that source.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -186,9 +204,27 @@
           "id": "SPCFGSRC-003/01",
           "rule_ref": "SPCFGSRC-003",
           "type": "clarification",
-          "content": "`global` means the source's rules apply to all files in the project. `local` means the rules apply only within the source's own directory tree. Scope is a hint for the evaluator, not a hard filter.",
+          "content": "`global` means the source's rules apply to all files in the project. `local` means the rules apply only within the source's own directory tree.",
           "added_by": "github:pleberre",
           "added_at": "2026-03-23",
+          "revision": 1
+        },
+        {
+          "id": "SPCFGSRC-004/01",
+          "rule_ref": "SPCFGSRC-004",
+          "type": "rationale",
+          "content": "SPCFGSRC-003 requires a `scope` of `global` or `local`, and only a Note said what the two values mean.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGSRC-005/01",
+          "rule_ref": "SPCFGSRC-005",
+          "type": "rationale",
+          "content": "A Rule of a `local` source is not judged on a file outside the directory tree of the source. The scope is a limit on where the Rule applies, not a hint that an evaluator may set aside.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
           "revision": 0
         }
       ]
@@ -327,9 +363,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.4.1",
-        "timestamp": "2026-11-05T06:40:58Z",
-        "hash": "blake3:494199fdbb5af6c88b5b883bc669194d95eb834d5d022324ace9e6dbe87024c6"
+        "version": "0.4.3",
+        "timestamp": "2026-12-01T09:27:36Z",
+        "hash": "blake3:65ebb70d37890deda2736ee1ff9d14d34431e0a5c9ec2e94b00efdad6318664e"
       },
       "rules": [
         {
@@ -349,6 +385,15 @@
           "added_by": "github:pleberre",
           "added_at": "2026-03-23",
           "supersedes": null
+        },
+        {
+          "id": "SPCFGFAIL-003",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule whose enforced state `fail_on` names MUST be treated as violated when it is sent to the evaluator and the evaluator returns no result for it.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -359,6 +404,15 @@
           "content": "Typical configuration: `fail_on: [I]` fails only on Implemented rule violations. Stricter: `fail_on: [P, I]` also fails on Published rules. The array references rule lifecycle states defined by RULST.",
           "added_by": "github:pleberre",
           "added_at": "2026-03-23",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGFAIL-003/01",
+          "rule_ref": "SPCFGFAIL-003",
+          "type": "rationale",
+          "content": "A violation is found only by evaluating a Rule. When the evaluator cannot be reached, or answers for some Rules and not others, a Rule in a state of `fail_on` would otherwise pass unjudged, and the configuration would read as strict and block nothing. A Rule that is not sent to the evaluator is not a case of this Rule: one in a state that `evaluate_on` leaves out, one of a Standard Realm, or any Rule when no evaluator is configured.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
           "revision": 0
         }
       ]
