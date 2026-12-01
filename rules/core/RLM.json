@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.44.32",
-    "timestamp": "2026-11-30T19:50:31Z",
-    "hash": "blake3:0f13768915c4abb8240a2d150452f2f71e9983fad0f8e6b7689cb8d3f838c4b4"
+    "version": "0.44.37",
+    "timestamp": "2026-12-01T08:17:55Z",
+    "hash": "blake3:5420a8c5f8929fa42697f702d4e0f4b9c1555059f4ba031e7c51ce5f90b393fc"
   },
   "rules": [
     {
@@ -481,9 +481,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.18.14",
-        "timestamp": "2026-11-29T21:28:27Z",
-        "hash": "blake3:52d597d1e177f9e370a35f89ed2fc956c863ba8a0fe81dbc73d044a0128f2c56"
+        "version": "0.18.16",
+        "timestamp": "2026-12-01T08:17:55Z",
+        "hash": "blake3:c0b3747508fde71aa5f5ad024033e8b98492ae4aca9b6049e802cee57f30dfb0"
       },
       "rules": [
         {
@@ -764,6 +764,15 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
           "supersedes": null
+        },
+        {
+          "id": "STDREF-032",
+          "revision": 0,
+          "state": "D",
+          "body": "A Standard Reference with relation `implements` MUST have a `version`.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -991,6 +1000,15 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
           "revision": 0
+        },
+        {
+          "id": "STDREF-032/01",
+          "rule_ref": "STDREF-032",
+          "type": "rationale",
+          "content": "A clause is identified by its label together with the `id` and `version` of its Standard Reference (STDREF-011), and `implements` is a claim of coverage (STDREF-005). With no `version` the claim names no edition, and the same label can stand for another requirement in another edition. STDREF-018 requires a `version` when the reference has a `realm`; this Rule covers the reference that has none. A `derived_from` reference claims no coverage and may leave it out.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
         }
       ]
     },
@@ -1003,9 +1021,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.20.15",
-        "timestamp": "2026-11-30T11:56:03Z",
-        "hash": "blake3:eaa780e697f47c00b55bb29354b6d20b06830b2f1ae5299e10f86e83231df172"
+        "version": "0.20.18",
+        "timestamp": "2026-12-01T08:17:55Z",
+        "hash": "blake3:f4c2745b6c4cf4d466b2dec05ad839aa7d221f3d03fd76a9b4363dacb283f858"
       },
       "rules": [
         {
@@ -1204,6 +1222,15 @@
           "body": "A Rule of a Standard Realm that is not Abandoned, Retired or Terminated MUST NOT declare `overrides`.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
+          "supersedes": null
+        },
+        {
+          "id": "STDRLM-023",
+          "revision": 0,
+          "state": "D",
+          "body": "The clause list of a Standard Realm MUST hold every clause of the edition that its manifest declares.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
           "supersedes": null
         }
       ],
@@ -1415,6 +1442,24 @@
           "content": "Entity A of a code Realm owns an Implemented Rule R. Entity E of a Standard Realm inherits A. No Rule of E may declare `overrides` naming R. Entity C of a code Realm that inherits E therefore still has R in its effective rule set, and R is evaluated on C's code.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
+          "revision": 0
+        },
+        {
+          "id": "STDRLM-023/01",
+          "rule_ref": "STDRLM-023",
+          "type": "rationale",
+          "content": "A coverage figure is counted against the clause list of the linked Realm (STDREF-020). A Realm that transcribes part of an edition gives a figure that reads as coverage of the standard and is coverage of that part. A subset is declared with `profiles` (STDRLM-004), not by leaving clauses out. No tool can check this against the standard: it is a duty of whoever publishes the Realm, as STDRLM-019 is for the wording.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "STDRLM-023/02",
+          "rule_ref": "STDRLM-023",
+          "type": "example",
+          "content": "A standard has 345 requirements in its edition `5.0.0`, of which 70 belong to its first level. A Standard Realm that declares that edition and holds only those 70 does not comply. One that holds all 345 and declares the level as a profile complies.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
           "revision": 0
         }
       ]

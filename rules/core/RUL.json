@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.83",
-    "timestamp": "2026-12-01T07:48:52Z",
-    "hash": "blake3:253818c327f68d290668b08501a76ea71803c9a617e9f327c80ebbd320d82c1a"
+    "version": "0.28.86",
+    "timestamp": "2026-12-01T08:17:56Z",
+    "hash": "blake3:45c57433b01a5c0a61ca1b8d5992d4fd4567faad998f1a7352fae2732426c346"
   },
   "rules": [
     {
@@ -355,9 +355,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.23.28",
-        "timestamp": "2026-11-30T16:48:23Z",
-        "hash": "blake3:46a464bb7aa8a7dbb834c3284aeed612677db3243215f25639ff4c8bdc30388d"
+        "version": "0.23.31",
+        "timestamp": "2026-12-01T08:17:56Z",
+        "hash": "blake3:70541a9050ac6fe72a17e145817476300f249102992515b5144b6a2cc7b8560c"
       },
       "rules": [
         {
@@ -533,9 +533,9 @@
         },
         {
           "id": "RULST-020",
-          "revision": 0,
+          "revision": 1,
           "state": "D",
-          "body": "A Rule MUST NOT enter Terminated except from Retired, or from Published when it is superseded.",
+          "body": "A Rule MUST NOT enter Terminated except from Retired, from Published when it is superseded, or from Published in a Standard Realm.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
           "supersedes": null
@@ -717,19 +717,19 @@
           "id": "RULST-020/01",
           "rule_ref": "RULST-020",
           "type": "rationale",
-          "content": "A Rule ends through Retired, so that an Implemented Rule is marked as due to be removed before it is closed. The one other way is for a Published Rule that is superseded: it was never Implemented, so Retired does not fit, and RULST-012 lets it enter Terminated. A Draft Rule is Abandoned instead.",
+          "content": "A Rule ends through Retired, so that an Implemented Rule is marked as due to be removed before it is closed. A Published Rule has two other ways. One that is superseded was never Implemented, so Retired does not fit, and RULST-012 lets it enter Terminated. One of a Standard Realm transcribes a standard (STDRLM-019) and records no compliance of code, so making it Implemented only to retire it would be false. Without this way it could not end when its clause was transcribed in error or withdrawn by the standard. A Draft Rule is Abandoned instead.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
-          "revision": 0
+          "revision": 1
         },
         {
           "id": "RULST-020/02",
           "rule_ref": "RULST-020",
           "type": "example",
-          "content": "Entity ORD owns a Published Rule ORD-004 and an Implemented Rule ORD-005. ORD-007, a Published Rule of ORD, names ORD-004 in `supersedes`: ORD-004 can enter Terminated. ORD-005 reaches Terminated only after it has been Retired. ORD-006, a Published Rule of ORD that no Rule supersedes, cannot enter Terminated: it ends by being superseded, or by becoming Implemented and then Retired.",
+          "content": "Entity ORD owns a Published Rule ORD-004 and an Implemented Rule ORD-005. ORD-007, a Published Rule of ORD, names ORD-004 in `supersedes`: ORD-004 can enter Terminated. ORD-005 reaches Terminated only after it has been Retired. ORD-006, a Published Rule of ORD that no Rule supersedes, cannot enter Terminated: it ends by being superseded, or by becoming Implemented and then Retired. Entity V06 of a Standard Realm owns a Published Rule V06-012 whose clause was transcribed in error: V06-012 can enter Terminated with no Rule superseding it.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
-          "revision": 0
+          "revision": 1
         },
         {
           "id": "RULST-020/03",
