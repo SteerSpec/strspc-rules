@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.44.49",
-    "timestamp": "2026-12-01T14:46:02Z",
-    "hash": "blake3:7394e67bdef26a960679316dfa234ad1b9a17c94d05827294fad3ab61e432d54"
+    "version": "0.44.54",
+    "timestamp": "2026-12-01T16:41:45Z",
+    "hash": "blake3:431e9641c33bd50ad6c3314fd1216db55f5ecc9a2248eb2d9c6507de4910d68e"
   },
   "rules": [
     {
@@ -301,9 +301,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.23.1",
-        "timestamp": "2026-11-29T08:25:29Z",
-        "hash": "blake3:93a7e3367bfc419367a503a14a4c0bde85b875b5c8f310c4f9fe9211458c4c1f"
+        "version": "0.23.6",
+        "timestamp": "2026-12-01T16:41:45Z",
+        "hash": "blake3:d21d5d16545ebf20e177366327a02ad963f0148bfe15de70d40bbf1a21178b25"
       },
       "rules": [
         {
@@ -458,6 +458,24 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-27",
           "supersedes": null
+        },
+        {
+          "id": "RLMMNFST-018",
+          "revision": 0,
+          "state": "D",
+          "body": "The version of a Realm MUST be in the semantic versioning format, with no pre-release part and no build part.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "RLMMNFST-019",
+          "revision": 0,
+          "state": "D",
+          "body": "A change to a Realm MUST NOT lower its version, by the precedence of semantic versioning.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -513,6 +531,33 @@
           "content": "`CC-BY-SA-4.0` and `LicenseRef-ECSS-Terms` are valid values of `license`.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-27",
+          "revision": 0
+        },
+        {
+          "id": "RLMMNFST-018/01",
+          "rule_ref": "RLMMNFST-018",
+          "type": "rationale",
+          "content": "RLMMNFST-002 has a manifest declare a version, and no Rule said in what form. A dependency names a version (RLMMNFST-003), and RLMMNFST-019 orders versions. The schema of a manifest already admits three numbers only.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RLMMNFST-019/01",
+          "rule_ref": "RLMMNFST-019",
+          "type": "rationale",
+          "content": "No Rule kept the version of a Realm from going down. A later state of the Realm would then carry a version that reads as earlier than one a consumer already depends on. The version may stay the same across changes: when it is raised is left to the Realm.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RLMMNFST-019/02",
+          "rule_ref": "RLMMNFST-019",
+          "type": "example",
+          "content": "Realm `com.example.shop` is at version 2.3.0. A change that adds a Rule and leaves the version at 2.3.0 complies, and so does one that sets it to 2.4.0. A change that sets it to 2.2.9 does not.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
           "revision": 0
         }
       ]
