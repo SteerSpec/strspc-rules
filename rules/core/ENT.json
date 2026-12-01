@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.18.7",
-    "timestamp": "2026-12-01T08:47:00Z",
-    "hash": "blake3:7900af67fa0e124402ea289a43d73fff83d4a2465df34ff0df322712b48026a5"
+    "version": "0.18.10",
+    "timestamp": "2026-12-01T10:11:52Z",
+    "hash": "blake3:bb84ab39d334146ceaa2cfe4548825bedfe1c3e16b6edbdecd93237aab7c6364"
   },
   "rules": [
     {
@@ -208,6 +208,15 @@
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
       "supersedes": null
+    },
+    {
+      "id": "ENT-023",
+      "revision": 0,
+      "state": "D",
+      "body": "An `inherits` reference MUST be resolved with the dependencies of the Realm of the Entity that declares it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -352,6 +361,24 @@
       "rule_ref": "ENT-022",
       "type": "rationale",
       "content": "Where an Entity is declared already says which Entity contains it. The `parent` field says it again in the data of the contained Entity, so that the two can be checked against each other and never disagree.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "ENT-023/01",
+      "rule_ref": "ENT-023",
+      "type": "rationale",
+      "content": "An inheritance chain can pass through a Realm that the Realm at its start does not depend on, or depends on at another version. Each Realm declares its own dependencies (RLMMNFST-003), and its Entities were written against those. A Realm that inherits from it takes the chain as that Realm resolves it, not as its own dependencies would.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "ENT-023/02",
+      "rule_ref": "ENT-023",
+      "type": "example",
+      "content": "Realm APP depends on Realm LIB at 2.0.0 and on Realm BASE at 3.0.0. LIB at 2.0.0 depends on BASE at 1.0.0, and its Entity ORD inherits Entity CORE of BASE. Entity PAY of APP inherits ORD. The chain of PAY reaches CORE as BASE 1.0.0 holds it, the version LIB declares. Entity INV of APP inherits CORE directly and reaches it as BASE 3.0.0 holds it.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
       "revision": 0
