@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.18.2",
-    "timestamp": "2026-11-29T10:13:08Z",
-    "hash": "blake3:aa03adceb9e4c75f26efcdefccc88be872c341f684629a3abde272e671f60d54"
+    "version": "0.18.7",
+    "timestamp": "2026-12-01T08:47:00Z",
+    "hash": "blake3:7900af67fa0e124402ea289a43d73fff83d4a2465df34ff0df322712b48026a5"
   },
   "rules": [
     {
@@ -190,6 +190,24 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
       "supersedes": null
+    },
+    {
+      "id": "ENT-021",
+      "revision": 0,
+      "state": "D",
+      "body": "An Entity IS contained in another Entity when it is declared in the `sub_entities` array of that Entity.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
+    },
+    {
+      "id": "ENT-022",
+      "revision": 0,
+      "state": "D",
+      "body": "A contained Entity MUST declare the Entity Unique Identifier of the Entity that contains it in a `parent` field.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -309,6 +327,33 @@
       "content": "The Entity containing it, or the Entity it inherits, can itself declare no `visibility`; its own default then applies. The result is the narrowest `visibility` declared by any Entity reached through these two kinds of link, and `public` when none of them declares one.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
+      "revision": 0
+    },
+    {
+      "id": "ENT-021/01",
+      "rule_ref": "ENT-021",
+      "type": "rationale",
+      "content": "Rules speak of the Entity containing another: NTE-016 resolves a Standard Reference through the containing Entities, and no Rule said what containing is. It is a matter of where an Entity is declared. It differs from inheritance (ENT-006): a contained Entity acquires no Rule from the Entity that contains it, since only an inheriting Entity acquires Rules (ENT-009).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "ENT-021/02",
+      "rule_ref": "ENT-021",
+      "type": "example",
+      "content": "Entity ORD declares Entity ORDLINE in its `sub_entities`, and ORDLINE declares Entity ORDTAX in its own. ORD contains ORDLINE, and ORDLINE contains ORDTAX.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "ENT-022/01",
+      "rule_ref": "ENT-022",
+      "type": "rationale",
+      "content": "Where an Entity is declared already says which Entity contains it. The `parent` field says it again in the data of the contained Entity, so that the two can be checked against each other and never disagree.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
       "revision": 0
     }
   ]
