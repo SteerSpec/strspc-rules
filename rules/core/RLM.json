@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.44.40",
-    "timestamp": "2026-12-01T10:11:52Z",
-    "hash": "blake3:a298c290effe63d8e4b9457954462d1c761ae4b45bd6de6d7e4035ad53610d25"
+    "version": "0.44.49",
+    "timestamp": "2026-12-01T14:46:02Z",
+    "hash": "blake3:7394e67bdef26a960679316dfa234ad1b9a17c94d05827294fad3ab61e432d54"
   },
   "rules": [
     {
@@ -250,6 +250,42 @@
       "revision": 0,
       "state": "D",
       "body": "A sub-realm MUST NOT declare a dependency on a Realm that its parent Realm declares a dependency on.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
+    },
+    {
+      "id": "RLM-028",
+      "revision": 0,
+      "state": "D",
+      "body": "An Entity file of a Realm other than `dev.steerspec.core` MUST be valid against the `entity.v1.schema.json` that `dev.steerspec.core` holds in its `_schema/` directory at the version that the Realm depends on.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
+    },
+    {
+      "id": "RLM-029",
+      "revision": 0,
+      "state": "D",
+      "body": "The manifest of a Realm other than `dev.steerspec.core` MUST be valid against the `realm.v1.schema.json` that `dev.steerspec.core` holds in its `_schema/` directory at the version that the Realm depends on.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
+    },
+    {
+      "id": "RLM-030",
+      "revision": 0,
+      "state": "D",
+      "body": "A file in the `_schema/` directory of a Realm other than `dev.steerspec.core` MUST hold the same JSON as the file of the same name that `dev.steerspec.core` holds in its `_schema/` directory at the version that the Realm depends on.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
+    },
+    {
+      "id": "RLM-031",
+      "revision": 0,
+      "state": "D",
+      "body": "A Realm that is neither `dev.steerspec.core` nor a sub-realm MUST declare a dependency on `dev.steerspec.core`.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
       "supersedes": null
@@ -1561,6 +1597,51 @@
       "rule_ref": "RLM-027",
       "type": "example",
       "content": "Realm APP depends on Realm BASE at 3.0.0. Its sub-realm `app.api` declares a dependency on Realm LIB, which APP does not declare: that complies. A dependency of `app.api` on BASE, at 3.0.0 or at any other version, does not.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RLM-028/01",
+      "rule_ref": "RLM-028",
+      "type": "rationale",
+      "content": "No Rule said that an Entity file must be valid against a schema, or against which one. RLM-003 has a Realm hold the schema files used to validate its Entities, and those files are under the same review as the content they would validate: a Realm that loosened its own copy would pass. The schema of `dev.steerspec.core` at the version the Realm depends on is out of its reach, and a change of schema reaches the Realm when it changes that version. `dev.steerspec.core` defines the schemas, so its own `_schema/` directory validates it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RLM-028/02",
+      "rule_ref": "RLM-028",
+      "type": "example",
+      "content": "Realm `com.example.shop` depends on `dev.steerspec.core` at version 1.25.0. In its Entity file `ORD.json`, Rule ORD-004 holds a Note of type `todo`, which the `entity.v1.schema.json` of `dev.steerspec.core` 1.25.0 does not list. The file does not comply, even when the copy of that schema in the `_schema/` directory of `com.example.shop` has been edited to list `todo`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RLM-029/01",
+      "rule_ref": "RLM-029",
+      "type": "rationale",
+      "content": "RLM-028 binds an Entity file to the schema of the version of `dev.steerspec.core` that its Realm depends on. The manifest is bound in the same way, for the same reason: the copy of the schema that the Realm holds is under the same review as the manifest.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RLM-030/01",
+      "rule_ref": "RLM-030",
+      "type": "rationale",
+      "content": "RLM-003 has a Realm hold schema files, and RLM-028 and RLM-029 make those of `dev.steerspec.core` decide. An editor that opens an Entity file reads the copy the Realm holds, through the `$schema` of the file. A copy that differs gives one answer there and another in validation.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RLM-031/01",
+      "rule_ref": "RLM-031",
+      "type": "rationale",
+      "content": "The version of `dev.steerspec.core` that a Realm depends on says which schemas its files are checked against (RLM-028, RLM-029). A Realm that declares no such dependency names no version, a tool then has to pick one, and the same files can be valid one day and not the next. A sub-realm takes the dependency of its parent (RLM-014). With the dependency comes RLM-006: the Realm cannot define an Entity Unique Identifier that `dev.steerspec.core` defines.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
       "revision": 0
