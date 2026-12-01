@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.18.0",
-    "timestamp": "2026-11-28T07:43:22Z",
-    "hash": "blake3:4808c913a7972d4126532c2be8e056ef5b379b5b593e5ed195ea23d04f8aa78d"
+    "version": "0.18.13",
+    "timestamp": "2026-12-01T14:46:02Z",
+    "hash": "blake3:6285113a8a1cf5fc16dfefd1e8eb7f976f0a7ccca05602d05aef23696d0501bb"
   },
   "rules": [
     {
@@ -190,6 +190,33 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
       "supersedes": null
+    },
+    {
+      "id": "ENT-021",
+      "revision": 0,
+      "state": "D",
+      "body": "An Entity IS contained in another Entity when it is declared in the `sub_entities` array of that Entity.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
+    },
+    {
+      "id": "ENT-022",
+      "revision": 0,
+      "state": "D",
+      "body": "A contained Entity MUST declare the Entity Unique Identifier of the Entity that contains it in a `parent` field.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
+    },
+    {
+      "id": "ENT-023",
+      "revision": 0,
+      "state": "D",
+      "body": "An `inherits` reference MUST be resolved with the dependencies of the Realm of the Entity that declares it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -202,9 +229,9 @@
         "parent": "ENT"
       },
       "rule_set": {
-        "version": "0.7.1",
-        "timestamp": "2026-11-05T06:40:58Z",
-        "hash": "blake3:93da5c3b24e40551d53678c8a532ed82107cc4a2de0004ca57e6b5606d8096e4"
+        "version": "0.7.4",
+        "timestamp": "2026-12-01T14:46:02Z",
+        "hash": "blake3:e7e4ff7e1fcc13f51f832b5fed573ecf8635da48f2979960b6061a38933e5e81"
       },
       "rules": [
         {
@@ -233,9 +260,37 @@
           "added_by": "github:pleberre",
           "added_at": "2026-03-07",
           "supersedes": null
+        },
+        {
+          "id": "ENTUQID-004",
+          "revision": 0,
+          "state": "D",
+          "body": "An Entity Unique Identifier MUST hold only the upper-case letters A to Z and the digits 0 to 9.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": "ENTUQID-002"
         }
       ],
-      "notes": []
+      "notes": [
+        {
+          "id": "ENTUQID-004/01",
+          "rule_ref": "ENTUQID-004",
+          "type": "rationale",
+          "content": "ENTUQID-002 allows letters or numbers and does not say which letters or which case. The identifier of a Rule starts with the Entity Unique Identifier, and the Entity schema admits only upper case there: an Entity named `Abc` was valid and could never own a Rule. Two identifiers that differ only by case, `ABC` and `Abc`, were also two Entities, while their Entity files have the same name on a file system that ignores case.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "ENTUQID-004/02",
+          "rule_ref": "ENTUQID-004",
+          "type": "example",
+          "content": "`ORD` and `V07S01` comply. `Ord`, `ord` and `ORD_1` do not.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        }
+      ]
     }
   ],
   "notes": [
@@ -279,19 +334,19 @@
       "id": "ENT-020/01",
       "rule_ref": "ENT-020",
       "type": "clarification",
-      "content": "ENT-009 names where the Rules of the inherited Entity come from. This Rule adds that an inherited Rule which that Entity replaces is not passed down, because RUL-009 already takes it out of the set of that Entity. An inheriting Entity therefore acquires a Published or Implemented override in place of the Rule it replaces, and since RUL-009 lets `overrides` name only an inherited Rule, its own Rules can name that override and not the replaced Rule. A Draft Rule is in no effective rule set, so a Draft override is not passed down, and the Rule it overrides is passed down unless another Rule of that Entity already replaces it.",
+      "content": "ENT-009 names where the Rules of the inherited Entity come from. This Rule adds that an inherited Rule which that Entity replaces is not passed down, because RUL-009 already takes it out of the set of that Entity. An inheriting Entity therefore acquires a Published or Implemented override in place of the Rule it replaces. Its own Rules can name neither: RUL-009 lets `overrides` name only an inherited Rule, which the replaced Rule no longer is, and RUL-026 forbids naming an override. A Draft Rule is in no effective rule set, so a Draft override is not passed down, and the Rule it overrides is passed down unless another Rule of that Entity already replaces it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "ENT-020/02",
       "rule_ref": "ENT-020",
       "type": "example",
-      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and Entity C inherits B. B adds a Rule S that overrides R. While S is in Draft, the effective rule sets of B and C both hold R. Once S is Published, both hold S and not R: C can then override S, and R is no longer a Rule that C inherits. The effective rule set of A holds R throughout.",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and Entity C inherits B. B adds a Rule S that overrides R. While S is in Draft, the effective rule sets of B and C both hold R. Once S is Published, both hold S and not R: R is no longer a Rule that C inherits, and C cannot override S, because S itself declares `overrides` (RUL-026). The effective rule set of A holds R throughout.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "ENT-011/01",
@@ -309,6 +364,51 @@
       "content": "The Entity containing it, or the Entity it inherits, can itself declare no `visibility`; its own default then applies. The result is the narrowest `visibility` declared by any Entity reached through these two kinds of link, and `public` when none of them declares one.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
+      "revision": 0
+    },
+    {
+      "id": "ENT-021/01",
+      "rule_ref": "ENT-021",
+      "type": "rationale",
+      "content": "Rules speak of the Entity containing another: NTE-016 resolves a Standard Reference through the containing Entities, and no Rule said what containing is. It is a matter of where an Entity is declared. It differs from inheritance (ENT-006): a contained Entity acquires no Rule from the Entity that contains it, since only an inheriting Entity acquires Rules (ENT-009).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "ENT-021/02",
+      "rule_ref": "ENT-021",
+      "type": "example",
+      "content": "Entity ORD declares Entity ORDLINE in its `sub_entities`, and ORDLINE declares Entity ORDTAX in its own. ORD contains ORDLINE, and ORDLINE contains ORDTAX.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "ENT-022/01",
+      "rule_ref": "ENT-022",
+      "type": "rationale",
+      "content": "Where an Entity is declared already says which Entity contains it. The `parent` field says it again in the data of the contained Entity, so that the two can be checked against each other and never disagree.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "ENT-023/01",
+      "rule_ref": "ENT-023",
+      "type": "rationale",
+      "content": "An inheritance chain can pass through a Realm that the Realm at its start does not depend on, or depends on at another version. Each Realm declares its own dependencies (RLMMNFST-003), and its Entities were written against those. A Realm that inherits from it takes the chain as that Realm resolves it, not as its own dependencies would.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "ENT-023/02",
+      "rule_ref": "ENT-023",
+      "type": "example",
+      "content": "Realm APP depends on Realm LIB at 2.0.0 and on Realm BASE at 3.0.0. LIB at 2.0.0 depends on BASE at 1.0.0, and its Entity ORD inherits Entity CORE of BASE. Entity PAY of APP inherits ORD. The chain of PAY reaches CORE as BASE 1.0.0 holds it, the version LIB declares. Entity INV of APP inherits CORE directly and reaches it as BASE 3.0.0 holds it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
       "revision": 0
     }
   ]

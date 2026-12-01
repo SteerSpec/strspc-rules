@@ -158,6 +158,8 @@ itself. Together these keep exactly one transcription of each rule live at any t
   all 503 of its rules start "Verify that…", and 138 hold "e.g." or "such as".
 - The rules are Published once the transcription is checked. They never enter Implemented
   (STDRLM-010), and tools never evaluate them against code (STDRLM-011).
+  For the same reason they override nothing (STDRLM-022): an override would replace an enforced rule
+  with one that is never evaluated.
 - **Generated.** A script reads the publisher's machine-readable release and runs
   `strspc entity add` and `strspc rule add`, so hashes stay valid and no rule JSON is written by hand.
 - **Transcription fixes.** A fix supersedes the rule within its section entity (RUL-014, RUL-012) and
@@ -229,6 +231,13 @@ The Standard Reference gains two optional fields:
 - **Realm figure** (STDREF-025): the same, with a clause covered when any entity of the realm tree
   covers it. The exclusions are those of the declaring manifest only (STDREF-025/01). A sub-realm
   reference with the same id is a separate reference, with its own exclusions and figure.
+- **Which entities count** (STDREF-030): a figure of a reference counts only the entities for whose
+  own rules the reference's `id` resolves to it (NTE-016). An entity of the parent realm doesn't count
+  in the figure of a reference that a sub-realm declares again.
+- **Stating a figure** (STDREF-029): a figure is stated with the number of clauses in the list and the
+  number excluded, as in "6 of 18 covered, 52 of 70 excluded", never as a percentage alone.
+- **What covered means** (STDREF-012/03): the realm maps the clause to a rule it enforces. Nothing
+  checks that the rule requires what the clause requires.
 - **Profiles**: when a Standard Realm declares `profiles`, every live rule declares `profiles`
   (STDRLM-018), so each clause belongs to at least one profile's list.
 - A figure whose divisor is zero, because every clause in the list is excluded, is undefined
@@ -239,8 +248,10 @@ The Standard Reference gains two optional fields:
 
 - **One realm per edition:** `…owasp.asvs.v4` and `…owasp.asvs.v5`. The realm `version` tracks
   transcription fixes. The edition is the Standard Reference `version`.
-- A newer edition's realm may ship `_crosswalk/<previous-edition>.json` (STDCWK-002). For each old
-  clause it gives a kind and its targets:
+- A newer edition's realm may ship a crosswalk as a `.json` file of its `_crosswalk` directory
+  (STDCWK-002). The file name is free, since an edition such as `ISO 27001:2022` is no file name. The
+  `from` field names the previous edition, and a realm holds at most one crosswalk per `from`
+  (STDCWK-008). For each old clause it gives a kind and its targets:
 
   ```json
   { "from": "4.0.3", "entries": [
@@ -248,10 +259,20 @@ The Standard Reference gains two optional fields:
       { "clause": "1.1.1", "kind": "deleted", "reason": "not in scope" } ] }
   ```
 
-  The kinds are `moved`, `modified`, `split`, `merged`, `covered_by` and `deleted`, as in OWASP's YAML
-  (STDCWK-004). Every kind but `deleted` lists targets from the realm's clause list (STDCWK-005), and an
-  old clause appears in at most one entry (STDCWK-007). The rules define the format. No JSON Schema
-  ships for it yet.
+  The kinds are `moved`, `modified`, `split`, `merged`, `covered_by` and `deleted` (STDCWK-004). They
+  come from OWASP's YAML, which combines them: of the 278 entries of its mapping from 4.0.3 to 5.0.0,
+  131 carry two or three tags, such as `MODIFIED, MOVED TO …, SPLIT TO …`. How combined tags reduce to
+  one kind isn't decided.
+  - Every kind but `deleted` lists targets from the realm's clause list (STDCWK-005).
+  - A `deleted` entry has a `reason` and no targets (STDCWK-006, STDCWK-009). OWASP's
+    `DELETED, MERGED TO …` and `DELETED, COVERED BY …` are `merged` and `covered_by`.
+  - An old clause appears in at most one entry (STDCWK-007). One that no entry names isn't read as
+    `deleted` (STDCWK-010): OWASP's mapping names 278 of the 286 clauses of 4.0.3.
+  - A crosswalk gives no coverage: it isn't read in deciding whether a clause is covered, mapped,
+    lapsed, unmapped or excluded (STDCWK-011).
+
+  The rules define the format. No JSON Schema ships for it yet. What a crosswalk does when two editions
+  are compared isn't set by a rule yet; the contract below is the intent.
 - **Contract for strspc-manager:**
   - A `migrate` operation proposes new `standard` notes for a project's old mappings.
   - `coverage.Compare` (#269) classifies an edition upgrade from the crosswalk:
@@ -290,10 +311,13 @@ The Standard Reference gains two optional fields:
 - A realm note's ID isn't sequential, or its type isn't allowed (NTE-030, NTE-031).
 - An `exclusion` on a rule, without a `ref`, or with a `ref` naming no linked Standard Reference
   (NTE-032, NTE-034).
+- An `exclusion` names a clause the linked realm's list doesn't have (STDREF-031).
 - A `ref` on a realm note that is neither an `exclusion` nor a `reference` withdrawn from one
   (NTE-035).
 - A crosswalk entry's `clause` isn't in the previous edition, a target isn't in this one, or an old
   clause appears twice (STDCWK-005, STDCWK-007).
+- A `deleted` crosswalk entry has no `reason`, or has a `to` (STDCWK-006, STDCWK-009).
+- Two crosswalks of one realm have the same `from` (STDCWK-008).
 - The manifest `hash` doesn't match (RLMMNFST-013).
 
 ## What this repo ships

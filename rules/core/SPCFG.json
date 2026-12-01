@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.12.24",
-    "timestamp": "2026-11-26T20:06:21Z",
-    "hash": "blake3:0f623f98a2cc7062d4eac9527968a30b4cf1fecbe8db445592e9a1805e18a460"
+    "version": "0.12.59",
+    "timestamp": "2026-12-01T09:36:10Z",
+    "hash": "blake3:f70b546681ea2e1ba6c29011a4062f898bbbef424b31cf4324578e3f642af815"
   },
   "rules": [
     {
@@ -109,6 +109,33 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
       "supersedes": null
+    },
+    {
+      "id": "SPCFG-012",
+      "revision": 0,
+      "state": "D",
+      "body": "An absent `evaluate_on` IS equivalent to the state codes D, P and I.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "supersedes": null
+    },
+    {
+      "id": "SPCFG-013",
+      "revision": 0,
+      "state": "D",
+      "body": "Each state code of `fail_on` MUST be a state code of `evaluate_on`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "supersedes": null
+    },
+    {
+      "id": "SPCFG-014",
+      "revision": 0,
+      "state": "D",
+      "body": "A Configuration HAS an evaluator when it declares an `evaluator` object whose `provider` is neither null nor `static-only`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -121,9 +148,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.5.1",
-        "timestamp": "2026-11-05T06:40:58Z",
-        "hash": "blake3:5eda82c40b529d8e2c9bf1dc324866db2d84d484ba0664abea1bbca86f6ddad5"
+        "version": "0.5.9",
+        "timestamp": "2026-12-01T09:36:10Z",
+        "hash": "blake3:f7011dfda7b1d9e76fc166225c5a4a8f033932dffe60a348e49b48cd768c61fb"
       },
       "rules": [
         {
@@ -152,6 +179,33 @@
           "added_by": "github:pleberre",
           "added_at": "2026-03-23",
           "supersedes": null
+        },
+        {
+          "id": "SPCFGSRC-004",
+          "revision": 0,
+          "state": "D",
+          "body": "Scope `global` IS the application of the Rules of a Rule Source to every file of the project.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGSRC-005",
+          "revision": 0,
+          "state": "D",
+          "body": "Scope `local` IS the application of the Rules of a Rule Source only to the files within the directory tree of that source.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGSRC-006",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule Source with `scope` `local` MUST have a `source` that is a directory of the project.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -168,9 +222,45 @@
           "id": "SPCFGSRC-003/01",
           "rule_ref": "SPCFGSRC-003",
           "type": "clarification",
-          "content": "`global` means the source's rules apply to all files in the project. `local` means the rules apply only within the source's own directory tree. Scope is a hint for the evaluator, not a hard filter.",
+          "content": "`global` means the source's rules apply to all files in the project. `local` means the rules apply only within the source's own directory tree.",
           "added_by": "github:pleberre",
           "added_at": "2026-03-23",
+          "revision": 1
+        },
+        {
+          "id": "SPCFGSRC-004/01",
+          "rule_ref": "SPCFGSRC-004",
+          "type": "rationale",
+          "content": "SPCFGSRC-003 requires a `scope` of `global` or `local`, and only a Note said what the two values mean.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGSRC-005/01",
+          "rule_ref": "SPCFGSRC-005",
+          "type": "rationale",
+          "content": "A Rule of a `local` source is not judged on a file outside the directory tree of the source. The scope is a limit on where the Rule applies, not a hint that an evaluator may set aside.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGSRC-006/01",
+          "rule_ref": "SPCFGSRC-006",
+          "type": "rationale",
+          "content": "The Rules of a `local` source apply only to the files within the directory tree of the source (SPCFGSRC-005). A source fetched from elsewhere has no file of the project in its tree, so its Rules would apply to nothing while the Configuration lists them.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGSRC-006/02",
+          "rule_ref": "SPCFGSRC-006",
+          "type": "example",
+          "content": "A Rule Source with `source: ./services/billing/rules/` and `scope: local` complies: its Rules apply to the files under that directory. One with `source: github://acme/rules@v1/rules` and `scope: local` does not.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
           "revision": 0
         }
       ]
@@ -309,9 +399,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.4.1",
-        "timestamp": "2026-11-05T06:40:58Z",
-        "hash": "blake3:494199fdbb5af6c88b5b883bc669194d95eb834d5d022324ace9e6dbe87024c6"
+        "version": "0.4.6",
+        "timestamp": "2026-12-01T09:36:10Z",
+        "hash": "blake3:6b225e179f96e699a80ae2f785aa5bd9c259712fa54beae3b9e944f6ce19fac5"
       },
       "rules": [
         {
@@ -331,6 +421,24 @@
           "added_by": "github:pleberre",
           "added_at": "2026-03-23",
           "supersedes": null
+        },
+        {
+          "id": "SPCFGFAIL-003",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule whose enforced state `fail_on` names MUST be treated as violated when it is sent to the evaluator and the evaluator returns no result for it.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGFAIL-004",
+          "revision": 0,
+          "state": "D",
+          "body": "A Configuration whose `fail_on` names a state MUST have an evaluator.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -341,6 +449,33 @@
           "content": "Typical configuration: `fail_on: [I]` fails only on Implemented rule violations. Stricter: `fail_on: [P, I]` also fails on Published rules. The array references rule lifecycle states defined by RULST.",
           "added_by": "github:pleberre",
           "added_at": "2026-03-23",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGFAIL-003/01",
+          "rule_ref": "SPCFGFAIL-003",
+          "type": "rationale",
+          "content": "A violation is found only by evaluating a Rule. When the evaluator cannot be reached, or answers for some Rules and not others, a Rule in a state of `fail_on` would otherwise pass unjudged, and the configuration would read as strict and block nothing. A Rule that is not sent to the evaluator is not a case of this Rule: one in a state that `evaluate_on` leaves out, one of a Standard Realm, or any Rule when no evaluator is configured.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGFAIL-004/01",
+          "rule_ref": "SPCFGFAIL-004",
+          "type": "rationale",
+          "content": "A violation is found only by evaluating a Rule. A Configuration that names states in `fail_on` and has no evaluator reads as strict and can fail on no violation.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGFAIL-004/02",
+          "rule_ref": "SPCFGFAIL-004",
+          "type": "example",
+          "content": "A Configuration with `fail_on: [I]` and `provider: null` does not comply. It complies with `provider: claude`, or with no `fail_on`.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
           "revision": 0
         }
       ]
@@ -354,9 +489,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.1.12",
-        "timestamp": "2026-11-26T19:38:55Z",
-        "hash": "blake3:f58819e5900974d8a0edd7c5034a7faa48b5731377a867d1033b739b1ff35257"
+        "version": "0.1.24",
+        "timestamp": "2026-11-30T11:56:03Z",
+        "hash": "blake3:68b024dc8f8f4440c8229489c77553d97f1c50b78508b852a3e815f4eff93c12"
       },
       "rules": [
         {
@@ -388,20 +523,47 @@
         },
         {
           "id": "SPCFGCOV-004",
-          "revision": 0,
+          "revision": 1,
           "state": "D",
-          "body": "MAY have a `states` property holding an array of rule lifecycle state codes.",
+          "body": "MAY have a `states` property holding an array of at least one rule lifecycle state code.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-26",
           "supersedes": null
         },
         {
           "id": "SPCFGCOV-005",
-          "revision": 0,
+          "revision": 1,
           "state": "D",
-          "body": "Each Rule of an Entity in `entities` whose state `states` names MUST be cited in at least one file that a pattern in `files` matches.",
+          "body": "Each Rule in a state that `states` names, owned by an Entity in `entities` or by an Entity it contains at any depth, MUST be cited in at least one file that a pattern in `files` matches.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-26",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGCOV-006",
+          "revision": 0,
+          "state": "D",
+          "body": "An absent `states` IS equivalent to the state codes D, P and I.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGCOV-007",
+          "revision": 0,
+          "state": "D",
+          "body": "A citation in an Entity file or a Realm manifest MUST NOT count toward a coverage entry.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGCOV-008",
+          "revision": 0,
+          "state": "D",
+          "body": "Each Entity Unique Identifier in `entities` MUST name an Entity of a local Realm that is a rule source (SPCFG-005), or of one of its sub-realms.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
           "supersedes": null
         }
       ],
@@ -428,10 +590,10 @@
           "id": "SPCFGCOV-004/01",
           "rule_ref": "SPCFGCOV-004",
           "type": "clarification",
-          "content": "An absent `states` is read as Draft (D), Published (P) and Implemented (I), so that a Realm whose Rules are all Draft is checked too.",
+          "content": "SPCFGCOV-006 gives the list that applies when `states` is absent. An empty array is not absent and is not valid: it would name no state and ask for no citation.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-26",
-          "revision": 0
+          "revision": 1
         },
         {
           "id": "SPCFGCOV-005/01",
@@ -440,6 +602,51 @@
           "content": "Prompts, agent instructions and documents often list rule identifiers by hand. When a Rule is added, such a list goes stale and nothing fails. A coverage entry turns the missing citation into a finding.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-26",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGCOV-005/02",
+          "rule_ref": "SPCFGCOV-005",
+          "type": "clarification",
+          "content": "What counts as a citation is set by RUL-029 and RUL-030. A Rule that the Entity inherits is owned by another Entity (ENT-009) and is not counted. A coverage entry checks that a citation exists, not what the file says about the Rule: a generated list of identifiers meets it.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGCOV-005/03",
+          "rule_ref": "SPCFGCOV-005",
+          "type": "example",
+          "content": "Entity ORD contains Entity ORDLINE and inherits Entity DOC. With `entities: [ORD]`, ORD-001 and ORDLINE-001 have to be cited, and DOC-001 does not.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGCOV-006/01",
+          "rule_ref": "SPCFGCOV-006",
+          "type": "rationale",
+          "content": "The default includes Draft so that a Realm whose Rules are all Draft is checked too. Abandoned, Retired and Terminated Rules are left out by default; an entry that wants them names them.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGCOV-007/01",
+          "rule_ref": "SPCFGCOV-007",
+          "type": "rationale",
+          "content": "An Entity file holds the identifier of each of its Rules as the Rule's `id`, and that is a citation under RUL-029. A pattern that matches the rule directory would have every Rule cited by its own definition.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGCOV-008/01",
+          "rule_ref": "SPCFGCOV-008",
+          "type": "rationale",
+          "content": "An identifier that names no Entity would ask for nothing, so a mistyped entry would pass unseen. A local Realm is one the project holds in its own files (SPCFG-005), as against a dependency; it is not the `scope` value `local` of a rule source (SPCFGSRC-003). Rules of a dependency are not counted: the project doesn't choose when they are added.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-11-30",
           "revision": 0
         }
       ]
@@ -486,10 +693,10 @@
       "id": "SPCFG-009/01",
       "rule_ref": "SPCFG-009",
       "type": "clarification",
-      "content": "When absent, the evaluator receives rules in states Draft (D), Published (P) and Implemented (I). `evaluate_on` narrows which rules are evaluated; `fail_on` (SPCFGFAIL) decides which violations fail the run.",
+      "content": "`evaluate_on` narrows which rules are evaluated; `fail_on` (SPCFGFAIL) decides which violations fail the run. SPCFG-012 gives the list that applies when `evaluate_on` is absent. An empty array is not absent: it names no state, so no Rule is sent to the evaluator.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-18",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "SPCFG-001/02",
@@ -516,6 +723,42 @@
       "content": "A consumer that evaluates or fails only on Implemented Rules would otherwise skip a Published override together with the Implemented Rule it overrides, leaving neither enforced. The consumer still decides which states fail (SPCFG-008); the enforced state (RUL-024) only says which state such an override counts as.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-25",
+      "revision": 0
+    },
+    {
+      "id": "SPCFG-012/01",
+      "rule_ref": "SPCFG-012",
+      "type": "rationale",
+      "content": "SPCFG-013 needs a list to compare with when `evaluate_on` is absent.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "SPCFG-013/01",
+      "rule_ref": "SPCFG-013",
+      "type": "rationale",
+      "content": "A violation is found only by evaluating a Rule, so no violation of a Rule whose state is in `fail_on` and not in `evaluate_on` can fail the run: the configuration would read as strict for that state and block nothing in it. Checks that need no evaluator are not affected. This Rule relates the two lists only. It does not require an evaluator to be configured (SPCFG-006), and a run with none evaluates no Rule whatever the lists say.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "SPCFG-013/02",
+      "rule_ref": "SPCFG-013",
+      "type": "example",
+      "content": "`fail_on: [I]` with no `evaluate_on` is valid, since the list that then applies holds I (SPCFG-012). `fail_on: [I]` with `evaluate_on: [D]` or `evaluate_on: []` is not. `fail_on: [R]` with no `evaluate_on` is not either; `evaluate_on: [D, P, I, R]` makes it valid. A configuration with no `fail_on` is valid with any `evaluate_on`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "SPCFG-014/01",
+      "rule_ref": "SPCFG-014",
+      "type": "rationale",
+      "content": "SPCFG-006 lets a Configuration configure an evaluator, and SPCFGEVAL-002 lets its `provider` be null. Only Notes said that a null `provider`, the value `static-only` or a missing `evaluator` object each mean that no Rule is evaluated. This Rule says when a Configuration has an evaluator, so that other Rules can rely on it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
       "revision": 0
     }
   ]

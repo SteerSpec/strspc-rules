@@ -6,9 +6,9 @@
     "description": "A person or account that adds Rules and Notes to a Realm, named by a contributor identifier."
   },
   "rule_set": {
-    "version": "0.17.0",
-    "timestamp": "2026-11-07T09:51:02Z",
-    "hash": "blake3:749c94c695c4b6b3693993001f049790fc0191b4912f98dac7113cc23f97b680"
+    "version": "0.17.7",
+    "timestamp": "2026-12-01T16:10:33Z",
+    "hash": "blake3:d138cd8b5960d401c7272797663b33778990618cbe1223e0555fbe5c7ef28553"
   },
   "rules": [
     {
@@ -82,6 +82,33 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-02",
       "supersedes": null
+    },
+    {
+      "id": "CTRB-009",
+      "revision": 0,
+      "state": "D",
+      "body": "`github` IS an identity provider listed by core.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
+    },
+    {
+      "id": "CTRB-010",
+      "revision": 0,
+      "state": "D",
+      "body": "The manifest of a sub-realm MUST NOT declare contributors.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
+    },
+    {
+      "id": "CTRB-011",
+      "revision": 0,
+      "state": "D",
+      "body": "The `added_by` of a Rule or Note MUST NOT change once added, except to another valid contributor identifier of the same contributor.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
     }
   ],
   "notes": [
@@ -137,6 +164,42 @@
       "content": "A GitHub login can be renamed or reused; the numeric ID can't.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-02",
+      "revision": 0
+    },
+    {
+      "id": "CTRB-009/01",
+      "rule_ref": "CTRB-009",
+      "type": "rationale",
+      "content": "CTRB-002 points at a list that only a Note held. A Note can be reworded in place, so the list could change with no Rule changing state. Each provider is now listed by a Rule of its own, and a later provider is a new Rule.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "CTRB-010/01",
+      "rule_ref": "CTRB-010",
+      "type": "rationale",
+      "content": "CTRB-004 lets a Realm declare contributors, and a sub-realm is a Realm. CTRB-006 has a sub-realm use those of its parent. With a list of its own, CTRB-005 would bind the `added_by` of its new Rules and Notes to that list and CTRB-006 to the parent's. One list for the Realm tree leaves one answer.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "CTRB-011/01",
+      "rule_ref": "CTRB-011",
+      "type": "rationale",
+      "content": "No Rule said whether `added_by` may change. Two Notes spoke of a rewrite of contributor identifiers (NTE-010/01, NTE-044/01), and a tool rewrites every `added_by` of a Realm in one command. An identifier changes when a contributor is renamed at the provider or moves to another provider; the contributor does not. NTE-044 bars even that change on a Note of type `override_ack`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "CTRB-011/02",
+      "rule_ref": "CTRB-011",
+      "type": "example",
+      "content": "Rule ORD-004 was added by `github:alice`. The account is renamed to `alice-b`: changing the `added_by` of ORD-004 to `github:alice-b` complies. Changing it to `github:bob`, the identifier of another person, does not.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
       "revision": 0
     }
   ]

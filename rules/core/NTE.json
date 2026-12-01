@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.50.0",
-    "timestamp": "2026-11-28T07:43:23Z",
-    "hash": "blake3:5f96d7180f0f274b7131e1bc88a3bff4864808952ca6c158fb7f45ea68f5eaff"
+    "version": "0.50.17",
+    "timestamp": "2026-12-01T14:46:02Z",
+    "hash": "blake3:4881b1a3766cff31f54d81dca216a897119ad57be5ec4df74396f0e90b86d4d8"
   },
   "rules": [
     {
@@ -406,6 +406,51 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
       "supersedes": null
+    },
+    {
+      "id": "NTE-045",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note on a Rule in state Published or Implemented MUST NOT cite a Draft Rule of its own Realm tree.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "supersedes": null
+    },
+    {
+      "id": "NTE-046",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note of type `applies_to` IS a statement of where its Rule applies.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
+    },
+    {
+      "id": "NTE-047",
+      "revision": 0,
+      "state": "D",
+      "body": "A Rule MUST NOT hold more than one Note of type `applies_to`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
+    },
+    {
+      "id": "NTE-048",
+      "revision": 1,
+      "state": "D",
+      "body": "The Notes of type `applies_to` on a Rule MUST NOT change in or after the change in which the Rule leaves Draft.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "supersedes": null
+    },
+    {
+      "id": "NTE-049",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note associated with a Rule MUST be of type `rationale`, `example`, `counter_example`, `reference`, `applies_to`, `changelog`, `clarification`, `deprecation_notice`, `supersedes`, `extends`, `related`, `standard`, `structured` or `override_ack`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
     }
   ],
   "notes": [
@@ -539,9 +584,90 @@
       "id": "NTE-010/01",
       "rule_ref": "NTE-010",
       "type": "clarification",
-      "content": "For these types, `added_by` is attribution, and a rewrite of contributor identifiers may change it. An `override_ack` Note differs (NTE-044).",
+      "content": "For these types, `added_by` is attribution, and a rewrite of contributor identifiers may change it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-27",
+      "revision": 1
+    },
+    {
+      "id": "NTE-045/01",
+      "rule_ref": "NTE-045",
+      "type": "rationale",
+      "content": "Published and Implemented text is final (RUL-007), and a Note that explains it by citing a Draft Rule rests on text that may still change. RULST-013 holds a Rule's body to this; this Rule holds its Notes to it. A Note on a Draft Rule may cite a Draft Rule, since both can still be revised before either is Published.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "NTE-045/02",
+      "rule_ref": "NTE-045",
+      "type": "clarification",
+      "content": "The condition is read on the result of a change: a change that publishes a Rule while one of its Notes cites a Draft Rule breaks it, unless the cited Rule is Published in the same change. That holds also for a Note of a type that never changes (NTE-010), so the cited Rule is Published first. What counts as a citation is set by RUL-029 and RUL-030.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "NTE-046/01",
+      "rule_ref": "NTE-046",
+      "type": "rationale",
+      "content": "The type is in the list of Note types and is given to an evaluator with the Rule, and no Rule said what it is. It differs from the other types in purpose: a rationale or a clarification explains what the Body says, and this one limits where the Body applies.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "NTE-046/02",
+      "rule_ref": "NTE-046",
+      "type": "example",
+      "content": "Note STDREF-002/01 is of this type and reads: \"The `standards` array of a Realm manifest or an Entity file in a rule directory, not any other data of that name.\"",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "NTE-047/01",
+      "rule_ref": "NTE-047",
+      "type": "rationale",
+      "content": "With two such Notes, nothing says whether the Rule applies where both hold or where either does. One Note states the whole scope.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "NTE-048/01",
+      "rule_ref": "NTE-048",
+      "type": "rationale",
+      "content": "Where a Rule applies is part of what it requires. A Note of this type added to a Published or Implemented Rule, or changed there, would narrow or widen the Rule with no change of state and no new Rule, which RUL-007 and RUL-014 exist to prevent. The scope is set while the Rule is in Draft and is published with it; a different scope takes a new Rule that supersedes this one. Retyping is covered because a Note of another type is no longer read as scope.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "NTE-048/02",
+      "rule_ref": "NTE-048",
+      "type": "example",
+      "content": "Entity ORD owns a Published Rule ORD-004 with an `applies_to` Note that limits it to the public API. Rewording that Note, or retyping it to `reference`, does not comply. To widen the requirement to internal calls, a Rule ORD-007 supersedes ORD-004 and carries its own `applies_to` Note, added while ORD-007 is in Draft.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "NTE-048/03",
+      "rule_ref": "NTE-048",
+      "type": "clarification",
+      "content": "The Notes of this type on a Rule change when one is added, when the content of one changes, and when a Note is retyped to or from this type.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-11-30",
+      "revision": 1
+    },
+    {
+      "id": "NTE-049/01",
+      "rule_ref": "NTE-049",
+      "type": "rationale",
+      "content": "NTE-031 lists the types a Realm Note takes. The types of a Note on a Rule were listed only in the Entity schema, which is generated from the Rules, with no Rule as the source of the list. This Rule lists the types and does not say what each one is for.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
       "revision": 0
     }
   ]

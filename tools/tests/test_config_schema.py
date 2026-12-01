@@ -30,9 +30,13 @@ COVERAGE_RULES = rules(
     "IS an entry in the `coverage` array of the `refs` object in config.yaml.",
     "MUST have an `entities` property holding an array of at least one Entity Unique Identifier.",
     "MUST have a `files` property holding an array of at least one file pattern.",
-    "MAY have a `states` property holding an array of rule lifecycle state codes.",
-    "Each Rule of an Entity in `entities` whose state `states` names MUST be cited in at least one file that a "
-    "pattern in `files` matches.",
+    "MAY have a `states` property holding an array of at least one rule lifecycle state code.",
+    "Each Rule in a state that `states` names, owned by an Entity in `entities` or by an Entity it contains at "
+    "any depth, MUST be cited in at least one file that a pattern in `files` matches.",
+    "An absent `states` IS equivalent to the state codes D, P and I.",
+    "A citation in an Entity file or a Realm manifest MUST NOT count toward a coverage entry.",
+    "Each Entity Unique Identifier in `entities` MUST name an Entity of a local Realm that is a rule source "
+    "(SPCFG-005), or of one of its sub-realms.",
 )
 
 
@@ -135,6 +139,13 @@ class CoverageSchemaTest(unittest.TestCase):
     def test_rejects_an_unknown_state_code(self):
         self.rejects(refs(entry(states=["X"])))
 
+    def test_rejects_empty_states(self):
+        self.rejects(refs(entry(states=[])))
+
+    def test_accepts_an_entry_with_no_states(self):
+        self.assertNotIn("states", entry())
+        self.accepts(refs(entry()))
+
     def test_rejects_an_entity_id_the_entity_schema_rejects(self):
         for bad in ("AB", "CLAIM-009", "A" * 19):
             with self.subTest(bad=bad):
@@ -183,6 +194,12 @@ class CoverageGenerationTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             build(rules_by_entity)
 
+    def test_an_array_without_at_least_one_may_be_empty(self):
+        loose = [dict(r) for r in COVERAGE_RULES]
+        loose[3]["body"] = "MAY have a `states` property holding an array of rule lifecycle state codes."
+        states = with_coverage(loose)["properties"]["refs"]["properties"]["coverage"]["items"]["properties"]["states"]
+        self.assertNotIn("minItems", states)
+
     def test_a_string_property_keeps_its_type(self):
         schema = build(base_rules())
         self.assertEqual(schema["properties"]["rules"]["items"]["properties"]["source"], {"type": "string"})
@@ -203,6 +220,15 @@ class CoreConfigSchemaTest(unittest.TestCase):
 
     def test_rejects_an_unknown_key_in_an_entry(self):
         self.assertNotEqual(list(self.validator.iter_errors(refs(entry(exclude=["x.md"])))), [])
+
+    def test_rejects_empty_states(self):
+        # SPCFGCOV-004: `states` holds at least one state code.
+        self.assertNotEqual(list(self.validator.iter_errors(refs(entry(states=[])))), [])
+
+    def test_accepts_an_entry_with_no_states(self):
+        # SPCFGCOV-006: an absent `states` stands for D, P and I.
+        self.assertNotIn("states", entry())
+        self.assertEqual([e.message for e in self.validator.iter_errors(refs(entry()))], [])
 
     def test_keeps_the_sections_it_had(self):
         self.assertLessEqual({"rules", "evaluator", "cache", "fail_on", "evaluate_on"}, set(self.schema["properties"]))
