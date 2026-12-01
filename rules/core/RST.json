@@ -6,9 +6,9 @@
     "description": "A collection of all rules applicable to a specific entity, versioned as a unit."
   },
   "rule_set": {
-    "version": "0.5.19",
-    "timestamp": "2026-12-01T10:34:12Z",
-    "hash": "blake3:f99646dbf617584dc3ef9fd3feeffbe1ac3a5c9576d22a2df03ac121fce67e92"
+    "version": "0.5.21",
+    "timestamp": "2026-12-01T10:51:34Z",
+    "hash": "blake3:dbd61a0b5d03dea47d16060faf97881d37bd7fc0b5ba703145be116d3b38f740"
   },
   "rules": [
     {
@@ -111,9 +111,9 @@
         "parent": "RST"
       },
       "rule_set": {
-        "version": "0.5.12",
-        "timestamp": "2026-12-01T10:34:12Z",
-        "hash": "blake3:63d290c7c09886ba8da2801ba76a5afe6f5463fc12c72cb7c7666bb70d69d333"
+        "version": "0.5.14",
+        "timestamp": "2026-12-01T10:51:34Z",
+        "hash": "blake3:ebc99b3f1166ec77e0f444940a3040360a55d24a411fae985d51478b088ef369"
       },
       "rules": [
         {
@@ -156,7 +156,7 @@
           "id": "RSTHSH-005",
           "revision": 0,
           "state": "D",
-          "body": "The object MUST be serialized as RFC 8785 specifies, except that each character above U+007E is written as `\\uXXXX` escapes of its UTF-16 code units in lower-case hexadecimal.",
+          "body": "The object MUST be serialized as RFC 8785 specifies, except that an integer is written with all its decimal digits and each character above U+007E as `\\uXXXX` escapes of its UTF-16 code units in lower-case hexadecimal.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
           "supersedes": null
@@ -203,7 +203,7 @@
           "id": "RSTHSH-005/01",
           "rule_ref": "RSTHSH-005",
           "type": "rationale",
-          "content": "Two tools have to produce the same bytes from the same file, and the form was only in their code. This is the form they already produce, so no stored hash changes. RFC 8785 fixes the order of members, the absence of whitespace and the escapes inside a string; the exception keeps the output in ASCII. An Entity file holds only integer numbers and ASCII member names, by its schema, so what RFC 8785 says of other numbers and of the order of other names does not come into play.",
+          "content": "Two tools have to produce the same bytes from the same file, and the form was only in their code. This is the form they already produce, so no stored hash changes. RFC 8785 fixes the order of members, the absence of whitespace and the escapes inside a string. The two exceptions keep what the tools write: every digit of an integer, where RFC 8785 writes a number as a double and so changes an integer beyond 2^53, and output in ASCII. An Entity file holds no other kind of number and only ASCII member names, by its schema, so what RFC 8785 says of other numbers and of the order of other names does not come into play.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
           "revision": 0
