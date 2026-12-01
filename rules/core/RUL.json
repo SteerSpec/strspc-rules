@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.82",
-    "timestamp": "2026-12-01T07:36:25Z",
-    "hash": "blake3:a20f423815d6ceffefd91938f2b22d47413f3ea201c9c4fabb36b93bf7aef3a1"
+    "version": "0.28.83",
+    "timestamp": "2026-12-01T07:48:52Z",
+    "hash": "blake3:253818c327f68d290668b08501a76ea71803c9a617e9f327c80ebbd320d82c1a"
   },
   "rules": [
     {
@@ -1045,10 +1045,10 @@
       "id": "RUL-037/02",
       "rule_ref": "RUL-037",
       "type": "example",
-      "content": "Entity ORD inherits Entity BASE, and ORD-004, Implemented, overrides BASE-001. Removing the `inherits` of ORD, or changing it to name Entity OTHER, does not comply while ORD-004 is Implemented. Once ORD-004 is Retired, ORD may stop inheriting BASE. Entity PAY inherits BASE and no Rule of PAY declares `overrides`: PAY may stop inheriting BASE.",
+      "content": "Entity ORD inherits Entity BASE, and ORD-004, Implemented, overrides BASE-001. Removing the `inherits` of ORD, or changing it to name Entity OTHER, which does not inherit BASE, does not comply while ORD-004 is Implemented. Once ORD-004 is Retired, ORD may stop inheriting BASE. Entity PAY inherits BASE and no Rule of PAY declares `overrides`: PAY may stop inheriting BASE.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
-      "revision": 0
+      "revision": 1
     }
   ]
 }
