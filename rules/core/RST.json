@@ -6,9 +6,9 @@
     "description": "A collection of all rules applicable to a specific entity, versioned as a unit."
   },
   "rule_set": {
-    "version": "0.5.21",
-    "timestamp": "2026-12-01T10:51:34Z",
-    "hash": "blake3:dbd61a0b5d03dea47d16060faf97881d37bd7fc0b5ba703145be116d3b38f740"
+    "version": "0.5.25",
+    "timestamp": "2026-12-01T12:08:53Z",
+    "hash": "blake3:9885176c050b91fa83612bcf45069d9ed00a3d34e9c58404aa13cdc983b12941"
   },
   "rules": [
     {
@@ -111,9 +111,9 @@
         "parent": "RST"
       },
       "rule_set": {
-        "version": "0.5.14",
-        "timestamp": "2026-12-01T10:51:34Z",
-        "hash": "blake3:ebc99b3f1166ec77e0f444940a3040360a55d24a411fae985d51478b088ef369"
+        "version": "0.5.18",
+        "timestamp": "2026-12-01T12:08:53Z",
+        "hash": "blake3:83436cad79f8a5487de69b6efa9c9ed244ec6822eae6bc02f44372b16c1aa2fe"
       },
       "rules": [
         {
@@ -178,6 +178,15 @@
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
           "supersedes": null
+        },
+        {
+          "id": "RSTHSH-008",
+          "revision": 0,
+          "state": "D",
+          "body": "A number in an Entity file or a Realm manifest MUST be written as decimal digits only, with no sign, fraction or exponent.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -203,7 +212,7 @@
           "id": "RSTHSH-005/01",
           "rule_ref": "RSTHSH-005",
           "type": "rationale",
-          "content": "Two tools have to produce the same bytes from the same file, and the form was only in their code. This is the form they already produce, so no stored hash changes. RFC 8785 fixes the order of members, the absence of whitespace and the escapes inside a string. The two exceptions keep what the tools write: every digit of an integer, where RFC 8785 writes a number as a double and so changes an integer beyond 2^53, and output in ASCII. An Entity file holds no other kind of number and only ASCII member names, by its schema, so what RFC 8785 says of other numbers and of the order of other names does not come into play.",
+          "content": "Two tools have to produce the same bytes from the same file, and the form was only in their code. This is the form they already produce, so no stored hash changes. RFC 8785 fixes the order of members, the absence of whitespace and the escapes inside a string. The two exceptions keep what the tools write: every digit of an integer, where RFC 8785 writes a number as a double and so changes an integer beyond 2^53, and output in ASCII. An Entity file holds no other kind of number (RSTHSH-008) and, by its schema, only ASCII member names, so what RFC 8785 says of other numbers and of the order of other names does not come into play.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
           "revision": 0
@@ -231,6 +240,24 @@
           "rule_ref": "RSTHSH-007",
           "type": "rationale",
           "content": "RSTVRS-002 associates a Rule Set Version with a Rule Set Hash, and nothing required the stored value to be that hash, or to be there. A `hash` that is null is accepted today, and an Entity file that has one is not checked against its content.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTHSH-008/01",
+          "rule_ref": "RSTHSH-008",
+          "type": "rationale",
+          "content": "The schemas type each number as an integer, and that type also admits a spelling with a fraction or an exponent, `10.0` or `1e1` for ten. A tool that keeps the spelling and one that reads the value would then hash different bytes. Written as digits only, a number has one spelling, and RSTHSH-005 can say that every digit is written.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTHSH-008/02",
+          "rule_ref": "RSTHSH-008",
+          "type": "example",
+          "content": "A `revision` written `10` complies. Written `10.0`, `1e1` or `-0`, it does not.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
           "revision": 0
