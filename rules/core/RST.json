@@ -6,9 +6,9 @@
     "description": "A collection of all rules applicable to a specific entity, versioned as a unit."
   },
   "rule_set": {
-    "version": "0.5.8",
-    "timestamp": "2026-11-06T15:48:31Z",
-    "hash": "blake3:86d08682c0722f3a89ea2e91ee07a5771957c96c2f35c1f5b18dc7d6c94c2ca3"
+    "version": "0.5.25",
+    "timestamp": "2026-12-01T12:08:53Z",
+    "hash": "blake3:9885176c050b91fa83612bcf45069d9ed00a3d34e9c58404aa13cdc983b12941"
   },
   "rules": [
     {
@@ -111,9 +111,9 @@
         "parent": "RST"
       },
       "rule_set": {
-        "version": "0.5.1",
-        "timestamp": "2026-11-05T06:40:58Z",
-        "hash": "blake3:701f41dd12bf317436ee5fdb0699d8985f47026340624c150acfe0c3d2c3fcd5"
+        "version": "0.5.18",
+        "timestamp": "2026-12-01T12:08:53Z",
+        "hash": "blake3:83436cad79f8a5487de69b6efa9c9ed244ec6822eae6bc02f44372b16c1aa2fe"
       },
       "rules": [
         {
@@ -133,9 +133,136 @@
           "added_by": "github:pleberre",
           "added_at": "2026-03-07",
           "supersedes": null
+        },
+        {
+          "id": "RSTHSH-003",
+          "revision": 0,
+          "state": "D",
+          "body": "The Rule Set Hash of an Entity IS computed over the JSON object of that Entity as its Entity file holds it, the Entities it contains included.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "RSTHSH-004",
+          "revision": 0,
+          "state": "D",
+          "body": "In the object a Rule Set Hash is computed over, every `rule_set.hash` MUST be taken as null.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "RSTHSH-005",
+          "revision": 0,
+          "state": "D",
+          "body": "The object MUST be serialized as RFC 8785 specifies, except that an integer is written with all its decimal digits and each character above U+007E as `\\uXXXX` escapes of its UTF-16 code units in lower-case hexadecimal.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "RSTHSH-006",
+          "revision": 0,
+          "state": "D",
+          "body": "The stored form of a Rule Set Hash IS `blake3:` followed by the 64 lower-case hexadecimal digits of the BLAKE3 hash of the UTF-8 serialization.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "RSTHSH-007",
+          "revision": 0,
+          "state": "D",
+          "body": "The `hash` of a Rule Set MUST be the Rule Set Hash of its Entity.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "RSTHSH-008",
+          "revision": 0,
+          "state": "D",
+          "body": "A number in an Entity file or a Realm manifest MUST be written as decimal digits only, with no sign, fraction or exponent.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
-      "notes": []
+      "notes": [
+        {
+          "id": "RSTHSH-003/01",
+          "rule_ref": "RSTHSH-003",
+          "type": "rationale",
+          "content": "RSTHSH-001 says the hash is of the Rule Set content and does not say what that is. The tools that compute it hash the whole Entity object: its `entity` and `rule_set` members, its Rules, its Notes and the Entities it contains. A change to any of them changes the hash, which is what makes a Note part of the versioned Rule Set (NTE-005).",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTHSH-004/01",
+          "rule_ref": "RSTHSH-004",
+          "type": "rationale",
+          "content": "A hash cannot cover its own value. The hash of each contained Entity is left out as well, so that the content of a contained Entity counts once, as content, in the hash of the Entity that contains it.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTHSH-005/01",
+          "rule_ref": "RSTHSH-005",
+          "type": "rationale",
+          "content": "Two tools have to produce the same bytes from the same file, and the form was only in their code. This is the form they already produce, so no stored hash changes. RFC 8785 fixes the order of members, the absence of whitespace and the escapes inside a string. The two exceptions keep what the tools write: every digit of an integer, where RFC 8785 writes a number as a double and so changes an integer beyond 2^53, and output in ASCII. An Entity file holds no other kind of number (RSTHSH-008) and, by its schema, only ASCII member names, so what RFC 8785 says of other numbers and of the order of other names does not come into play.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTHSH-005/02",
+          "rule_ref": "RSTHSH-005",
+          "type": "example",
+          "content": "In the string `cafe` written with an acute accent on its last letter, that letter, U+00E9, is serialized as a backslash, the letter `u` and the four digits `00e9`. A tab inside a string is serialized as a backslash and the letter `t`, as RFC 8785 has it.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTHSH-006/01",
+          "rule_ref": "RSTHSH-006",
+          "type": "rationale",
+          "content": "RSTHSH-002 requires a Blake3 hash and does not say how it is written. The prefix names the algorithm, so that another one can be told apart later.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTHSH-007/01",
+          "rule_ref": "RSTHSH-007",
+          "type": "rationale",
+          "content": "RSTVRS-002 associates a Rule Set Version with a Rule Set Hash, and nothing required the stored value to be that hash, or to be there. A `hash` that is null is accepted today, and an Entity file that has one is not checked against its content.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTHSH-008/01",
+          "rule_ref": "RSTHSH-008",
+          "type": "rationale",
+          "content": "The schemas type each number as an integer, and that type also admits a spelling with a fraction or an exponent, `10.0` or `1e1` for ten. A tool that keeps the spelling and one that reads the value would then hash different bytes. Written as digits only, a number has one spelling, and RSTHSH-005 can say that every digit is written.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTHSH-008/02",
+          "rule_ref": "RSTHSH-008",
+          "type": "example",
+          "content": "A `revision` written `10` complies. Written `10.0`, `1e1` or `-0`, it does not.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        }
+      ]
     }
   ],
   "notes": []
