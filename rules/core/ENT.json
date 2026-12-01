@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.18.10",
-    "timestamp": "2026-12-01T10:11:52Z",
-    "hash": "blake3:bb84ab39d334146ceaa2cfe4548825bedfe1c3e16b6edbdecd93237aab7c6364"
+    "version": "0.18.13",
+    "timestamp": "2026-12-01T14:46:02Z",
+    "hash": "blake3:6285113a8a1cf5fc16dfefd1e8eb7f976f0a7ccca05602d05aef23696d0501bb"
   },
   "rules": [
     {
@@ -229,9 +229,9 @@
         "parent": "ENT"
       },
       "rule_set": {
-        "version": "0.7.1",
-        "timestamp": "2026-11-05T06:40:58Z",
-        "hash": "blake3:93da5c3b24e40551d53678c8a532ed82107cc4a2de0004ca57e6b5606d8096e4"
+        "version": "0.7.4",
+        "timestamp": "2026-12-01T14:46:02Z",
+        "hash": "blake3:e7e4ff7e1fcc13f51f832b5fed573ecf8635da48f2979960b6061a38933e5e81"
       },
       "rules": [
         {
@@ -260,9 +260,37 @@
           "added_by": "github:pleberre",
           "added_at": "2026-03-07",
           "supersedes": null
+        },
+        {
+          "id": "ENTUQID-004",
+          "revision": 0,
+          "state": "D",
+          "body": "An Entity Unique Identifier MUST hold only the upper-case letters A to Z and the digits 0 to 9.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": "ENTUQID-002"
         }
       ],
-      "notes": []
+      "notes": [
+        {
+          "id": "ENTUQID-004/01",
+          "rule_ref": "ENTUQID-004",
+          "type": "rationale",
+          "content": "ENTUQID-002 allows letters or numbers and does not say which letters or which case. The identifier of a Rule starts with the Entity Unique Identifier, and the Entity schema admits only upper case there: an Entity named `Abc` was valid and could never own a Rule. Two identifiers that differ only by case, `ABC` and `Abc`, were also two Entities, while their Entity files have the same name on a file system that ignores case.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "ENTUQID-004/02",
+          "rule_ref": "ENTUQID-004",
+          "type": "example",
+          "content": "`ORD` and `V07S01` comply. `Ord`, `ord` and `ORD_1` do not.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        }
+      ]
     }
   ],
   "notes": [

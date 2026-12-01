@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.50.15",
-    "timestamp": "2026-11-30T19:56:41Z",
-    "hash": "blake3:5a4f17582803a6eb85e72643a02cd3fb6eb3814d255f0f6a398fff6fd94fbd05"
+    "version": "0.50.17",
+    "timestamp": "2026-12-01T14:46:02Z",
+    "hash": "blake3:4881b1a3766cff31f54d81dca216a897119ad57be5ec4df74396f0e90b86d4d8"
   },
   "rules": [
     {
@@ -442,6 +442,15 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
       "supersedes": null
+    },
+    {
+      "id": "NTE-049",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note associated with a Rule MUST be of type `rationale`, `example`, `counter_example`, `reference`, `applies_to`, `changelog`, `clarification`, `deprecation_notice`, `supersedes`, `extends`, `related`, `standard`, `structured` or `override_ack`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
     }
   ],
   "notes": [
@@ -651,6 +660,15 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
       "revision": 1
+    },
+    {
+      "id": "NTE-049/01",
+      "rule_ref": "NTE-049",
+      "type": "rationale",
+      "content": "NTE-031 lists the types a Realm Note takes. The types of a Note on a Rule were listed only in the Entity schema, which is generated from the Rules, with no Rule as the source of the list. This Rule lists the types and does not say what each one is for.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
     }
   ]
 }
