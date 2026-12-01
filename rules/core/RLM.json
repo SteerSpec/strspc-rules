@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.44.37",
-    "timestamp": "2026-12-01T08:17:55Z",
-    "hash": "blake3:5420a8c5f8929fa42697f702d4e0f4b9c1555059f4ba031e7c51ce5f90b393fc"
+    "version": "0.44.40",
+    "timestamp": "2026-12-01T10:11:52Z",
+    "hash": "blake3:a298c290effe63d8e4b9457954462d1c761ae4b45bd6de6d7e4035ad53610d25"
   },
   "rules": [
     {
@@ -243,6 +243,15 @@
       "body": "The manifest of a sub-realm MUST NOT declare a Rule Identifier Format.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
+      "supersedes": null
+    },
+    {
+      "id": "RLM-027",
+      "revision": 0,
+      "state": "D",
+      "body": "A sub-realm MUST NOT declare a dependency on a Realm that its parent Realm declares a dependency on.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
       "supersedes": null
     }
   ],
@@ -1536,6 +1545,24 @@
       "content": "A `rule_identifier_format` field that is null or absent declares none.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RLM-027/01",
+      "rule_ref": "RLM-027",
+      "type": "rationale",
+      "content": "RLM-014 has a sub-realm inherit the dependencies of its parent and lets it declare additional ones. It does not say what a second declaration for the same Realm does. With two, one Realm tree would read that Realm at two versions. A sub-realm takes the dependency as its parent declares it, as it takes its parent's Rule Identifier Format (RLM-015) and contributors (CTRB-006).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RLM-027/02",
+      "rule_ref": "RLM-027",
+      "type": "example",
+      "content": "Realm APP depends on Realm BASE at 3.0.0. Its sub-realm `app.api` declares a dependency on Realm LIB, which APP does not declare: that complies. A dependency of `app.api` on BASE, at 3.0.0 or at any other version, does not.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
       "revision": 0
     }
   ]
