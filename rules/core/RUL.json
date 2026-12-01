@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.79",
-    "timestamp": "2026-11-30T16:48:23Z",
-    "hash": "blake3:06730401afca1ff2dd93e5ec434f91d76fe040d5830e7b89e0b751d64ec10304"
+    "version": "0.28.82",
+    "timestamp": "2026-12-01T07:36:25Z",
+    "hash": "blake3:a20f423815d6ceffefd91938f2b22d47413f3ea201c9c4fabb36b93bf7aef3a1"
   },
   "rules": [
     {
@@ -334,6 +334,15 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
       "supersedes": "RUL-011"
+    },
+    {
+      "id": "RUL-037",
+      "revision": 0,
+      "state": "D",
+      "body": "An `overrides` declaration on a Rule that is not Abandoned, Retired or Terminated MUST name a Rule owned by an Entity that its Entity inherits, directly or through other Entities.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -1021,6 +1030,24 @@
       "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Implemented Rule S overrides R. B's Rule S2 supersedes S and declares no `overrides`. Once S2 is Published, S still replaces R and S2 does not. Once S is Retired, R is in B's effective rule set again, beside S2.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
+      "revision": 0
+    },
+    {
+      "id": "RUL-037/01",
+      "rule_ref": "RUL-037",
+      "type": "rationale",
+      "content": "RUL-009 lets a Rule override an inherited Rule, and no Rule required the Rule named to belong to an Entity that the overriding Entity inherits. When an Entity stops inheriting, or inherits another Entity (ENT-006), an override left behind names a Rule out of its reach. This Rule keeps the inheritance in place for as long as an override relies on it. It looks at who owns the Rule named, not at the state of that Rule.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RUL-037/02",
+      "rule_ref": "RUL-037",
+      "type": "example",
+      "content": "Entity ORD inherits Entity BASE, and ORD-004, Implemented, overrides BASE-001. Removing the `inherits` of ORD, or changing it to name Entity OTHER, does not comply while ORD-004 is Implemented. Once ORD-004 is Retired, ORD may stop inheriting BASE. Entity PAY inherits BASE and no Rule of PAY declares `overrides`: PAY may stop inheriting BASE.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
       "revision": 0
     }
   ]
