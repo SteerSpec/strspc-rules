@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.12.51",
-    "timestamp": "2026-12-01T09:27:36Z",
-    "hash": "blake3:416338ec6aeccae827134de020afa85622b99d0f2d805d28c9501d148b8aa337"
+    "version": "0.12.59",
+    "timestamp": "2026-12-01T09:36:10Z",
+    "hash": "blake3:f70b546681ea2e1ba6c29011a4062f898bbbef424b31cf4324578e3f642af815"
   },
   "rules": [
     {
@@ -127,6 +127,15 @@
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
       "supersedes": null
+    },
+    {
+      "id": "SPCFG-014",
+      "revision": 0,
+      "state": "D",
+      "body": "A Configuration HAS an evaluator when it declares an `evaluator` object whose `provider` is neither null nor `static-only`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -139,9 +148,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.5.6",
-        "timestamp": "2026-12-01T09:27:36Z",
-        "hash": "blake3:6936d5223c52f458fe682f756fb7f69c4f646e56f74ca1638686d7a02a4fb1dd"
+        "version": "0.5.9",
+        "timestamp": "2026-12-01T09:36:10Z",
+        "hash": "blake3:f7011dfda7b1d9e76fc166225c5a4a8f033932dffe60a348e49b48cd768c61fb"
       },
       "rules": [
         {
@@ -188,6 +197,15 @@
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
           "supersedes": null
+        },
+        {
+          "id": "SPCFGSRC-006",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule Source with `scope` `local` MUST have a `source` that is a directory of the project.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -223,6 +241,24 @@
           "rule_ref": "SPCFGSRC-005",
           "type": "rationale",
           "content": "A Rule of a `local` source is not judged on a file outside the directory tree of the source. The scope is a limit on where the Rule applies, not a hint that an evaluator may set aside.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGSRC-006/01",
+          "rule_ref": "SPCFGSRC-006",
+          "type": "rationale",
+          "content": "The Rules of a `local` source apply only to the files within the directory tree of the source (SPCFGSRC-005). A source fetched from elsewhere has no file of the project in its tree, so its Rules would apply to nothing while the Configuration lists them.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGSRC-006/02",
+          "rule_ref": "SPCFGSRC-006",
+          "type": "example",
+          "content": "A Rule Source with `source: ./services/billing/rules/` and `scope: local` complies: its Rules apply to the files under that directory. One with `source: github://acme/rules@v1/rules` and `scope: local` does not.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
           "revision": 0
@@ -363,9 +399,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.4.3",
-        "timestamp": "2026-12-01T09:27:36Z",
-        "hash": "blake3:65ebb70d37890deda2736ee1ff9d14d34431e0a5c9ec2e94b00efdad6318664e"
+        "version": "0.4.6",
+        "timestamp": "2026-12-01T09:36:10Z",
+        "hash": "blake3:6b225e179f96e699a80ae2f785aa5bd9c259712fa54beae3b9e944f6ce19fac5"
       },
       "rules": [
         {
@@ -394,6 +430,15 @@
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
           "supersedes": null
+        },
+        {
+          "id": "SPCFGFAIL-004",
+          "revision": 0,
+          "state": "D",
+          "body": "A Configuration whose `fail_on` names a state MUST have an evaluator.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -411,6 +456,24 @@
           "rule_ref": "SPCFGFAIL-003",
           "type": "rationale",
           "content": "A violation is found only by evaluating a Rule. When the evaluator cannot be reached, or answers for some Rules and not others, a Rule in a state of `fail_on` would otherwise pass unjudged, and the configuration would read as strict and block nothing. A Rule that is not sent to the evaluator is not a case of this Rule: one in a state that `evaluate_on` leaves out, one of a Standard Realm, or any Rule when no evaluator is configured.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGFAIL-004/01",
+          "rule_ref": "SPCFGFAIL-004",
+          "type": "rationale",
+          "content": "A violation is found only by evaluating a Rule. A Configuration that names states in `fail_on` and has no evaluator reads as strict and can fail on no violation.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGFAIL-004/02",
+          "rule_ref": "SPCFGFAIL-004",
+          "type": "example",
+          "content": "A Configuration with `fail_on: [I]` and `provider: null` does not comply. It complies with `provider: claude`, or with no `fail_on`.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
           "revision": 0
@@ -687,6 +750,15 @@
       "content": "`fail_on: [I]` with no `evaluate_on` is valid, since the list that then applies holds I (SPCFG-012). `fail_on: [I]` with `evaluate_on: [D]` or `evaluate_on: []` is not. `fail_on: [R]` with no `evaluate_on` is not either; `evaluate_on: [D, P, I, R]` makes it valid. A configuration with no `fail_on` is valid with any `evaluate_on`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
+      "revision": 0
+    },
+    {
+      "id": "SPCFG-014/01",
+      "rule_ref": "SPCFG-014",
+      "type": "rationale",
+      "content": "SPCFG-006 lets a Configuration configure an evaluator, and SPCFGEVAL-002 lets its `provider` be null. Only Notes said that a null `provider`, the value `static-only` or a missing `evaluator` object each mean that no Rule is evaluated. This Rule says when a Configuration has an evaluator, so that other Rules can rely on it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-01",
       "revision": 0
     }
   ]
