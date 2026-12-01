@@ -75,7 +75,7 @@ flowchart LR
 
     D --> P --> I --> R --> T
     D --> A
-    P -.->|superseded| T
+    P -.->|"superseded, or in a Standard Realm"| T
 
     classDef draft fill:#161B22,stroke:#6E7681,color:#E6EDF3
     classDef published fill:#161B22,stroke:#238636,color:#E6EDF3
@@ -92,6 +92,8 @@ a rule enters each state only from a state the diagram shows before it.
 
 A Published rule can also go straight to Terminated once a rule that supersedes it has reached Published.
 `RULST-012` states that transition, and `strspc diff` accepts it.
+A Draft change to `RULST-020` adds a second case: a Published rule of a Standard Realm can be Terminated with no
+successor. `strspc diff` does not accept that yet.
 
 Two Draft rules make the hand-over to a successor a requirement.
 A rule can't stay Published once a rule superseding it is Published (`RULST-014`).
