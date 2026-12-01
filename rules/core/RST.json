@@ -6,9 +6,9 @@
     "description": "A collection of all rules applicable to a specific entity, versioned as a unit."
   },
   "rule_set": {
-    "version": "0.5.25",
-    "timestamp": "2026-12-01T12:08:53Z",
-    "hash": "blake3:9885176c050b91fa83612bcf45069d9ed00a3d34e9c58404aa13cdc983b12941"
+    "version": "0.5.32",
+    "timestamp": "2026-12-01T16:41:45Z",
+    "hash": "blake3:8cf35ca8b5435ef0290f730a0f8f2522c4d48fd854fa1841436ef83717a768ef"
   },
   "rules": [
     {
@@ -58,9 +58,9 @@
         "parent": "RST"
       },
       "rule_set": {
-        "version": "0.8.1",
-        "timestamp": "2026-11-05T06:40:58Z",
-        "hash": "blake3:64c05579ea1db0d1d56fbecf2774cfddc36d10b70e895298645368cefb4c3b79"
+        "version": "0.8.8",
+        "timestamp": "2026-12-01T16:41:45Z",
+        "hash": "blake3:1ef0b72870f91eb951946b9f5a2ecc9527587c4006a2bbc64b500687c36ed21e"
       },
       "rules": [
         {
@@ -98,9 +98,73 @@
           "added_by": "github:pleberre",
           "added_at": "2026-03-07",
           "supersedes": null
+        },
+        {
+          "id": "RSTVRS-005",
+          "revision": 0,
+          "state": "D",
+          "body": "A change that changes the Rule Set Hash of an Entity MUST raise its Rule Set Version, by the precedence of semantic versioning.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "RSTVRS-006",
+          "revision": 0,
+          "state": "D",
+          "body": "The timestamp of a Rule Set Version MUST be written as `YYYY-MM-DDThh:mm:ssZ`.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "RSTVRS-007",
+          "revision": 0,
+          "state": "D",
+          "body": "A change that raises the Rule Set Version of an Entity MUST set its timestamp to a later time.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "supersedes": null
         }
       ],
-      "notes": []
+      "notes": [
+        {
+          "id": "RSTVRS-005/01",
+          "rule_ref": "RSTVRS-005",
+          "type": "rationale",
+          "content": "RST-002 has a Rule Set Version define one set of changes, and no Rule said that a change takes a new version or a higher one. The hash covers the Entity and the Entities it contains (RSTHSH-003), so a change to a contained Entity raises the version of that Entity and of each Entity that contains it. How far a version rises is left to the Realm.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTVRS-005/02",
+          "rule_ref": "RSTVRS-005",
+          "type": "example",
+          "content": "Entity ORD is at version 1.4.2 and contains Entity ORDLN at version 0.3.0. A Note is added to Rule ORDLN-002: ORDLN goes to 0.3.1 or higher, and ORD to 1.4.3 or higher. Leaving ORD at 1.4.2, or setting ORDLN to 0.2.9, does not comply.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTVRS-006/01",
+          "rule_ref": "RSTVRS-006",
+          "type": "rationale",
+          "content": "RSTVRS-003 has the timestamp in UTC and no Rule said how it is written. The Entity schema fixes only its start, so a value with an offset from UTC or with text after the seconds is accepted.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "RSTVRS-007/01",
+          "rule_ref": "RSTVRS-007",
+          "type": "rationale",
+          "content": "A higher version with an earlier timestamp would put the versions of an Entity in one order by number and in another by time.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-01",
+          "revision": 0
+        }
+      ]
     },
     {
       "$schema": "./_schema/entity.v1.schema.json",
