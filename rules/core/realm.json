@@ -3,7 +3,13 @@
   "realm": {
     "id": "dev.steerspec.core",
     "title": "SteerSpec Core Rules",
-    "version": "1.28.0"
+    "version": "1.28.0",
+    "contributors": [
+      {
+        "id": "github:pleberre",
+        "github_id": 12068608
+      }
+    ]
   },
   "dependencies": [],
   "rule_identifier_format": null
