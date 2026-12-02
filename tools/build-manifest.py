@@ -13,15 +13,14 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from hash_util import compute_hash
+from hash_util import compute_hash, load_file
 
 
 def build_manifest(version: str, rules_dir: Path, schema_dir: Path) -> dict:
     """Build manifest dict from rule and schema files."""
     rules = []
     for path in sorted(f for f in rules_dir.glob("*.json") if f.name != "realm.json"):
-        with open(path, encoding="utf-8") as f:
-            data = json.load(f)
+        data = load_file(path)
 
         stored_hash = data.get("rule_set", {}).get("hash")
         if stored_hash is None:
@@ -61,8 +60,7 @@ def build_manifest(version: str, rules_dir: Path, schema_dir: Path) -> dict:
     realm_path = rules_dir / "realm.json"
     realm = None
     if realm_path.exists():
-        with open(realm_path, encoding="utf-8") as f:
-            realm_data = json.load(f)
+        realm_data = load_file(realm_path)
         realm = realm_data.get("realm")
         if realm is None or not isinstance(realm, dict):
             raise ValueError(f"invalid realm.json in {realm_path}: missing top-level 'realm' object")
