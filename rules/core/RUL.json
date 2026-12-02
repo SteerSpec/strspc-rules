@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.92",
-    "timestamp": "2026-12-01T08:31:21Z",
-    "hash": "blake3:e13d18406f9df2c98af49f51f783c425131146a6acfbb18624bc0679e03e67b1"
+    "version": "0.30.1",
+    "timestamp": "2026-12-02T08:44:52Z",
+    "hash": "blake3:0c0bf08e51dc56604202fecfd98473e639c2315c44138b6107505cb199513eb8"
   },
   "rules": [
     {
@@ -266,7 +266,7 @@
     {
       "id": "RUL-029",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A citation of a Rule IS that Rule's identifier `<EUID>-NNN`, or its qualified form `<realm-id>:<EUID>-NNN`, written in a text and neither preceded by a letter, a digit, a colon or a dot nor followed by a letter or a digit.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -275,7 +275,7 @@
     {
       "id": "RUL-030",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A range written as two identifiers of one Entity joined by `to` IS a citation of each Rule of that Entity from the first to the last.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -373,9 +373,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.23.31",
-        "timestamp": "2026-12-01T08:17:56Z",
-        "hash": "blake3:70541a9050ac6fe72a17e145817476300f249102992515b5144b6a2cc7b8560c"
+        "version": "0.24.0",
+        "timestamp": "2026-12-02T08:44:52Z",
+        "hash": "blake3:12d143150f88bf5aa39025846c9bacb8ce3ac78dce1f51605169e1a68cb7dc8a"
       },
       "rules": [
         {
@@ -489,7 +489,7 @@
         {
           "id": "RULST-013",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "The body of a Rule in state Published or Implemented MUST NOT cite a Draft Rule of its own Realm tree.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-27",
