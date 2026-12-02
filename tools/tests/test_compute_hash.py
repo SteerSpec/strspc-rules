@@ -56,6 +56,20 @@ class CheckModeTest(unittest.TestCase):
         self.assertIn("stored hash", err)
         self.assertEqual(self.path.read_bytes(), before)
 
+    def test_wrong_hash_on_a_contained_entity_fails(self):
+        # The hash of X takes the hash of XSUB as null, so only XSUB's own comparison shows it.
+        sub = {"entity": {"id": "XSUB", "parent": "X"}, "rule_set": {"hash": "blake3:" + "0" * 64}, "rules": []}
+        data = json.loads(entity())
+        data["sub_entities"] = [sub]
+        data["rule_set"]["hash"] = compute_hash(data)
+        self.path.write_text(json.dumps(data), encoding="utf-8")
+        code, err = run("--check", str(self.path))
+        self.assertEqual(code, 1)
+        self.assertIn("XSUB: stored hash", err)
+        sub["rule_set"]["hash"] = compute_hash(sub)
+        self.path.write_text(json.dumps(data), encoding="utf-8")
+        self.assertEqual(run("--check", str(self.path))[0], 0)
+
     def test_number_not_written_as_digits_only_fails(self):
         # -0 has the value and the hash of 0, so only the spelling shows it.
         self.write_with_hash()

@@ -10,8 +10,9 @@ Sets rule_set.hash to "blake3:<hex>" computed over canonical JSON
 Refuses a file with a number not written as decimal digits only (RSTHSH-008).
 
 With --check, writes nothing: exits 1 when a file holds such a number or a
-stored hash that is not the computed one. If no files are given, it also
-reads rules/core/realm.json, which has numbers and no rule_set.
+stored hash that is not the computed one, on the entity or on an entity it
+contains. If no files are given, it also reads rules/core/realm.json, which
+has numbers and no rule_set.
 """
 
 import json
@@ -45,6 +46,23 @@ def process_file(path: Path) -> bool:
     return True
 
 
+def _hash_mismatches(entity: dict) -> list[tuple[str, str | None, str]]:
+    """List (entity id, stored hash, computed hash) for an entity and each entity it contains.
+
+    The hash of an entity takes every contained rule_set.hash as null, so a wrong hash on a
+    contained entity leaves the hash of the entity that contains it unchanged: each is compared.
+    """
+    found = []
+    stored_hash = entity.get("rule_set", {}).get("hash")
+    computed_hash = compute_hash(entity)
+    if stored_hash != computed_hash:
+        found.append((entity.get("entity", {}).get("id", "?"), stored_hash, computed_hash))
+    for sub in entity.get("sub_entities") or []:
+        if isinstance(sub, dict):
+            found.extend(_hash_mismatches(sub))
+    return found
+
+
 def check_file(path: Path) -> bool:
     """Read a file and compare its stored hash, writing nothing. Returns True when it complies."""
     try:
@@ -56,12 +74,13 @@ def check_file(path: Path) -> bool:
     if "rule_set" not in data:
         return True
 
-    stored_hash = data["rule_set"].get("hash")
-    computed_hash = compute_hash(data)
-    if stored_hash != computed_hash:
-        print(f"error: {path}: stored hash {stored_hash} is not the computed {computed_hash}", file=sys.stderr)
-        return False
-    return True
+    mismatches = _hash_mismatches(data)
+    for entity_id, stored_hash, computed_hash in mismatches:
+        print(
+            f"error: {path}: {entity_id}: stored hash {stored_hash} is not the computed {computed_hash}",
+            file=sys.stderr,
+        )
+    return not mismatches
 
 
 def main(argv: list[str] | None = None) -> int:
