@@ -7,19 +7,19 @@ Usage:
 If no files are given, processes all rules/core/*.json files.
 Sets rule_set.hash to "blake3:<hex>" computed over canonical JSON
 (sorted keys, minified) with the hash field set to null.
+Refuses a file with a number not written as decimal digits only (RSTHSH-008).
 """
 
 import json
 import sys
 from pathlib import Path
 
-from hash_util import compute_hash
+from hash_util import compute_hash, load_file
 
 
 def process_file(path: Path) -> bool:
     """Compute and update hash in a single entity file. Returns True if changed."""
-    with open(path, encoding="utf-8") as f:
-        data = json.load(f)
+    data = load_file(path)
 
     if "rule_set" not in data:
         print(f"  {path.name}: skipped (no rule_set)")
@@ -54,8 +54,12 @@ def main() -> int:
 
     changed = 0
     for path in files:
-        if process_file(path):
-            changed += 1
+        try:
+            if process_file(path):
+                changed += 1
+        except ValueError as e:
+            print(f"error: {e}", file=sys.stderr)
+            return 1
 
     print(f"\nProcessed {len(files)} file(s), {changed} updated.")
     return 0
