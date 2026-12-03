@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.12.59",
-    "timestamp": "2026-12-01T09:36:10Z",
-    "hash": "blake3:f70b546681ea2e1ba6c29011a4062f898bbbef424b31cf4324578e3f642af815"
+    "version": "0.16.5",
+    "timestamp": "2026-12-03T11:39:58Z",
+    "hash": "blake3:6406c3edcaf1a92d05c3983b2fe38e90ec3a80601cddadb5a714d5bf5c018f0a"
   },
   "rules": [
     {
@@ -86,7 +86,7 @@
     {
       "id": "SPCFG-009",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "MAY declare an `evaluate_on` array of rule lifecycle state codes restricting which rules are sent to the evaluator.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-18",
@@ -113,7 +113,7 @@
     {
       "id": "SPCFG-012",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An absent `evaluate_on` IS equivalent to the state codes D, P and I.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -122,7 +122,7 @@
     {
       "id": "SPCFG-013",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "Each state code of `fail_on` MUST be a state code of `evaluate_on`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -131,7 +131,7 @@
     {
       "id": "SPCFG-014",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Configuration HAS an evaluator when it declares an `evaluator` object whose `provider` is neither null nor `static-only`.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -148,9 +148,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.5.9",
-        "timestamp": "2026-12-01T09:36:10Z",
-        "hash": "blake3:f7011dfda7b1d9e76fc166225c5a4a8f033932dffe60a348e49b48cd768c61fb"
+        "version": "0.8.0",
+        "timestamp": "2026-12-03T11:39:57Z",
+        "hash": "blake3:85aa7b48f88c35a5286befcebbb00f536fd9cb075256f14d6a67a9c9903dc9ac"
       },
       "rules": [
         {
@@ -183,7 +183,7 @@
         {
           "id": "SPCFGSRC-004",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "Scope `global` IS the application of the Rules of a Rule Source to every file of the project.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
@@ -192,7 +192,7 @@
         {
           "id": "SPCFGSRC-005",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "Scope `local` IS the application of the Rules of a Rule Source only to the files within the directory tree of that source.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
@@ -201,7 +201,7 @@
         {
           "id": "SPCFGSRC-006",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule Source with `scope` `local` MUST have a `source` that is a directory of the project.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
@@ -274,9 +274,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.4.4",
-        "timestamp": "2026-11-26T20:06:21Z",
-        "hash": "blake3:dbbacb66cb2d455a2a48058546025e95a9f32970b5d47c69715299fb75c1a1ab"
+        "version": "0.6.0",
+        "timestamp": "2026-12-03T11:39:58Z",
+        "hash": "blake3:840f35bf46a3132438182d7f42bfc028f06ce7e7491489e670fb1472c9c5e7a4"
       },
       "rules": [
         {
@@ -309,7 +309,7 @@
         {
           "id": "SPCFGEVAL-004",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "MAY have a `model` property of type string.",
           "added_by": "github:pleberre",
           "added_at": "2026-10-18",
@@ -318,7 +318,7 @@
         {
           "id": "SPCFGEVAL-005",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "MAY have an `effort` property with allowed values: low, medium, high, xhigh, max.",
           "added_by": "github:pleberre",
           "added_at": "2026-10-18",
