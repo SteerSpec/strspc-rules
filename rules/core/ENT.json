@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.21.0",
-    "timestamp": "2026-12-03T08:12:45Z",
-    "hash": "blake3:eab7b187595947d96f272d01064fe76773319ae3322493cc56095c742e287f06"
+    "version": "0.21.1",
+    "timestamp": "2026-12-03T11:54:17Z",
+    "hash": "blake3:9ad5e0e1885b73366a2a154d4fc6c6f3d5c3ba667fa739459887f7860fb3f6be"
   },
   "rules": [
     {
@@ -229,9 +229,9 @@
         "parent": "ENT"
       },
       "rule_set": {
-        "version": "0.7.4",
-        "timestamp": "2026-12-01T14:46:02Z",
-        "hash": "blake3:e7e4ff7e1fcc13f51f832b5fed573ecf8635da48f2979960b6061a38933e5e81"
+        "version": "0.8.0",
+        "timestamp": "2026-12-03T11:54:17Z",
+        "hash": "blake3:472716aab89c149154fb48054fe81566cb58195092d2bc42468cb9b108c2acf6"
       },
       "rules": [
         {
@@ -264,7 +264,7 @@
         {
           "id": "ENTUQID-004",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "An Entity Unique Identifier MUST hold only the upper-case letters A to Z and the digits 0 to 9.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
