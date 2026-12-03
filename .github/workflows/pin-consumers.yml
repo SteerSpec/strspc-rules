@@ -178,6 +178,29 @@ jobs:
           python3 tools/pin_core.py apply --repo-dir consumer --new "$VERSION" \
             --schema-dir core-release/rules/core/_schema $FILES >> "$GITHUB_OUTPUT"
 
+      # pin_core.py rewrites the dependencies of rules/realm.json, which stales
+      # a manifest hash (RLMMNFST-013, RM025 in the consumer's strict lint).
+      # The CLI is the reference implementation of that hash, so it rehashes.
+      - name: Check for a manifest hash
+        id: hashed
+        if: steps.rewrite.outputs.changed == 'true'
+        run: |
+          set -euo pipefail
+          # rehash also adds a hash to a manifest that has none: leave those as
+          # they are, adding one is the consumer's choice.
+          if jq -e 'has("hash")' consumer/rules/realm.json >/dev/null; then
+            echo "present=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: SteerSpec/strspc-CLI/.github/actions/setup-strspc@0d91fea9fe6760b2e91a7fe58c99674c00418f2f  # CLI #92
+        if: steps.hashed.outputs.present == 'true'
+        with:
+          version: ${{ vars.STRSPC_CLI_VERSION || 'latest' }}
+
+      - name: Rehash the manifest
+        if: steps.hashed.outputs.present == 'true'
+        run: strspc realm rehash --dir consumer/rules
+
       - name: Open pin pull request
         id: cpr
         if: steps.rewrite.outputs.changed == 'true'
@@ -199,7 +222,8 @@ jobs:
 
             Moves every `dev.steerspec.core` pin from `${{ steps.rewrite.outputs.old }}` to
             `${{ steps.tag.outputs.version }}` (`rules/realm.json` dependency version and source, and the
-            literal pins in: `${{ matrix.files }}`), and syncs `rules/_schema/` with the release (RM015).
+            literal pins in: `${{ matrix.files }}`), syncs `rules/_schema/` with the release (RM015), and
+            recomputes the manifest hash if `rules/realm.json` has one (RM025).
 
             Pins stay literal on purpose (RR004 exact match, reproducible resolution outside Actions).
 
