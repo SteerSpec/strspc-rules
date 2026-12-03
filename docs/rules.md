@@ -87,7 +87,7 @@ flowchart LR
     class A,R,T ended
 ```
 
-Five Draft rules (`RULST-016` to `RULST-020`) state these moves:
+Four Published rules (`RULST-016` to `RULST-019`) and the Draft rule `RULST-020` state these moves:
 a rule enters each state only from a state the diagram shows before it.
 
 A Published rule can also go straight to Terminated once a rule that supersedes it has reached Published.
