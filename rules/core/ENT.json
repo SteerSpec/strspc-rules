@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.18.14",
-    "timestamp": "2026-12-03T08:07:21Z",
-    "hash": "blake3:f1a7bbabe966e1cc158dcdc2d74128447c9314f9cd04e82a13d8ff44aa1d66cd"
+    "version": "0.21.0",
+    "timestamp": "2026-12-03T08:12:45Z",
+    "hash": "blake3:eab7b187595947d96f272d01064fe76773319ae3322493cc56095c742e287f06"
   },
   "rules": [
     {
@@ -194,7 +194,7 @@
     {
       "id": "ENT-021",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An Entity IS contained in another Entity when it is declared in the `sub_entities` array of that Entity.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -203,7 +203,7 @@
     {
       "id": "ENT-022",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A contained Entity MUST declare the Entity Unique Identifier of the Entity that contains it in a `parent` field.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -212,7 +212,7 @@
     {
       "id": "ENT-023",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An `inherits` reference MUST be resolved with the dependencies of the Realm of the Entity that declares it.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
