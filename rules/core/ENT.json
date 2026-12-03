@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.18.13",
-    "timestamp": "2026-12-01T14:46:02Z",
-    "hash": "blake3:6285113a8a1cf5fc16dfefd1e8eb7f976f0a7ccca05602d05aef23696d0501bb"
+    "version": "0.18.14",
+    "timestamp": "2026-12-03T08:07:21Z",
+    "hash": "blake3:f1a7bbabe966e1cc158dcdc2d74128447c9314f9cd04e82a13d8ff44aa1d66cd"
   },
   "rules": [
     {
@@ -334,10 +334,10 @@
       "id": "ENT-020/01",
       "rule_ref": "ENT-020",
       "type": "clarification",
-      "content": "ENT-009 names where the Rules of the inherited Entity come from. This Rule adds that an inherited Rule which that Entity replaces is not passed down, because RUL-009 already takes it out of the set of that Entity. An inheriting Entity therefore acquires a Published or Implemented override in place of the Rule it replaces. Its own Rules can name neither: RUL-009 lets `overrides` name only an inherited Rule, which the replaced Rule no longer is, and RUL-026 forbids naming an override. A Draft Rule is in no effective rule set, so a Draft override is not passed down, and the Rule it overrides is passed down unless another Rule of that Entity already replaces it.",
+      "content": "ENT-009 names where the Rules of the inherited Entity come from. This Rule adds that an inherited Rule which that Entity replaces is not passed down, because RUL-009 already takes it out of the set of that Entity. An inheriting Entity therefore acquires a Published or Implemented override in place of the Rule it replaces. Its own Rules can override neither: a Published or Implemented Rule whose `overrides` names the replaced Rule replaces nothing, since that Rule is no longer inherited, and is reported (RUL-040); RUL-026 forbids naming an override. A Draft Rule is in no effective rule set, so a Draft override is not passed down, and the Rule it overrides is passed down unless another Rule of that Entity already replaces it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ENT-020/02",
