@@ -6,9 +6,9 @@
     "description": "A person or account that adds Rules and Notes to a Realm, named by a contributor identifier."
   },
   "rule_set": {
-    "version": "0.17.7",
-    "timestamp": "2026-12-01T16:10:33Z",
-    "hash": "blake3:d138cd8b5960d401c7272797663b33778990618cbe1223e0555fbe5c7ef28553"
+    "version": "0.19.0",
+    "timestamp": "2026-12-03T08:22:11Z",
+    "hash": "blake3:faf9770273b7f5b3a5ba14e3abfc5ee21d8c996efb9ef7a99bc4d3d28d085f99"
   },
   "rules": [
     {
@@ -86,7 +86,7 @@
     {
       "id": "CTRB-009",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "`github` IS an identity provider listed by core.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -95,7 +95,7 @@
     {
       "id": "CTRB-010",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The manifest of a sub-realm MUST NOT declare contributors.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
