@@ -166,7 +166,8 @@ pre-commit install  # also install the pre-commit stage hooks
 - After a new tag, the release workflow calls `pin-consumers.yml`, which opens
   `chore(rules): pin dev.steerspec.core to X.Y.Z` PRs in strspc-manager, strspc-CLI,
   strspc-sync, strspc-spec, strspc-pr-review, strspc-cloud and strspc-marketing and closes
-  their older pin PRs. Each PR also syncs the consumer's `rules/_schema/` with the tag. To (re)open them for an
+  their older pin PRs. Each PR also syncs the consumer's `rules/_schema/` with the tag and recomputes the
+  manifest hash of a `rules/realm.json` that has one. To (re)open them for an
   existing tag: `gh workflow run pin-consumers.yml --ref main -f tag=vX.Y.Z`. When a
   consumer starts pinning core in a new file, add it to the matrix there; the job fails
   on pins outside the list.
