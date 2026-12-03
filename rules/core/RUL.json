@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.34.0",
-    "timestamp": "2026-12-03T08:12:43Z",
-    "hash": "blake3:0490bb21320a052d881bd598a7609ca1c2a166a62220c0900c8e9b262a2d808d"
+    "version": "0.37.0",
+    "timestamp": "2026-12-03T11:45:49Z",
+    "hash": "blake3:4707fc09a24fdac917f090534fe7d984f2c0585ecada2406d3bd27ee730a5ad4"
   },
   "rules": [
     {
@@ -203,7 +203,7 @@
     {
       "id": "RUL-022",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "A Rule in state Published or Implemented that declares `overrides` MUST hold a Note of type `override_ack` whose content is the Rule's `revision`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
@@ -248,7 +248,7 @@
     {
       "id": "RUL-027",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "HAS a `revision` that is 0 when the Rule is added and increments by one on each change to its body, `overrides`, `supersedes`, `clause` or `profiles`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -257,7 +257,7 @@
     {
       "id": "RUL-028",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Rule in state Published or Implemented MUST NOT declare `overrides` naming a Draft Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
