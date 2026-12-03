@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.50.4",
-    "timestamp": "2026-12-03T09:47:35Z",
-    "hash": "blake3:5e3e233da9264044e68fe083162830425480781559b3af3d0f1bf1df8ab065bc"
+    "version": "0.50.8",
+    "timestamp": "2026-12-03T17:15:57Z",
+    "hash": "blake3:8a23dd6e995d4bb41dbd8523f69eb9c2d9dd4872ad0365e163e11118b2ba5db2"
   },
   "rules": [
     {
@@ -571,9 +571,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.20.0",
-        "timestamp": "2026-12-03T09:47:32Z",
-        "hash": "blake3:2da30549e8f889bf78236a55e3b74b10df058a8ca2c3bbe61528b36b5c9656fe"
+        "version": "0.20.4",
+        "timestamp": "2026-12-03T17:15:57Z",
+        "hash": "blake3:40f9f3ee5e6c37f07b1553f5439b64800f33722f690b1065ed1c8eb1cf88f3f2"
       },
       "rules": [
         {
@@ -695,18 +695,18 @@
         },
         {
           "id": "STDREF-014",
-          "revision": 0,
+          "revision": 1,
           "state": "D",
-          "body": "A clause neither covered nor mapped in an Entity IS lapsed there when a `standard` Note naming it, whose Standard Reference has relation `implements`, is on a Rule in state Retired or Terminated owned by the Entity or an Entity it inherits from.",
+          "body": "A clause neither covered nor mapped in an Entity IS lapsed there when a `standard` Note naming it, whose Standard Reference has relation `implements`, is on a Rule in state Retired or Terminated owned by the Entity or by an Entity it inherits, directly or through other Entities.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-01",
           "supersedes": null
         },
         {
           "id": "STDREF-015",
-          "revision": 1,
+          "revision": 2,
           "state": "D",
-          "body": "A clause neither covered nor mapped in an Entity IS lapsed there when a `standard` Note naming it, whose Standard Reference has relation `implements`, is on a Rule that a Rule of the Entity or of an Entity it inherits from replaces under RUL-019.",
+          "body": "A clause neither covered nor mapped in an Entity IS lapsed there when a `standard` Note naming it, whose Standard Reference has relation `implements`, is on a Rule that a Rule of the Entity or of an Entity it inherits, directly or through other Entities, replaces under RUL-019.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-01",
           "supersedes": null
@@ -785,18 +785,18 @@
         },
         {
           "id": "STDREF-024",
-          "revision": 2,
+          "revision": 3,
           "state": "D",
-          "body": "The coverage figure of an Entity for a Standard Reference with a `realm` IS, among the clauses of the reference's clause list that are not excluded for it, the number covered in that Entity divided by their number.",
+          "body": "The coverage figure of an Entity for a Standard Reference with relation `implements` and a `realm` IS, among the clauses of the reference's clause list that are not excluded for it, the number covered in that Entity divided by their number.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
           "supersedes": null
         },
         {
           "id": "STDREF-025",
-          "revision": 0,
+          "revision": 1,
           "state": "D",
-          "body": "The Realm coverage figure of a Standard Reference IS the figure of STDREF-024 with a clause counted as covered when it is covered in any Entity of the Realm tree.",
+          "body": "The Realm coverage figure of a Standard Reference IS the figure of STDREF-024 with a clause counted as covered when it is covered in any Entity of the Realm tree that the figure counts under STDREF-030.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
           "supersedes": null
