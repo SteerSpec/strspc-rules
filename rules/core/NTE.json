@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.50.17",
-    "timestamp": "2026-12-01T14:46:02Z",
-    "hash": "blake3:4881b1a3766cff31f54d81dca216a897119ad57be5ec4df74396f0e90b86d4d8"
+    "version": "0.51.0",
+    "timestamp": "2026-12-02T08:44:52Z",
+    "hash": "blake3:1496c49d883f6e1b899f7835c2d6e08f4a633f9f73d9ea06f4f9e3e6afa07384"
   },
   "rules": [
     {
@@ -410,7 +410,7 @@
     {
       "id": "NTE-045",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Note on a Rule in state Published or Implemented MUST NOT cite a Draft Rule of its own Realm tree.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
