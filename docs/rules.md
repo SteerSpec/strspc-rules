@@ -36,9 +36,9 @@ another sub-entity.
 | `SPCFGFAIL` | `SPCFG` | `fail_on`: the rule states that fail a check |
 | `SPCFGCOV` | `SPCFG` | Citation coverage: the entities whose rules a set of files has to cite |
 
-The rules of `STDCWK` are all Draft, so their text may still change. So are some rules of `STDREF`
-and `STDRLM`: those that define coverage and its figures, and those that say a Standard Realm's rules are never
-Implemented or evaluated.
+The rules of `STDCWK` are all Draft, so their text may still change. So are three rules of `STDREF`
+and `STDRLM`: `STDREF-016`, on how a rule that overrides or supersedes another is mapped, and
+`STDRLM-010` and `STDRLM-011`, which say a Standard Realm's rules are never Implemented or evaluated.
 
 ```text
 rules/core/

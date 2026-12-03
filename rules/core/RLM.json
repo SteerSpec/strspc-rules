@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.50.9",
-    "timestamp": "2026-12-03T17:42:33Z",
-    "hash": "blake3:741a8639c0fabc264eb03c45ab5d4876e4e05e05f0db032aa835b41b045fac89"
+    "version": "0.50.21",
+    "timestamp": "2026-12-03T19:51:22Z",
+    "hash": "blake3:44c840567b712891d3db8a30200f2055d521bcfaa87f13af260fe8a35e8d733c"
   },
   "rules": [
     {
@@ -571,9 +571,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.20.5",
-        "timestamp": "2026-12-03T17:42:33Z",
-        "hash": "blake3:1873f3043db15d080b4abda39f17ccd047ebe683ceee5ff87dafb3e052472585"
+        "version": "0.32.0",
+        "timestamp": "2026-12-03T19:51:22Z",
+        "hash": "blake3:5ac47bed3bdd42e597b93dffe83ddd31e0caa9c0cd6e9183fe84dc7c1e579922"
       },
       "rules": [
         {
@@ -660,7 +660,7 @@
         {
           "id": "STDREF-010",
           "revision": 2,
-          "state": "D",
+          "state": "P",
           "body": "The coverage rule set of an Entity IS its own Rules in state Draft, Published or Implemented with the Rules it acquires under ENT-009, less those that any of them replaces under RUL-019.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-01",
@@ -678,7 +678,7 @@
         {
           "id": "STDREF-012",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "A clause IS covered in an Entity if and only if a `standard` Note naming it, whose Standard Reference has relation `implements`, is on a Rule whose enforced state is Implemented in the coverage rule set of that Entity.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-01",
@@ -687,7 +687,7 @@
         {
           "id": "STDREF-013",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A clause not covered in an Entity IS mapped there if and only if a `standard` Note naming it, whose Standard Reference has relation `implements`, is on a Rule in the coverage rule set of that Entity.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-01",
@@ -696,7 +696,7 @@
         {
           "id": "STDREF-014",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "A clause neither covered nor mapped in an Entity IS lapsed there when a `standard` Note naming it, whose Standard Reference has relation `implements`, is on a Rule in state Retired or Terminated owned by the Entity or by an Entity it inherits, directly or through other Entities.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-01",
@@ -705,7 +705,7 @@
         {
           "id": "STDREF-015",
           "revision": 2,
-          "state": "D",
+          "state": "P",
           "body": "A clause neither covered nor mapped in an Entity IS lapsed there when a `standard` Note naming it, whose Standard Reference has relation `implements`, is on a Rule that a Rule of the Entity or of an Entity it inherits, directly or through other Entities, replaces under RUL-019.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-01",
@@ -777,7 +777,7 @@
         {
           "id": "STDREF-023",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "A clause of the clause list of a Standard Reference that is not excluded for it and is neither covered, mapped nor lapsed in an Entity IS unmapped there.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
@@ -786,7 +786,7 @@
         {
           "id": "STDREF-024",
           "revision": 3,
-          "state": "D",
+          "state": "P",
           "body": "The coverage figure of an Entity for a Standard Reference with relation `implements` and a `realm` whose figures count that Entity under STDREF-030 IS, among the clauses of the reference's clause list that are not excluded for it, the number covered in that Entity divided by their number.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
@@ -795,7 +795,7 @@
         {
           "id": "STDREF-025",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "The Realm coverage figure of a Standard Reference IS the figure of STDREF-024 with a clause counted as covered when it is covered in any Entity of the Realm tree that the figure counts under STDREF-030.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
@@ -804,7 +804,7 @@
         {
           "id": "STDREF-026",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Standard Reference with relation `derived_from` HAS no coverage figure.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
@@ -822,7 +822,7 @@
         {
           "id": "STDREF-028",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A coverage figure whose divisor is zero IS undefined.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
@@ -831,7 +831,7 @@
         {
           "id": "STDREF-029",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A coverage figure MUST be stated with the number of clauses in its clause list and the number of those excluded.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
@@ -840,7 +840,7 @@
         {
           "id": "STDREF-030",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A coverage figure of a Standard Reference MUST count only the Entities for whose own Rules the reference's `id` resolves to it under NTE-016.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
