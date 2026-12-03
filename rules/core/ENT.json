@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.29.0",
-    "timestamp": "2026-12-03T13:27:37Z",
-    "hash": "blake3:7bea601afbf48c84aee949f38186331e60ddfb9934d095ed42f3af7e5bb294d3"
+    "version": "0.30.0",
+    "timestamp": "2026-12-03T13:36:59Z",
+    "hash": "blake3:abe394665bdfad3669b222345df86c8049c83626acf4adc6b8f72ba5a26c60dc"
   },
   "rules": [
     {
@@ -185,7 +185,7 @@
     {
       "id": "ENT-020",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The effective rule set of an Entity IS its own Published and Implemented Rules, together with the effective rule set of any Entity it inherits, less each inherited Rule that one of its own Rules replaces under RUL-019.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",

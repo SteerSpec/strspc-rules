@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.38.0",
-    "timestamp": "2026-12-03T13:21:36Z",
-    "hash": "blake3:ed925f895598b58433f07935ded0b541dada03f79f5c952a7fd9c361e8397745"
+    "version": "0.53.0",
+    "timestamp": "2026-12-03T13:44:26Z",
+    "hash": "blake3:21b8b4dc0578de245be88d706eeebc040c3db63e0f99666a744a803099585314"
   },
   "rules": [
     {
@@ -95,7 +95,7 @@
     {
       "id": "RUL-010",
       "revision": 1,
-      "state": "P",
+      "state": "T",
       "body": "Within an Entity, at most one Rule that is not Abandoned, Terminated or superseded MAY override a given inherited Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-27",
@@ -104,7 +104,7 @@
     {
       "id": "RUL-011",
       "revision": 1,
-      "state": "P",
+      "state": "T",
       "body": "A Rule that supersedes an overriding Rule MAY restate the `overrides` it takes over, otherwise the override lapses.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-27",
@@ -167,7 +167,7 @@
     {
       "id": "RUL-018",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "An overriding Rule in state Draft MUST NOT replace the inherited Rule it overrides.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
@@ -176,7 +176,7 @@
     {
       "id": "RUL-019",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "An overriding Rule in state Published or Implemented MUST replace the inherited Rule it overrides within the inheriting Entity's effective rule set.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
@@ -185,7 +185,7 @@
     {
       "id": "RUL-020",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "An evaluation of an overriding Rule MUST receive the inherited Rule it overrides as context.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
@@ -194,7 +194,7 @@
     {
       "id": "RUL-021",
       "revision": 2,
-      "state": "D",
+      "state": "P",
       "body": "An overriding Rule in state Published MUST be evaluated and enforced as Implemented when the inherited Rule it replaces is Implemented and no Implemented Rule of its Entity replaces that inherited Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
@@ -212,7 +212,7 @@
     {
       "id": "RUL-023",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An overriding Rule in state Draft SHOULD be reported, without failing, when it conflicts with the inherited Rule it overrides.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
@@ -221,7 +221,7 @@
     {
       "id": "RUL-024",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The enforced state of a Rule IS Implemented when RUL-021 requires it to be enforced as Implemented, and its State otherwise.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-25",
@@ -230,7 +230,7 @@
     {
       "id": "RUL-025",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An overriding Rule in state Abandoned, Retired or Terminated MUST NOT replace the inherited Rule it overrides.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-28",
@@ -239,7 +239,7 @@
     {
       "id": "RUL-026",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An `overrides` declaration on a Rule that is not Abandoned, Retired or Terminated MUST NOT name a Rule that itself declares `overrides`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-28",
@@ -293,7 +293,7 @@
     {
       "id": "RUL-032",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Rule IS superseded when a Published, Implemented, Retired or Terminated Rule names it in `supersedes`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -320,7 +320,7 @@
     {
       "id": "RUL-035",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "Within an Entity, two Rules that are not Abandoned, Retired or Terminated MUST NOT override the same inherited Rule unless one supersedes the other, directly or through other Rules.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -329,7 +329,7 @@
     {
       "id": "RUL-036",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The `overrides` of a Rule MUST NOT be read as applying to a Rule that supersedes it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -365,7 +365,7 @@
     {
       "id": "RUL-040",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An overriding Rule in state Published or Implemented whose `overrides` names a Rule that is not Draft and is owned by an Entity its Entity inherits, directly or through other Entities, SHOULD be reported, without failing, when that Rule is not in the effective rule set of the Entity that its Entity inherits.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-03",
@@ -374,7 +374,7 @@
     {
       "id": "RUL-041",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The `overrides` of a Rule MUST NOT be read as applying to a Rule that supersedes the Rule it names.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-03",
@@ -391,9 +391,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.30.0",
-        "timestamp": "2026-12-03T07:52:15Z",
-        "hash": "blake3:e906455866c49a92fb4b96d98b4c9c3aa07596d651923623ff61ec9d4d1a698d"
+        "version": "0.31.0",
+        "timestamp": "2026-12-03T13:36:59Z",
+        "hash": "blake3:2b8c65e1df50f1f75860facae066ff49060729faffb917fc15998f3d813fc29a"
       },
       "rules": [
         {
@@ -516,7 +516,7 @@
         {
           "id": "RULST-014",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A superseded Rule MUST NOT be Published.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
