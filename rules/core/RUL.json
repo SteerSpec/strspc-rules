@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.28.92",
-    "timestamp": "2026-12-01T08:31:21Z",
-    "hash": "blake3:e13d18406f9df2c98af49f51f783c425131146a6acfbb18624bc0679e03e67b1"
+    "version": "0.38.0",
+    "timestamp": "2026-12-03T13:21:36Z",
+    "hash": "blake3:ed925f895598b58433f07935ded0b541dada03f79f5c952a7fd9c361e8397745"
   },
   "rules": [
     {
@@ -113,7 +113,7 @@
     {
       "id": "RUL-012",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "When the `supersedes` field of a Rule is not null, it MUST name a Rule of the same Entity.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -203,7 +203,7 @@
     {
       "id": "RUL-022",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "A Rule in state Published or Implemented that declares `overrides` MUST hold a Note of type `override_ack` whose content is the Rule's `revision`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
@@ -248,7 +248,7 @@
     {
       "id": "RUL-027",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "HAS a `revision` that is 0 when the Rule is added and increments by one on each change to its body, `overrides`, `supersedes`, `clause` or `profiles`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -257,7 +257,7 @@
     {
       "id": "RUL-028",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Rule in state Published or Implemented MUST NOT declare `overrides` naming a Draft Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -266,7 +266,7 @@
     {
       "id": "RUL-029",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A citation of a Rule IS that Rule's identifier `<EUID>-NNN`, or its qualified form `<realm-id>:<EUID>-NNN`, written in a text and neither preceded by a letter, a digit, a colon or a dot nor followed by a letter or a digit.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -275,7 +275,7 @@
     {
       "id": "RUL-030",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A range written as two identifiers of one Entity joined by `to` IS a citation of each Rule of that Entity from the first to the last.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -284,7 +284,7 @@
     {
       "id": "RUL-031",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The change in which a Rule leaves Draft MUST NOT change its body, `overrides`, `supersedes`, `clause` or `profiles`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -302,7 +302,7 @@
     {
       "id": "RUL-033",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The `supersedes` of a Rule MUST NOT name a Draft or Abandoned Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -311,7 +311,7 @@
     {
       "id": "RUL-034",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Rule MUST NOT supersede itself, directly or through other Rules.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -338,7 +338,7 @@
     {
       "id": "RUL-037",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An `overrides` declaration on a Rule that is not Abandoned, Retired or Terminated MUST name a Rule owned by an Entity that its Entity inherits, directly or through other Entities.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -361,6 +361,24 @@
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
       "supersedes": null
+    },
+    {
+      "id": "RUL-040",
+      "revision": 0,
+      "state": "D",
+      "body": "An overriding Rule in state Published or Implemented whose `overrides` names a Rule that is not Draft and is owned by an Entity its Entity inherits, directly or through other Entities, SHOULD be reported, without failing, when that Rule is not in the effective rule set of the Entity that its Entity inherits.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-03",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-041",
+      "revision": 0,
+      "state": "D",
+      "body": "The `overrides` of a Rule MUST NOT be read as applying to a Rule that supersedes the Rule it names.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-03",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -373,9 +391,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.23.31",
-        "timestamp": "2026-12-01T08:17:56Z",
-        "hash": "blake3:70541a9050ac6fe72a17e145817476300f249102992515b5144b6a2cc7b8560c"
+        "version": "0.30.0",
+        "timestamp": "2026-12-03T07:52:15Z",
+        "hash": "blake3:e906455866c49a92fb4b96d98b4c9c3aa07596d651923623ff61ec9d4d1a698d"
       },
       "rules": [
         {
@@ -489,7 +507,7 @@
         {
           "id": "RULST-013",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "The body of a Rule in state Published or Implemented MUST NOT cite a Draft Rule of its own Realm tree.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-27",
@@ -516,7 +534,7 @@
         {
           "id": "RULST-016",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Published except from Draft.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -525,7 +543,7 @@
         {
           "id": "RULST-017",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Abandoned except from Draft.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -534,7 +552,7 @@
         {
           "id": "RULST-018",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Implemented except from Published.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -543,7 +561,7 @@
         {
           "id": "RULST-019",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Retired except from Implemented.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -561,7 +579,7 @@
         {
           "id": "RULST-021",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "Retired IS the State of a Rule that is no longer in force and is due to be removed.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -570,7 +588,7 @@
         {
           "id": "RULST-022",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "Terminated IS the State of a Rule that is not in force and has nothing left to remove.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -856,19 +874,19 @@
       "id": "RUL-026/01",
       "rule_ref": "RUL-026",
       "type": "rationale",
-      "content": "With one layer of override, no overriding Rule names another, so an override never rests on a second override, and its enforced state (RUL-024) depends only on the inherited Rule and on the Rules of its own Entity. The limit can be lifted later without breaking a Realm that complies with it.",
+      "content": "With one layer of override, no overriding Rule names another, so an override never rests on a second override. Its enforced state (RUL-024) depends on whether its Entity still inherits the Rule it overrides, on the State of that Rule and on the Rules of its own Entity. The limit can be lifted later without breaking a Realm that complies with it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-28",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "RUL-026/02",
       "rule_ref": "RUL-026",
       "type": "example",
-      "content": "Entity A owns a Rule R. Entity B inherits A, and B's Rule S overrides R. Entity C inherits B. A Rule of C cannot override S, because S declares `overrides`. Once S is Published it cannot override R either, because R is no longer in the effective rule set that C acquires from B (ENT-020). To change the override, B supersedes S.",
+      "content": "Entity A owns a Rule R. Entity B inherits A, and B's Rule S overrides R. Entity C inherits B. A Rule of C cannot override S, because S declares `overrides`. Once S is Published, R is no longer in the effective rule set that C acquires from B (ENT-020): a Published or Implemented Rule of C that names R replaces nothing and is reported (RUL-040). To change the override, B supersedes S.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-28",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "RUL-022/01",
@@ -1102,6 +1120,42 @@
       "content": "Entity ORD owns ORD-004. Renumbering it to ORD-009 does not comply. Renaming Entity ORD to ORDER does not comply either: ORD-004 would become ORDER-004. Moving ORD-004 to Entity PAY as PAY-002 does not comply.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "RUL-040/01",
+      "rule_ref": "RUL-040",
+      "type": "rationale",
+      "content": "The Rule an override names can be out of the set its Entity inherits with no change to the overriding Rule: the Entity that owns it retires or terminates it, or an Entity in between publishes an override of its own (ENT-020). The override then replaces nothing (RUL-019) and is enforced by its own State (RUL-024), and its Entity holds a Rule written against a text that no longer reaches it. An override of a Rule that was Abandoned is reported the same way. It is a report and not a failure because the change is another Entity's, often in a dependency, and because retiring an Implemented override at once would leave its requirement unenforced until a Rule that supersedes it is Implemented. The two cases this Rule leaves out do fail: a Draft Rule named by a Published or Implemented override (RUL-028), and a Rule owned by an Entity that is not inherited (RUL-037).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-03",
+      "revision": 0
+    },
+    {
+      "id": "RUL-040/02",
+      "rule_ref": "RUL-040",
+      "type": "example",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Implemented Rule S overrides R. A retires R: S is reported, stays Implemented and replaces nothing. Entity C inherits B, and C's Published Rule U overrides a Rule T of A that B does not override. B then publishes a Rule that overrides T: T is no longer in the effective rule set that C acquires from B, and U is reported.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-03",
+      "revision": 0
+    },
+    {
+      "id": "RUL-041/01",
+      "rule_ref": "RUL-041",
+      "type": "rationale",
+      "content": "An override is acknowledged against the text of the Rule it names (RUL-022). A Rule that supersedes that Rule is another text, and carrying the override over would replace a Rule that nobody in the inheriting Entity has read. The Rule that supersedes is inherited as it is, beside the override, and the inheriting Entity decides: it supersedes its override with a Rule that names the new Rule, or it leaves the new Rule in force. RUL-036 says the same of a Rule that supersedes the overriding Rule.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-03",
+      "revision": 0
+    },
+    {
+      "id": "RUL-036/03",
+      "rule_ref": "RUL-036",
+      "type": "example",
+      "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Implemented Rule S overrides R. A publishes R2, which supersedes R: the `overrides` of S does not apply to R2 (RUL-041), so R2 is in B's effective rule set beside S. B's Rule S2 supersedes S and declares `overrides` naming R2, with an acknowledgement of its own (RUL-022). Once S2 is Published it replaces R2, and S goes on replacing R until S or R is Retired.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-03",
       "revision": 0
     }
   ]

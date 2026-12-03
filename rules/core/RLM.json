@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.44.54",
-    "timestamp": "2026-12-01T16:41:45Z",
-    "hash": "blake3:431e9641c33bd50ad6c3314fd1216db55f5ecc9a2248eb2d9c6507de4910d68e"
+    "version": "0.50.4",
+    "timestamp": "2026-12-03T09:47:35Z",
+    "hash": "blake3:5e3e233da9264044e68fe083162830425480781559b3af3d0f1bf1df8ab065bc"
   },
   "rules": [
     {
@@ -239,7 +239,7 @@
     {
       "id": "RLM-026",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The manifest of a sub-realm MUST NOT declare a Rule Identifier Format.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -248,7 +248,7 @@
     {
       "id": "RLM-027",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A sub-realm MUST NOT declare a dependency on a Realm that its parent Realm declares a dependency on.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -257,7 +257,7 @@
     {
       "id": "RLM-028",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An Entity file of a Realm other than `dev.steerspec.core` MUST be valid against the `entity.v1.schema.json` that `dev.steerspec.core` holds in its `_schema/` directory at the version that the Realm depends on.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -266,7 +266,7 @@
     {
       "id": "RLM-029",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The manifest of a Realm other than `dev.steerspec.core` MUST be valid against the `realm.v1.schema.json` that `dev.steerspec.core` holds in its `_schema/` directory at the version that the Realm depends on.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -275,7 +275,7 @@
     {
       "id": "RLM-030",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A file in the `_schema/` directory of a Realm other than `dev.steerspec.core` MUST hold the same JSON as the file of the same name that `dev.steerspec.core` holds in its `_schema/` directory at the version that the Realm depends on.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -284,7 +284,7 @@
     {
       "id": "RLM-031",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Realm that is neither `dev.steerspec.core` nor a sub-realm MUST declare a dependency on `dev.steerspec.core`.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -301,9 +301,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.23.6",
-        "timestamp": "2026-12-01T16:41:45Z",
-        "hash": "blake3:d21d5d16545ebf20e177366327a02ad963f0148bfe15de70d40bbf1a21178b25"
+        "version": "0.25.0",
+        "timestamp": "2026-12-03T08:22:11Z",
+        "hash": "blake3:0462d4ff399c02b3f3a9f38c0367e7f941a2ab5c6574eff88afb0d1f0cceac60"
       },
       "rules": [
         {
@@ -462,7 +462,7 @@
         {
           "id": "RLMMNFST-018",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "The version of a Realm MUST be in the semantic versioning format, with no pre-release part and no build part.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
@@ -471,7 +471,7 @@
         {
           "id": "RLMMNFST-019",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A change to a Realm MUST NOT lower its version, by the precedence of semantic versioning.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
@@ -571,9 +571,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.18.16",
-        "timestamp": "2026-12-01T08:17:55Z",
-        "hash": "blake3:c0b3747508fde71aa5f5ad024033e8b98492ae4aca9b6049e802cee57f30dfb0"
+        "version": "0.20.0",
+        "timestamp": "2026-12-03T09:47:32Z",
+        "hash": "blake3:2da30549e8f889bf78236a55e3b74b10df058a8ca2c3bbe61528b36b5c9656fe"
       },
       "rules": [
         {
@@ -849,7 +849,7 @@
         {
           "id": "STDREF-031",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "The `<clause>` of the `ref` of an `exclusion` Note MUST be in the clause list of the Realm that its Standard Reference names, matched exactly.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
@@ -858,7 +858,7 @@
         {
           "id": "STDREF-032",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Standard Reference with relation `implements` MUST have a `version`.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
@@ -1023,10 +1023,10 @@
           "id": "STDREF-012/02",
           "rule_ref": "STDREF-012",
           "type": "clarification",
-          "content": "The enforced state is that of RUL-024, so a Published Rule enforced as Implemented covers a clause through its own `standard` Notes. An override without such a Note does not cover or map the clause (STDREF-016); the clause is then lapsed only where no other Rule in the coverage rule set covers or maps it (STDREF-015).",
+          "content": "The enforced state is that of RUL-024, so a Published Rule enforced as Implemented covers a clause through its own `standard` Notes. An override without such a Note does not cover or map the clause; the clause is then lapsed only where no other Rule in the coverage rule set covers or maps it (STDREF-015).",
           "added_by": "github:pleberre",
           "added_at": "2026-11-25",
-          "revision": 1
+          "revision": 2
         },
         {
           "id": "STDREF-012/03",
@@ -1111,9 +1111,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.20.18",
-        "timestamp": "2026-12-01T08:17:55Z",
-        "hash": "blake3:f4c2745b6c4cf4d466b2dec05ad839aa7d221f3d03fd76a9b4363dacb283f858"
+        "version": "0.22.0",
+        "timestamp": "2026-12-03T09:47:35Z",
+        "hash": "blake3:2ae5e44dacd1aae6eb802b348d83ebeea8994ae6575b9004f8616a2bcb1517bd"
       },
       "rules": [
         {
@@ -1308,7 +1308,7 @@
         {
           "id": "STDRLM-022",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule of a Standard Realm that is not Abandoned, Retired or Terminated MUST NOT declare `overrides`.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
@@ -1317,7 +1317,7 @@
         {
           "id": "STDRLM-023",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "The clause list of a Standard Realm MUST hold every clause of the edition that its manifest declares.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",

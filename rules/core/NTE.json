@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.50.17",
-    "timestamp": "2026-12-01T14:46:02Z",
-    "hash": "blake3:4881b1a3766cff31f54d81dca216a897119ad57be5ec4df74396f0e90b86d4d8"
+    "version": "0.65.0",
+    "timestamp": "2026-12-03T13:27:37Z",
+    "hash": "blake3:589e1f1ce163adc2c79fa6ed6c6bc7f32d1bf2f811916edfcb763160e3a7f743"
   },
   "rules": [
     {
@@ -113,7 +113,7 @@
     {
       "id": "NTE-012",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Note of type `extends` on a Rule that is not Abandoned, Retired or Terminated MUST NOT reference a Rule whose Entity has a visibility that does not permit inheritance from the Realm of the Note or that is narrower than the visibility of the Entity holding the Note.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -329,7 +329,7 @@
     {
       "id": "NTE-036",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Note of type `structured` IS the machine-readable form of its Rule, held beside the prose Body that the Rule states.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
@@ -338,7 +338,7 @@
     {
       "id": "NTE-037",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The content of a `structured` Note MUST be `<format>:<payload>` split at the first colon, where neither `<format>` nor `<payload>` is blank.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
@@ -347,7 +347,7 @@
     {
       "id": "NTE-038",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The `<format>` of a `structured` Note IS an identifier that names the notation of its payload and that SteerSpec does not resolve.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
@@ -356,7 +356,7 @@
     {
       "id": "NTE-039",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "SteerSpec MUST treat the `<payload>` of a `structured` Note as opaque and leave its interpretation to the consumer that defines the `<format>`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
@@ -365,7 +365,7 @@
     {
       "id": "NTE-040",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Rule MUST NOT hold more than one Note of type `structured`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
@@ -374,7 +374,7 @@
     {
       "id": "NTE-041",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Note of type `structured` MUST NOT be added, changed or retyped once its Rule has left Draft.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
@@ -383,7 +383,7 @@
     {
       "id": "NTE-042",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "A Note of type `override_ack` IS the acknowledgement, by a contributor of its Realm, that its Rule is to replace the inherited Rule it overrides.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
@@ -392,7 +392,7 @@
     {
       "id": "NTE-043",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Note of type `override_ack` MUST be added only to a Rule that declares `overrides`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
@@ -401,7 +401,7 @@
     {
       "id": "NTE-044",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "A Note of type `override_ack` MUST NOT change in any field once added.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-24",
@@ -410,7 +410,7 @@
     {
       "id": "NTE-045",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Note on a Rule in state Published or Implemented MUST NOT cite a Draft Rule of its own Realm tree.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
@@ -419,7 +419,7 @@
     {
       "id": "NTE-046",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Note of type `applies_to` IS a statement of where its Rule applies.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -428,7 +428,7 @@
     {
       "id": "NTE-047",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Rule MUST NOT hold more than one Note of type `applies_to`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -437,7 +437,7 @@
     {
       "id": "NTE-048",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "The Notes of type `applies_to` on a Rule MUST NOT change in or after the change in which the Rule leaves Draft.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -446,7 +446,7 @@
     {
       "id": "NTE-049",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Note associated with a Rule MUST be of type `rationale`, `example`, `counter_example`, `reference`, `applies_to`, `changelog`, `clarification`, `deprecation_notice`, `supersedes`, `extends`, `related`, `standard`, `structured` or `override_ack`.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",

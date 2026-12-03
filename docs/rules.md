@@ -36,7 +36,7 @@ another sub-entity.
 | `SPCFGFAIL` | `SPCFG` | `fail_on`: the rule states that fail a check |
 | `SPCFGCOV` | `SPCFG` | Citation coverage: the entities whose rules a set of files has to cite |
 
-The rules of `STDCWK` and `SPCFGCOV` are all Draft, so their text may still change. So are some rules of `STDREF`
+The rules of `STDCWK` are all Draft, so their text may still change. So are some rules of `STDREF`
 and `STDRLM`: those that define coverage and its figures, and those that say a Standard Realm's rules are never
 Implemented or evaluated.
 
@@ -87,7 +87,7 @@ flowchart LR
     class A,R,T ended
 ```
 
-Five Draft rules (`RULST-016` to `RULST-020`) state these moves:
+Four Published rules (`RULST-016` to `RULST-019`) and the Draft rule `RULST-020` state these moves:
 a rule enters each state only from a state the diagram shows before it.
 
 A Published rule can also go straight to Terminated once a rule that supersedes it has reached Published.

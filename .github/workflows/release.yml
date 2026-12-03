@@ -42,6 +42,12 @@ jobs:
       - name: Pre-flight schema staleness check
         run: python3 tools/build-schema.py --check
 
+      # The publish job builds the manifest after the tag exists, and stops on
+      # a hash that does not match or a number not written as digits only
+      # (RSTHSH-008). Find either here, before the tag.
+      - name: Pre-flight hash and number form check
+        run: python3 tools/compute-hash.py --check
+
       # The realm version is the release version. If the tag already exists
       # on another commit (docs-only or promotion merges), skip the release
       # instead of failing. If it exists on this commit, a previous run tagged

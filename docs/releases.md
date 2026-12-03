@@ -42,7 +42,7 @@ Each release includes:
 - Pin PRs (`chore(rules): pin dev.steerspec.core to X.Y.Z`) in strspc-manager, strspc-CLI, strspc-sync,
   strspc-spec, strspc-pr-review, strspc-cloud and strspc-marketing, opened by
   [`pin-consumers.yml`](../.github/workflows/pin-consumers.yml); each PR also syncs the
-  consumer's `rules/_schema/`
+  consumer's `rules/_schema/` and recomputes its manifest hash, if it has one
 
 ## Published at steerspec.dev
 

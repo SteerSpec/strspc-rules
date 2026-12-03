@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.18.13",
-    "timestamp": "2026-12-01T14:46:02Z",
-    "hash": "blake3:6285113a8a1cf5fc16dfefd1e8eb7f976f0a7ccca05602d05aef23696d0501bb"
+    "version": "0.29.0",
+    "timestamp": "2026-12-03T13:27:37Z",
+    "hash": "blake3:7bea601afbf48c84aee949f38186331e60ddfb9934d095ed42f3af7e5bb294d3"
   },
   "rules": [
     {
@@ -104,7 +104,7 @@
     {
       "id": "ENT-011",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "MAY declare a `visibility` of `private`, `protected` or `public`; when it is absent, the Entity takes the narrower of the visibility of the Entity containing it and that of the Entity it inherits, in the order of ENT-015, and is `public` when it has neither.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -113,7 +113,7 @@
     {
       "id": "ENT-012",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "Visibility `public` IS permission to inherit the Entity and to override its Rules from any Realm.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -122,7 +122,7 @@
     {
       "id": "ENT-013",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "Visibility `protected` IS permission to inherit the Entity from any Realm and to override its Rules only from within its Realm tree.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -131,7 +131,7 @@
     {
       "id": "ENT-014",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "Visibility `private` IS permission to inherit the Entity only from within its Realm tree and to override its Rules only from the Realm holding it, not from a parent, child or sibling sub-realm of that Realm.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -140,7 +140,7 @@
     {
       "id": "ENT-015",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "The visibility of an Entity MUST NOT be wider than that of the Entity it inherits, where `private` is narrower than `protected` and `protected` is narrower than `public`.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -149,7 +149,7 @@
     {
       "id": "ENT-016",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "An `inherits` declaration MUST be permitted by the visibility of the inherited Entity.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -167,7 +167,7 @@
     {
       "id": "ENT-018",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The visibility of an Entity MUST NOT be wider than that of the Entity containing it, in the order of ENT-015.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-03",
@@ -176,7 +176,7 @@
     {
       "id": "ENT-019",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An `overrides` declaration on a Rule that is not Abandoned, Retired or Terminated MUST be permitted by the visibility of every Entity from the inherited Entity up to and including the owner of the overridden Rule, each measured from the Realm of the declaring Entity and applied as if that Entity owned the Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-03",
@@ -194,7 +194,7 @@
     {
       "id": "ENT-021",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An Entity IS contained in another Entity when it is declared in the `sub_entities` array of that Entity.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -203,7 +203,7 @@
     {
       "id": "ENT-022",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A contained Entity MUST declare the Entity Unique Identifier of the Entity that contains it in a `parent` field.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -212,7 +212,7 @@
     {
       "id": "ENT-023",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An `inherits` reference MUST be resolved with the dependencies of the Realm of the Entity that declares it.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -229,9 +229,9 @@
         "parent": "ENT"
       },
       "rule_set": {
-        "version": "0.7.4",
-        "timestamp": "2026-12-01T14:46:02Z",
-        "hash": "blake3:e7e4ff7e1fcc13f51f832b5fed573ecf8635da48f2979960b6061a38933e5e81"
+        "version": "0.8.0",
+        "timestamp": "2026-12-03T11:54:17Z",
+        "hash": "blake3:472716aab89c149154fb48054fe81566cb58195092d2bc42468cb9b108c2acf6"
       },
       "rules": [
         {
@@ -264,7 +264,7 @@
         {
           "id": "ENTUQID-004",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "An Entity Unique Identifier MUST hold only the upper-case letters A to Z and the digits 0 to 9.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
@@ -334,10 +334,10 @@
       "id": "ENT-020/01",
       "rule_ref": "ENT-020",
       "type": "clarification",
-      "content": "ENT-009 names where the Rules of the inherited Entity come from. This Rule adds that an inherited Rule which that Entity replaces is not passed down, because RUL-009 already takes it out of the set of that Entity. An inheriting Entity therefore acquires a Published or Implemented override in place of the Rule it replaces. Its own Rules can name neither: RUL-009 lets `overrides` name only an inherited Rule, which the replaced Rule no longer is, and RUL-026 forbids naming an override. A Draft Rule is in no effective rule set, so a Draft override is not passed down, and the Rule it overrides is passed down unless another Rule of that Entity already replaces it.",
+      "content": "ENT-009 names where the Rules of the inherited Entity come from. This Rule adds that an inherited Rule which that Entity replaces is not passed down, because RUL-009 already takes it out of the set of that Entity. An inheriting Entity therefore acquires a Published or Implemented override in place of the Rule it replaces. Its own Rules can override neither: a Published or Implemented Rule whose `overrides` names the replaced Rule replaces nothing, since that Rule is no longer inherited, and is reported (RUL-040); RUL-026 forbids naming an override. A Draft Rule is in no effective rule set, so a Draft override is not passed down, and the Rule it overrides is passed down unless another Rule of that Entity already replaces it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-26",
-      "revision": 1
+      "revision": 2
     },
     {
       "id": "ENT-020/02",
