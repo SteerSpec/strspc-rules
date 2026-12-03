@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.53.0",
-    "timestamp": "2026-12-03T13:44:26Z",
-    "hash": "blake3:21b8b4dc0578de245be88d706eeebc040c3db63e0f99666a744a803099585314"
+    "version": "0.53.1",
+    "timestamp": "2026-12-03T14:40:36Z",
+    "hash": "blake3:50bd3094943c9389e9b8a4e33d94c66b627648e16732d8d1e0f696ed3b624b38"
   },
   "rules": [
     {
@@ -391,9 +391,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.31.0",
-        "timestamp": "2026-12-03T13:36:59Z",
-        "hash": "blake3:2b8c65e1df50f1f75860facae066ff49060729faffb917fc15998f3d813fc29a"
+        "version": "0.32.0",
+        "timestamp": "2026-12-03T14:40:36Z",
+        "hash": "blake3:58c4e29e943cb35420e3da2f57bd7d6c0a44273ab3e5de947df6d2df28d57cec"
       },
       "rules": [
         {
@@ -570,7 +570,7 @@
         {
           "id": "RULST-020",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Terminated except from Retired, from Published when it is superseded, or from Published in a Standard Realm.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",

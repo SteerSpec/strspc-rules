@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.17.8",
-    "timestamp": "2026-12-03T12:02:36Z",
-    "hash": "blake3:e94b1041e9f0bbe124dca59d27d5a4f5737b88e68ccfc1b4533666ad30603cb2"
+    "version": "0.18.1",
+    "timestamp": "2026-12-03T14:40:36Z",
+    "hash": "blake3:79ed251abf6cf62986666ae48a23de3d40d6e7ed79c798054d0232a00e6f4472"
   },
   "rules": [
     {
@@ -95,7 +95,7 @@
     {
       "id": "SPCFG-010",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The state codes of `evaluate_on` and `fail_on` MUST be matched against the enforced state of a Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-25",
@@ -399,9 +399,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.4.6",
-        "timestamp": "2026-12-01T09:36:10Z",
-        "hash": "blake3:6b225e179f96e699a80ae2f785aa5bd9c259712fa54beae3b9e944f6ce19fac5"
+        "version": "0.5.0",
+        "timestamp": "2026-12-03T14:40:36Z",
+        "hash": "blake3:0283d0eeca0f1aaf766367d15ffbfeec337b3f6ca818ae08360d5243310998a4"
       },
       "rules": [
         {
@@ -425,7 +425,7 @@
         {
           "id": "SPCFGFAIL-003",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule whose enforced state `fail_on` names MUST be treated as violated when it is sent to the evaluator and the evaluator returns no result for it.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",

@@ -87,15 +87,15 @@ flowchart LR
     class A,R,T ended
 ```
 
-Four Published rules (`RULST-016` to `RULST-019`) and the Draft rule `RULST-020` state these moves:
+Five Published rules (`RULST-016` to `RULST-020`) state these moves:
 a rule enters each state only from a state the diagram shows before it.
 
 A Published rule can also go straight to Terminated once a rule that supersedes it has reached Published.
 `RULST-012` states that transition, and `strspc diff` accepts it.
-A Draft change to `RULST-020` adds a second case: a Published rule of a Standard Realm can be Terminated with no
+`RULST-020` adds a second case: a Published rule of a Standard Realm can be Terminated with no
 successor. `strspc diff` does not accept that yet.
 
-Two Draft rules make the hand-over to a successor a requirement.
+Two rules make the hand-over to a successor a requirement: `RULST-014`, Published, and `RULST-015`, still Draft.
 A rule can't stay Published once a rule superseding it is Published (`RULST-014`).
 It is Terminated in that change, or made Implemented when the code already complies with it.
 An Implemented rule may stay Implemented while a rule superseding it is Draft or Published.
