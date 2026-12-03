@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.50.0",
-    "timestamp": "2026-12-03T08:43:34Z",
-    "hash": "blake3:0e37e31240292933cd354e2f685cb58739267bce06bb1860abcc2242bc666bab"
+    "version": "0.50.4",
+    "timestamp": "2026-12-03T09:47:35Z",
+    "hash": "blake3:5e3e233da9264044e68fe083162830425480781559b3af3d0f1bf1df8ab065bc"
   },
   "rules": [
     {
@@ -571,9 +571,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.18.17",
-        "timestamp": "2026-12-02T08:35:38Z",
-        "hash": "blake3:7daeb0c565b5ffd9cac7defb443a3c62c63b49edfbbead577cc94ad2af1fac83"
+        "version": "0.20.0",
+        "timestamp": "2026-12-03T09:47:32Z",
+        "hash": "blake3:2da30549e8f889bf78236a55e3b74b10df058a8ca2c3bbe61528b36b5c9656fe"
       },
       "rules": [
         {
@@ -849,7 +849,7 @@
         {
           "id": "STDREF-031",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "The `<clause>` of the `ref` of an `exclusion` Note MUST be in the clause list of the Realm that its Standard Reference names, matched exactly.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
@@ -858,7 +858,7 @@
         {
           "id": "STDREF-032",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Standard Reference with relation `implements` MUST have a `version`.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
@@ -1111,9 +1111,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.20.18",
-        "timestamp": "2026-12-01T08:17:55Z",
-        "hash": "blake3:f4c2745b6c4cf4d466b2dec05ad839aa7d221f3d03fd76a9b4363dacb283f858"
+        "version": "0.22.0",
+        "timestamp": "2026-12-03T09:47:35Z",
+        "hash": "blake3:2ae5e44dacd1aae6eb802b348d83ebeea8994ae6575b9004f8616a2bcb1517bd"
       },
       "rules": [
         {
@@ -1308,7 +1308,7 @@
         {
           "id": "STDRLM-022",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule of a Standard Realm that is not Abandoned, Retired or Terminated MUST NOT declare `overrides`.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-29",
@@ -1317,7 +1317,7 @@
         {
           "id": "STDRLM-023",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "The clause list of a Standard Realm MUST hold every clause of the edition that its manifest declares.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
