@@ -6,9 +6,9 @@
     "description": "A collection of all rules applicable to a specific entity, versioned as a unit."
   },
   "rule_set": {
-    "version": "0.5.32",
-    "timestamp": "2026-12-01T16:41:45Z",
-    "hash": "blake3:8cf35ca8b5435ef0290f730a0f8f2522c4d48fd854fa1841436ef83717a768ef"
+    "version": "0.7.2",
+    "timestamp": "2026-12-03T09:13:45Z",
+    "hash": "blake3:f59694558878b84fe838b40cde8b322a5a5dfe177b2c3930d7fbc5457ebc8274"
   },
   "rules": [
     {
@@ -32,7 +32,7 @@
     {
       "id": "RST-003",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Rule Set's change history IS derived from the version-control history of its entity file.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-06",
@@ -41,7 +41,7 @@
     {
       "id": "RST-004",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An entity file MUST NOT be required to store its Rule Set's change history.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-06",
@@ -58,9 +58,9 @@
         "parent": "RST"
       },
       "rule_set": {
-        "version": "0.8.8",
-        "timestamp": "2026-12-01T16:41:45Z",
-        "hash": "blake3:1ef0b72870f91eb951946b9f5a2ecc9527587c4006a2bbc64b500687c36ed21e"
+        "version": "0.10.0",
+        "timestamp": "2026-12-03T09:13:45Z",
+        "hash": "blake3:9051b6dfc58ed7546b3e79bf003f33dd673ae6ee0af761ac9c7ad93e136b40b6"
       },
       "rules": [
         {
@@ -111,7 +111,7 @@
         {
           "id": "RSTVRS-006",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "The timestamp of a Rule Set Version MUST be written as `YYYY-MM-DDThh:mm:ssZ`.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
@@ -120,7 +120,7 @@
         {
           "id": "RSTVRS-007",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A change that raises the Rule Set Version of an Entity MUST set its timestamp to a later time.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
