@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.30.1",
-    "timestamp": "2026-12-02T08:44:52Z",
-    "hash": "blake3:0c0bf08e51dc56604202fecfd98473e639c2315c44138b6107505cb199513eb8"
+    "version": "0.30.7",
+    "timestamp": "2026-12-03T07:52:15Z",
+    "hash": "blake3:6ecb43ebd4cc368207f3a6e1e0b2c531afa24cc03f36274d69954917432332ad"
   },
   "rules": [
     {
@@ -373,9 +373,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.24.0",
-        "timestamp": "2026-12-02T08:44:52Z",
-        "hash": "blake3:12d143150f88bf5aa39025846c9bacb8ce3ac78dce1f51605169e1a68cb7dc8a"
+        "version": "0.30.0",
+        "timestamp": "2026-12-03T07:52:15Z",
+        "hash": "blake3:e906455866c49a92fb4b96d98b4c9c3aa07596d651923623ff61ec9d4d1a698d"
       },
       "rules": [
         {
@@ -516,7 +516,7 @@
         {
           "id": "RULST-016",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Published except from Draft.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -525,7 +525,7 @@
         {
           "id": "RULST-017",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Abandoned except from Draft.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -534,7 +534,7 @@
         {
           "id": "RULST-018",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Implemented except from Published.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -543,7 +543,7 @@
         {
           "id": "RULST-019",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Retired except from Implemented.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -561,7 +561,7 @@
         {
           "id": "RULST-021",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "Retired IS the State of a Rule that is no longer in force and is due to be removed.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
@@ -570,7 +570,7 @@
         {
           "id": "RULST-022",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "Terminated IS the State of a Rule that is not in force and has nothing left to remove.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
