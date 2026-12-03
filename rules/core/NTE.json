@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.64.0",
-    "timestamp": "2026-12-03T13:21:36Z",
-    "hash": "blake3:c88eafeaf8bf07b9097477ce47c14032ca45c064689f81aab2730b5f2c58e691"
+    "version": "0.65.0",
+    "timestamp": "2026-12-03T13:27:37Z",
+    "hash": "blake3:589e1f1ce163adc2c79fa6ed6c6bc7f32d1bf2f811916edfcb763160e3a7f743"
   },
   "rules": [
     {
@@ -113,7 +113,7 @@
     {
       "id": "NTE-012",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Note of type `extends` on a Rule that is not Abandoned, Retired or Terminated MUST NOT reference a Rule whose Entity has a visibility that does not permit inheritance from the Realm of the Note or that is narrower than the visibility of the Entity holding the Note.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
