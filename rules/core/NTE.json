@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.63.0",
-    "timestamp": "2026-12-03T11:45:49Z",
-    "hash": "blake3:db1d7dd0bbf27934edc416b7a175fcda5b6b11a6074e35100a8e766cfff639fd"
+    "version": "0.64.0",
+    "timestamp": "2026-12-03T13:21:36Z",
+    "hash": "blake3:c88eafeaf8bf07b9097477ce47c14032ca45c064689f81aab2730b5f2c58e691"
   },
   "rules": [
     {
@@ -446,7 +446,7 @@
     {
       "id": "NTE-049",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Note associated with a Rule MUST be of type `rationale`, `example`, `counter_example`, `reference`, `applies_to`, `changelog`, `clarification`, `deprecation_notice`, `supersedes`, `extends`, `related`, `standard`, `structured` or `override_ack`.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",

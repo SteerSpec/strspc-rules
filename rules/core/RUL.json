@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.37.0",
-    "timestamp": "2026-12-03T11:45:49Z",
-    "hash": "blake3:4707fc09a24fdac917f090534fe7d984f2c0585ecada2406d3bd27ee730a5ad4"
+    "version": "0.38.0",
+    "timestamp": "2026-12-03T13:21:36Z",
+    "hash": "blake3:ed925f895598b58433f07935ded0b541dada03f79f5c952a7fd9c361e8397745"
   },
   "rules": [
     {
@@ -284,7 +284,7 @@
     {
       "id": "RUL-031",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The change in which a Rule leaves Draft MUST NOT change its body, `overrides`, `supersedes`, `clause` or `profiles`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-29",
