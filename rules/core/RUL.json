@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.50.0",
-    "timestamp": "2026-12-03T13:37:00Z",
-    "hash": "blake3:31a21d7fac6b2175cb26051291a9bb2fa9397d10cf390abe02de28d0fcfcd1d7"
+    "version": "0.53.0",
+    "timestamp": "2026-12-03T13:44:26Z",
+    "hash": "blake3:21b8b4dc0578de245be88d706eeebc040c3db63e0f99666a744a803099585314"
   },
   "rules": [
     {
@@ -104,7 +104,7 @@
     {
       "id": "RUL-011",
       "revision": 1,
-      "state": "P",
+      "state": "T",
       "body": "A Rule that supersedes an overriding Rule MAY restate the `overrides` it takes over, otherwise the override lapses.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-27",
@@ -329,7 +329,7 @@
     {
       "id": "RUL-036",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The `overrides` of a Rule MUST NOT be read as applying to a Rule that supersedes it.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -374,7 +374,7 @@
     {
       "id": "RUL-041",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The `overrides` of a Rule MUST NOT be read as applying to a Rule that supersedes the Rule it names.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-03",
