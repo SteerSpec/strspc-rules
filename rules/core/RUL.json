@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.30.15",
-    "timestamp": "2026-12-03T08:07:21Z",
-    "hash": "blake3:44536a319c9312edfd667777e58b26f91995ed513780f012d534bd827d66c43d"
+    "version": "0.34.0",
+    "timestamp": "2026-12-03T08:12:43Z",
+    "hash": "blake3:0490bb21320a052d881bd598a7609ca1c2a166a62220c0900c8e9b262a2d808d"
   },
   "rules": [
     {
@@ -113,7 +113,7 @@
     {
       "id": "RUL-012",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "When the `supersedes` field of a Rule is not null, it MUST name a Rule of the same Entity.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -302,7 +302,7 @@
     {
       "id": "RUL-033",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The `supersedes` of a Rule MUST NOT name a Draft or Abandoned Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -311,7 +311,7 @@
     {
       "id": "RUL-034",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Rule MUST NOT supersede itself, directly or through other Rules.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-30",
@@ -338,7 +338,7 @@
     {
       "id": "RUL-037",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An `overrides` declaration on a Rule that is not Abandoned, Retired or Terminated MUST name a Rule owned by an Entity that its Entity inherits, directly or through other Entities.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
