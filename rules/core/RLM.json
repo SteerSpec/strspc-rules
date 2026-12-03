@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.46.2",
-    "timestamp": "2026-12-03T08:22:11Z",
-    "hash": "blake3:3cbd5cde4af1b127b470918d7a91f5c3cb9db4dd60e975dedc0105ab18a20371"
+    "version": "0.50.0",
+    "timestamp": "2026-12-03T08:43:34Z",
+    "hash": "blake3:0e37e31240292933cd354e2f685cb58739267bce06bb1860abcc2242bc666bab"
   },
   "rules": [
     {
@@ -257,7 +257,7 @@
     {
       "id": "RLM-028",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An Entity file of a Realm other than `dev.steerspec.core` MUST be valid against the `entity.v1.schema.json` that `dev.steerspec.core` holds in its `_schema/` directory at the version that the Realm depends on.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -266,7 +266,7 @@
     {
       "id": "RLM-029",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The manifest of a Realm other than `dev.steerspec.core` MUST be valid against the `realm.v1.schema.json` that `dev.steerspec.core` holds in its `_schema/` directory at the version that the Realm depends on.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -275,7 +275,7 @@
     {
       "id": "RLM-030",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A file in the `_schema/` directory of a Realm other than `dev.steerspec.core` MUST hold the same JSON as the file of the same name that `dev.steerspec.core` holds in its `_schema/` directory at the version that the Realm depends on.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -284,7 +284,7 @@
     {
       "id": "RLM-031",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Realm that is neither `dev.steerspec.core` nor a sub-realm MUST declare a dependency on `dev.steerspec.core`.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
