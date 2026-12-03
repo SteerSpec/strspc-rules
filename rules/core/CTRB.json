@@ -6,9 +6,9 @@
     "description": "A person or account that adds Rules and Notes to a Realm, named by a contributor identifier."
   },
   "rule_set": {
-    "version": "0.19.0",
-    "timestamp": "2026-12-03T08:22:11Z",
-    "hash": "blake3:faf9770273b7f5b3a5ba14e3abfc5ee21d8c996efb9ef7a99bc4d3d28d085f99"
+    "version": "0.20.0",
+    "timestamp": "2026-12-03T13:21:36Z",
+    "hash": "blake3:de1e9923ec7c4fdc8d82cd700bb358d93ffb61aaee49f619e5bc30882e5d4595"
   },
   "rules": [
     {
@@ -104,7 +104,7 @@
     {
       "id": "CTRB-011",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The `added_by` of a Rule or Note MUST NOT change once added, except to another valid contributor identifier of the same contributor.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
