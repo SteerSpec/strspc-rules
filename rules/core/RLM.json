@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.50.8",
-    "timestamp": "2026-12-03T17:15:57Z",
-    "hash": "blake3:8a23dd6e995d4bb41dbd8523f69eb9c2d9dd4872ad0365e163e11118b2ba5db2"
+    "version": "0.50.9",
+    "timestamp": "2026-12-03T17:42:33Z",
+    "hash": "blake3:741a8639c0fabc264eb03c45ab5d4876e4e05e05f0db032aa835b41b045fac89"
   },
   "rules": [
     {
@@ -571,9 +571,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.20.4",
-        "timestamp": "2026-12-03T17:15:57Z",
-        "hash": "blake3:40f9f3ee5e6c37f07b1553f5439b64800f33722f690b1065ed1c8eb1cf88f3f2"
+        "version": "0.20.5",
+        "timestamp": "2026-12-03T17:42:33Z",
+        "hash": "blake3:1873f3043db15d080b4abda39f17ccd047ebe683ceee5ff87dafb3e052472585"
       },
       "rules": [
         {
@@ -787,7 +787,7 @@
           "id": "STDREF-024",
           "revision": 3,
           "state": "D",
-          "body": "The coverage figure of an Entity for a Standard Reference with relation `implements` and a `realm` IS, among the clauses of the reference's clause list that are not excluded for it, the number covered in that Entity divided by their number.",
+          "body": "The coverage figure of an Entity for a Standard Reference with relation `implements` and a `realm` whose figures count that Entity under STDREF-030 IS, among the clauses of the reference's clause list that are not excluded for it, the number covered in that Entity divided by their number.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-07",
           "supersedes": null
