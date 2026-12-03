@@ -6,9 +6,9 @@
     "description": "An object with a unique identity and lifecycle. The unit of organization in the SteerSpec rule system."
   },
   "rule_set": {
-    "version": "0.21.1",
-    "timestamp": "2026-12-03T11:54:17Z",
-    "hash": "blake3:9ad5e0e1885b73366a2a154d4fc6c6f3d5c3ba667fa739459887f7860fb3f6be"
+    "version": "0.29.0",
+    "timestamp": "2026-12-03T13:27:37Z",
+    "hash": "blake3:7bea601afbf48c84aee949f38186331e60ddfb9934d095ed42f3af7e5bb294d3"
   },
   "rules": [
     {
@@ -104,7 +104,7 @@
     {
       "id": "ENT-011",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "MAY declare a `visibility` of `private`, `protected` or `public`; when it is absent, the Entity takes the narrower of the visibility of the Entity containing it and that of the Entity it inherits, in the order of ENT-015, and is `public` when it has neither.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -113,7 +113,7 @@
     {
       "id": "ENT-012",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "Visibility `public` IS permission to inherit the Entity and to override its Rules from any Realm.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -122,7 +122,7 @@
     {
       "id": "ENT-013",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "Visibility `protected` IS permission to inherit the Entity from any Realm and to override its Rules only from within its Realm tree.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -131,7 +131,7 @@
     {
       "id": "ENT-014",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "Visibility `private` IS permission to inherit the Entity only from within its Realm tree and to override its Rules only from the Realm holding it, not from a parent, child or sibling sub-realm of that Realm.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -140,7 +140,7 @@
     {
       "id": "ENT-015",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "The visibility of an Entity MUST NOT be wider than that of the Entity it inherits, where `private` is narrower than `protected` and `protected` is narrower than `public`.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -149,7 +149,7 @@
     {
       "id": "ENT-016",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "An `inherits` declaration MUST be permitted by the visibility of the inherited Entity.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -167,7 +167,7 @@
     {
       "id": "ENT-018",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The visibility of an Entity MUST NOT be wider than that of the Entity containing it, in the order of ENT-015.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-03",
@@ -176,7 +176,7 @@
     {
       "id": "ENT-019",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "An `overrides` declaration on a Rule that is not Abandoned, Retired or Terminated MUST be permitted by the visibility of every Entity from the inherited Entity up to and including the owner of the overridden Rule, each measured from the Realm of the declaring Entity and applied as if that Entity owned the Rule.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-03",
