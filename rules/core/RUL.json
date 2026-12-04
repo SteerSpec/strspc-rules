@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.53.1",
-    "timestamp": "2026-12-03T14:40:36Z",
-    "hash": "blake3:50bd3094943c9389e9b8a4e33d94c66b627648e16732d8d1e0f696ed3b624b38"
+    "version": "0.54.0",
+    "timestamp": "2026-12-04T11:13:00Z",
+    "hash": "blake3:461b1ef3e00c2ab646fe1b10bb4d14b3f3ab59e0a1db8cdb62d8e8189e1fb277"
   },
   "rules": [
     {
@@ -158,7 +158,7 @@
     {
       "id": "RUL-017",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "A Rule that is not Abandoned, Retired or Terminated MUST NOT have a `clause` or `profiles` unless its Realm is a Standard Realm.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
