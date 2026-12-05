@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.54.1",
-    "timestamp": "2026-12-05T19:06:35Z",
-    "hash": "blake3:142c41adec97236977f198650db0cac1aadadbf21715356fac90884a558ce020"
+    "version": "0.56.0",
+    "timestamp": "2026-12-05T20:21:14Z",
+    "hash": "blake3:ab9a7cff9f44cd0501da7421b8c6983a5e0dca98fbbc31f291fe216b4f72c499"
   },
   "rules": [
     {
@@ -347,7 +347,7 @@
     {
       "id": "RUL-038",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "A Rule MUST NOT be deleted once added.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -356,7 +356,7 @@
     {
       "id": "RUL-039",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The identifier `<EUID>-NNN` of a Rule MUST NOT change once the Rule is added.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
