@@ -6,9 +6,9 @@
     "description": "A namespace in which Entity Unique Identifiers are unique and Rule Identifier Format is consistent. The organizational boundary for rule authoring."
   },
   "rule_set": {
-    "version": "0.50.23",
-    "timestamp": "2026-12-04T11:13:00Z",
-    "hash": "blake3:49ca162cd9daa4ae303d53805e53cb549755b3300932679710db780f97eab70d"
+    "version": "0.54.2",
+    "timestamp": "2026-12-05T08:19:41Z",
+    "hash": "blake3:3338580d13c760cafd86f802a2adde415c89a3999c0df7a3c27d4612c2b77a04"
   },
   "rules": [
     {
@@ -158,7 +158,7 @@
     {
       "id": "RLM-017",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "HAS a natural language, identified by a BCP 47 tag.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -167,7 +167,7 @@
     {
       "id": "RLM-018",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "A sub-realm MUST inherit its parent Realm's language.",
       "added_by": "github:pleberre",
       "added_at": "2026-10-31",
@@ -194,7 +194,7 @@
     {
       "id": "RLM-021",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The language of a top-level Realm whose manifest declares none IS `en`.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-03",
@@ -203,7 +203,7 @@
     {
       "id": "RLM-022",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The manifest of a sub-realm MUST NOT declare a language.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-03",
@@ -301,9 +301,9 @@
         "parent": "RLM"
       },
       "rule_set": {
-        "version": "0.25.0",
-        "timestamp": "2026-12-03T08:22:11Z",
-        "hash": "blake3:0462d4ff399c02b3f3a9f38c0367e7f941a2ab5c6574eff88afb0d1f0cceac60"
+        "version": "0.27.0",
+        "timestamp": "2026-12-05T08:19:41Z",
+        "hash": "blake3:39a78ded958627a1719e276ab43177a82e201ff378f87c31147e5c041d5fa3a4"
       },
       "rules": [
         {
@@ -354,7 +354,7 @@
         {
           "id": "RLMMNFST-006",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "MAY declare a top-level Realm's language in a `language` field of the `realm` object.",
           "added_by": "github:pleberre",
           "added_at": "2026-10-31",
@@ -453,7 +453,7 @@
         {
           "id": "RLMMNFST-017",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "The value of `language` MUST be `en`.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-27",
