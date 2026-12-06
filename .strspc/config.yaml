@@ -11,5 +11,6 @@ evaluator:
 cache:
   ttl: 24h
 
-fail_on:
-  - I
+# No fail_on: with no evaluator, no violation could fail a run, and strspc
+# refuses the pair (SPCFGFAIL-004). `fail_on: [I]` comes back with an
+# evaluator (bead strspc-rules-ee4).
