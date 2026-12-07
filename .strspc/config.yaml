@@ -5,12 +5,13 @@ rules:
   - source: ./rules/core
     scope: global
 
+# The org's required workflow has the key and evaluates each pull request.
+# The check job of ci.yml has none and runs static-only.
 evaluator:
-  provider: null  # no AI evaluation yet; structural checks only
+  provider: claude
 
 cache:
   ttl: 24h
 
-# No fail_on: with no evaluator, no violation could fail a run, and strspc
-# refuses the pair (SPCFGFAIL-004). `fail_on: [I]` comes back with an
-# evaluator (bead strspc-rules-ee4).
+fail_on:
+  - I
