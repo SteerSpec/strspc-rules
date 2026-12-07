@@ -32,12 +32,14 @@ another sub-entity.
 | `RULST` | `RUL` | Rule states |
 | `SPCFGSRC` | `SPCFG` | Rule sources in `config.yaml` |
 | `SPCFGEVAL` | `SPCFG` | The evaluator configuration in `config.yaml` |
+| `SPCFGTRIAGE` | `SPCFGEVAL` | The triage configuration of the evaluator: a provider asked before it |
 | `SPCFGCCH` | `SPCFG` | The cache configuration in `config.yaml` |
 | `SPCFGFAIL` | `SPCFG` | `fail_on`: the rule states that fail a check |
 | `SPCFGCOV` | `SPCFG` | Citation coverage: the entities whose rules a set of files has to cite |
 
-The rules of `STDCWK` are all Draft, so their text may still change. So is one rule of `STDREF`:
-`STDREF-016`, on how a rule that overrides or supersedes another is mapped.
+The rules of `STDCWK` and of `SPCFGTRIAGE` are all Draft, so their text may still change. So are `STDREF-016`,
+on how a rule that overrides or supersedes another is mapped, and `SPCFGEVAL-006`, which gives the evaluator
+its `triage` object.
 
 ```text
 rules/core/
