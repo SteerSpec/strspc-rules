@@ -39,7 +39,8 @@ jobs:
 
   # Resolves the realm through .strspc/config.yaml, which the offline steps
   # above do not: realm-resolve is what verifies cross-realm references such
-  # as inherits and overrides. Provider null, so this is static-only.
+  # as inherits and overrides. No key is passed, so this is static-only; the
+  # org's required workflow is the run that evaluates.
   check:
     uses: SteerSpec/.github/.github/workflows/strspc-check.yml@main
     permissions:
