@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.18.1",
-    "timestamp": "2026-12-03T14:40:36Z",
-    "hash": "blake3:79ed251abf6cf62986666ae48a23de3d40d6e7ed79c798054d0232a00e6f4472"
+    "version": "0.18.2",
+    "timestamp": "2026-12-07T16:53:27Z",
+    "hash": "blake3:74188ae01846ae0f80cc6b44c3c47e79d0ea52fd0fa917c4f3cb432ceaeecb21"
   },
   "rules": [
     {
@@ -399,9 +399,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.5.0",
-        "timestamp": "2026-12-03T14:40:36Z",
-        "hash": "blake3:0283d0eeca0f1aaf766367d15ffbfeec337b3f6ca818ae08360d5243310998a4"
+        "version": "0.6.0",
+        "timestamp": "2026-12-07T16:53:27Z",
+        "hash": "blake3:420366b00050b32b5a81d087a2861c6b46fd886f3fc598e0ae5e75f313aa32f0"
       },
       "rules": [
         {
@@ -434,7 +434,7 @@
         {
           "id": "SPCFGFAIL-004",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Configuration whose `fail_on` names a state MUST have an evaluator.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
