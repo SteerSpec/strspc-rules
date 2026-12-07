@@ -5,8 +5,9 @@ rules:
   - source: ./rules/core
     scope: global
 
-# The org's required workflow has the key and evaluates each pull request.
-# The check job of ci.yml has none and runs static-only.
+# The org's required workflow has the key and evaluates a pull request opened
+# from this repository. A fork or Dependabot pull request gets no key, and
+# neither does the check job of ci.yml: those runs are static-only.
 evaluator:
   provider: claude
 
