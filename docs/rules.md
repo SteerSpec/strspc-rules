@@ -32,13 +32,14 @@ another sub-entity.
 | `RULST` | `RUL` | Rule states |
 | `SPCFGSRC` | `SPCFG` | Rule sources in `config.yaml` |
 | `SPCFGEVAL` | `SPCFG` | The evaluator configuration in `config.yaml` |
+| `SPCFGTRIAGE` | `SPCFGEVAL` | The triage configuration of the evaluator: a provider asked before it |
 | `SPCFGCCH` | `SPCFG` | The cache configuration in `config.yaml` |
 | `SPCFGFAIL` | `SPCFG` | `fail_on`: the rule states that fail a check |
 | `SPCFGCOV` | `SPCFG` | Citation coverage: the entities whose rules a set of files has to cite |
 
-The rules of `STDCWK` are all Draft, so their text may still change. So are some rules of `STDREF`
-and `STDRLM`: those that define coverage and its figures, and those that say a Standard Realm's rules are never
-Implemented or evaluated.
+The rules of `STDCWK` and of `SPCFGTRIAGE` are all Draft, so their text may still change. So are `STDREF-016`,
+on how a rule that overrides or supersedes another is mapped, and `SPCFGEVAL-006`, which gives the evaluator
+its `triage` object.
 
 ```text
 rules/core/
@@ -87,15 +88,15 @@ flowchart LR
     class A,R,T ended
 ```
 
-Four Published rules (`RULST-016` to `RULST-019`) and the Draft rule `RULST-020` state these moves:
+Five Published rules (`RULST-016` to `RULST-020`) state these moves:
 a rule enters each state only from a state the diagram shows before it.
 
 A Published rule can also go straight to Terminated once a rule that supersedes it has reached Published.
 `RULST-012` states that transition, and `strspc diff` accepts it.
-A Draft change to `RULST-020` adds a second case: a Published rule of a Standard Realm can be Terminated with no
+`RULST-020` adds a second case: a Published rule of a Standard Realm can be Terminated with no
 successor. `strspc diff` does not accept that yet.
 
-Two Draft rules make the hand-over to a successor a requirement.
+Two rules make the hand-over to a successor a requirement: `RULST-014`, Published, and `RULST-015`, still Draft.
 A rule can't stay Published once a rule superseding it is Published (`RULST-014`).
 It is Terminated in that change, or made Implemented when the code already complies with it.
 An Implemented rule may stay Implemented while a rule superseding it is Draft or Published.

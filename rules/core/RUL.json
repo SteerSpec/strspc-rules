@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.53.0",
-    "timestamp": "2026-12-03T13:44:26Z",
-    "hash": "blake3:21b8b4dc0578de245be88d706eeebc040c3db63e0f99666a744a803099585314"
+    "version": "0.56.0",
+    "timestamp": "2026-12-05T20:21:14Z",
+    "hash": "blake3:ab9a7cff9f44cd0501da7421b8c6983a5e0dca98fbbc31f291fe216b4f72c499"
   },
   "rules": [
     {
@@ -158,7 +158,7 @@
     {
       "id": "RUL-017",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "A Rule that is not Abandoned, Retired or Terminated MUST NOT have a `clause` or `profiles` unless its Realm is a Standard Realm.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
@@ -346,9 +346,9 @@
     },
     {
       "id": "RUL-038",
-      "revision": 0,
-      "state": "D",
-      "body": "A Rule MUST NOT be removed once added.",
+      "revision": 1,
+      "state": "P",
+      "body": "A Rule MUST NOT be deleted once added.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
       "supersedes": null
@@ -356,7 +356,7 @@
     {
       "id": "RUL-039",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The identifier `<EUID>-NNN` of a Rule MUST NOT change once the Rule is added.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
@@ -391,9 +391,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.31.0",
-        "timestamp": "2026-12-03T13:36:59Z",
-        "hash": "blake3:2b8c65e1df50f1f75860facae066ff49060729faffb917fc15998f3d813fc29a"
+        "version": "0.32.0",
+        "timestamp": "2026-12-03T14:40:36Z",
+        "hash": "blake3:58c4e29e943cb35420e3da2f57bd7d6c0a44273ab3e5de947df6d2df28d57cec"
       },
       "rules": [
         {
@@ -570,7 +570,7 @@
         {
           "id": "RULST-020",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Terminated except from Retired, from Published when it is superseded, or from Published in a Standard Realm.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
