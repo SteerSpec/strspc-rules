@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.18.2",
-    "timestamp": "2026-12-07T16:53:27Z",
-    "hash": "blake3:74188ae01846ae0f80cc6b44c3c47e79d0ea52fd0fa917c4f3cb432ceaeecb21"
+    "version": "0.18.10",
+    "timestamp": "2026-12-07T17:44:23Z",
+    "hash": "blake3:f99daa58b961bdcb04b9dd2370919bbc44a2ec223b1a2dc8e6726cc1075e79c0"
   },
   "rules": [
     {
@@ -274,9 +274,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.6.0",
-        "timestamp": "2026-12-03T11:39:58Z",
-        "hash": "blake3:840f35bf46a3132438182d7f42bfc028f06ce7e7491489e670fb1472c9c5e7a4"
+        "version": "0.6.8",
+        "timestamp": "2026-12-07T17:44:23Z",
+        "hash": "blake3:4dccd1997cb3b510915b4c1e20a0f045040155fad2230db891ce214cc83b57e7"
       },
       "rules": [
         {
@@ -323,6 +323,80 @@
           "added_by": "github:pleberre",
           "added_at": "2026-10-18",
           "supersedes": null
+        },
+        {
+          "id": "SPCFGEVAL-006",
+          "revision": 0,
+          "state": "D",
+          "body": "MAY have a `triage` property holding a triage object.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-07",
+          "supersedes": null
+        }
+      ],
+      "sub_entities": [
+        {
+          "$schema": "./_schema/entity.v1.schema.json",
+          "entity": {
+            "id": "SPCFGTRIAGE",
+            "title": "Triage",
+            "description": "The triage configuration of the evaluator in config.yaml: a second provider that is asked before the evaluator.",
+            "parent": "SPCFGEVAL"
+          },
+          "rule_set": {
+            "version": "0.1.5",
+            "timestamp": "2026-12-07T17:44:23Z",
+            "hash": "blake3:a86a24a53bbcb8d5f904fd708e959c6d66ef1801ec22f94292938066dda3f80f"
+          },
+          "rules": [
+            {
+              "id": "SPCFGTRIAGE-001",
+              "revision": 0,
+              "state": "D",
+              "body": "IS the `triage` object of the `evaluator` object in config.yaml.",
+              "added_by": "github:pleberre",
+              "added_at": "2026-12-07",
+              "supersedes": null
+            },
+            {
+              "id": "SPCFGTRIAGE-002",
+              "revision": 0,
+              "state": "D",
+              "body": "MUST have a `provider` property of type string.",
+              "added_by": "github:pleberre",
+              "added_at": "2026-12-07",
+              "supersedes": null
+            },
+            {
+              "id": "SPCFGTRIAGE-003",
+              "revision": 0,
+              "state": "D",
+              "body": "MAY have a `model` property of type string.",
+              "added_by": "github:pleberre",
+              "added_at": "2026-12-07",
+              "supersedes": null
+            },
+            {
+              "id": "SPCFGTRIAGE-004",
+              "revision": 0,
+              "state": "D",
+              "body": "MAY have a `threshold` property of type number, at least 0 and at most 1.",
+              "added_by": "github:pleberre",
+              "added_at": "2026-12-07",
+              "supersedes": null
+            }
+          ],
+          "notes": [
+            {
+              "id": "SPCFGTRIAGE-002/01",
+              "rule_ref": "SPCFGTRIAGE-002",
+              "type": "rationale",
+              "content": "The `provider` of the evaluator may be null, to say that no Rule is evaluated (SPCFGEVAL-002). A triage step is optional as a whole, so its `provider` has no null: a Configuration with no triage step has no `triage` object.",
+              "added_by": "github:pleberre",
+              "added_at": "2026-12-07",
+              "revision": 0
+            }
+          ]
         }
       ],
       "notes": [
@@ -351,6 +425,15 @@
           "content": "`null` (or an absent evaluator block) disables AI evaluation: only structural checks run. `strspc init --provider null` writes this value; the default is `claude`.",
           "added_by": "github:pleberre",
           "added_at": "2026-10-18",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGEVAL-006/01",
+          "rule_ref": "SPCFGEVAL-006",
+          "type": "rationale",
+          "content": "A cheaper provider can be asked first, so that fewer Rules reach the evaluator. The `triage` object gives its settings a place in config.yaml.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-07",
           "revision": 0
         }
       ]

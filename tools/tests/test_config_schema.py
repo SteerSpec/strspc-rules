@@ -40,6 +40,26 @@ COVERAGE_RULES = rules(
 )
 
 
+EVALUATOR = ("SPCFG", "SPCFGEVAL")
+TRIAGE = ("SPCFG", "SPCFGTRIAGE")
+
+EVALUATOR_RULES = rules(
+    "SPCFGEVAL",
+    "IS the `evaluator` object in config.yaml.",
+    "MUST have a `provider` property of type string or null.",
+    "MAY have a `model` property of type string.",
+    "MAY have a `triage` property holding a triage object.",
+)
+
+TRIAGE_RULES = rules(
+    "SPCFGTRIAGE",
+    "IS the `triage` object of the `evaluator` object in config.yaml.",
+    "MUST have a `provider` property of type string.",
+    "MAY have a `model` property of type string.",
+    "MAY have a `threshold` property of type number, at least 0 and at most 1.",
+)
+
+
 def base_rules() -> dict:
     return {
         ("SPCFG", None): rules(
@@ -85,6 +105,19 @@ def entry(**overrides) -> dict:
 
 def refs(*entries: dict) -> dict:
     return config(refs={"coverage": list(entries)})
+
+
+def with_triage(evaluator_rules: list[dict] = EVALUATOR_RULES, triage_rules: list[dict] | None = TRIAGE_RULES) -> dict:
+    rules_by_entity = {**base_rules(), EVALUATOR: evaluator_rules}
+    if triage_rules is not None:
+        rules_by_entity[TRIAGE] = triage_rules
+    return build(rules_by_entity)
+
+
+def triage(*drop: str, **overrides) -> dict:
+    item = {"provider": "first", "model": "first-1", "threshold": 0.2}
+    item.update(overrides)
+    return config(evaluator={"provider": "claude", "triage": {k: v for k, v in item.items() if k not in drop}})
 
 
 class CoverageSchemaTest(unittest.TestCase):
@@ -205,6 +238,104 @@ class CoverageGenerationTest(unittest.TestCase):
         self.assertEqual(schema["properties"]["rules"]["items"]["properties"]["source"], {"type": "string"})
 
 
+class TriageSchemaTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.schema = with_triage()
+        Draft202012Validator.check_schema(cls.schema)
+        cls.validator = Draft202012Validator(cls.schema)
+
+    def accepts(self, instance: dict) -> None:
+        self.assertEqual([e.message for e in self.validator.iter_errors(instance)], [])
+
+    def rejects(self, instance: dict) -> None:
+        self.assertNotEqual(list(self.validator.iter_errors(instance)), [])
+
+    def test_accepts_a_full_triage(self):
+        self.accepts(triage())
+
+    def test_accepts_a_triage_with_a_provider_only(self):
+        self.accepts(triage("model", "threshold"))
+
+    def test_accepts_an_evaluator_with_no_triage(self):
+        self.accepts(config(evaluator={"provider": "claude"}))
+
+    def test_accepts_the_bounds_of_the_threshold(self):
+        self.accepts(triage(threshold=0))
+        self.accepts(triage(threshold=1))
+
+    def test_rejects_a_triage_with_no_provider(self):
+        self.rejects(triage("provider"))
+
+    def test_rejects_a_null_provider(self):
+        self.rejects(triage(provider=None))
+
+    def test_rejects_an_unknown_key(self):
+        self.rejects(triage(endpoint="https://example.org"))
+
+    def test_rejects_a_threshold_out_of_bounds(self):
+        self.rejects(triage(threshold=-0.1))
+        self.rejects(triage(threshold=1.1))
+
+    def test_rejects_a_threshold_that_is_not_a_number(self):
+        self.rejects(triage(threshold="0.2"))
+        self.rejects(triage(threshold=True))
+
+    def test_rejects_a_triage_that_is_not_an_object(self):
+        self.rejects(config(evaluator={"provider": "claude", "triage": "first"}))
+
+    def test_rejects_a_triage_outside_the_evaluator(self):
+        self.rejects(config(triage={"provider": "first"}))
+
+    def test_triage_shape(self):
+        shape = self.schema["properties"]["evaluator"]["properties"]["triage"]
+        self.assertEqual(shape["type"], "object")
+        self.assertIs(shape["additionalProperties"], False)
+        self.assertEqual(shape["required"], ["provider"])
+        self.assertEqual(shape["properties"]["provider"], {"type": "string"})
+        self.assertEqual(shape["properties"]["threshold"], {"type": "number", "minimum": 0, "maximum": 1})
+
+
+class TriageGenerationTest(unittest.TestCase):
+    def test_triage_rules_with_no_property_of_the_evaluator_fail(self):
+        with self.assertRaises(RuntimeError):
+            with_triage(evaluator_rules=EVALUATOR_RULES[:3])
+
+    def test_triage_rules_with_no_property_of_their_own_or_of_the_evaluator_fail(self):
+        with self.assertRaises(RuntimeError):
+            with_triage(evaluator_rules=EVALUATOR_RULES[:3], triage_rules=TRIAGE_RULES[:1])
+
+    def test_a_triage_property_with_no_triage_rules_fails(self):
+        with self.assertRaises(RuntimeError):
+            with_triage(triage_rules=None)
+
+    def test_triage_rules_that_declare_no_property_fail(self):
+        with self.assertRaises(RuntimeError):
+            with_triage(triage_rules=TRIAGE_RULES[:1])
+
+    def test_an_object_no_rules_describe_fails(self):
+        unknown = [
+            *EVALUATOR_RULES,
+            {"id": "SPCFGEVAL-005", "body": "MAY have a `widget` property holding a widget object."},
+        ]
+        with self.assertRaises(RuntimeError):
+            with_triage(evaluator_rules=unknown)
+
+    def test_a_number_without_bounds_has_none(self):
+        loose = [dict(r) for r in TRIAGE_RULES]
+        loose[3]["body"] = "MAY have a `threshold` property of type number."
+        schema = with_triage(triage_rules=loose)
+        threshold = schema["properties"]["evaluator"]["properties"]["triage"]["properties"]["threshold"]
+        self.assertEqual(threshold, {"type": "number"})
+
+    def test_a_decimal_bound_is_kept(self):
+        loose = [dict(r) for r in TRIAGE_RULES]
+        loose[3]["body"] = "MAY have a `threshold` property of type number, at least 0.5 and at most 1."
+        schema = with_triage(triage_rules=loose)
+        threshold = schema["properties"]["evaluator"]["properties"]["triage"]["properties"]["threshold"]
+        self.assertEqual(threshold, {"type": "number", "minimum": 0.5, "maximum": 1})
+
+
 class CoreConfigSchemaTest(unittest.TestCase):
     """The schema built from the rules of dev.steerspec.core themselves."""
 
@@ -229,6 +360,27 @@ class CoreConfigSchemaTest(unittest.TestCase):
         # SPCFGCOV-006: an absent `states` stands for D, P and I.
         self.assertNotIn("states", entry())
         self.assertEqual([e.message for e in self.validator.iter_errors(refs(entry()))], [])
+
+    def test_accepts_the_configuration_of_this_repository(self):
+        # .strspc/config.yaml, as a mapping.
+        own = config(evaluator={"provider": "claude"}, cache={"ttl": "24h"}, fail_on=["I"])
+        self.assertEqual([e.message for e in self.validator.iter_errors(own)], [])
+
+    def test_accepts_a_triage(self):
+        # SPCFGEVAL-006 and SPCFGTRIAGE-002 to SPCFGTRIAGE-004.
+        self.assertEqual([e.message for e in self.validator.iter_errors(triage())], [])
+
+    def test_rejects_a_triage_with_no_provider(self):
+        # SPCFGTRIAGE-002: `provider` is required and is a string.
+        self.assertNotEqual(list(self.validator.iter_errors(triage("provider"))), [])
+        self.assertNotEqual(list(self.validator.iter_errors(triage(provider=None))), [])
+
+    def test_rejects_a_threshold_out_of_bounds(self):
+        # SPCFGTRIAGE-004: at least 0 and at most 1.
+        self.assertNotEqual(list(self.validator.iter_errors(triage(threshold=1.5))), [])
+
+    def test_rejects_an_unknown_key_in_a_triage(self):
+        self.assertNotEqual(list(self.validator.iter_errors(triage(endpoint="https://example.org"))), [])
 
     def test_keeps_the_sections_it_had(self):
         self.assertLessEqual({"rules", "evaluator", "cache", "fail_on", "evaluate_on"}, set(self.schema["properties"]))

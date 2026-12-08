@@ -58,6 +58,7 @@ ENTITY_SCHEMA_MAP = {
 CONFIG_SCHEMA_MAP = {
     ("SPCFG", "SPCFGSRC"): "$.rules[]",
     ("SPCFG", "SPCFGEVAL"): "$.evaluator",
+    ("SPCFG", "SPCFGTRIAGE"): "$.evaluator.triage",
     ("SPCFG", "SPCFGCCH"): "$.cache",
     ("SPCFG", "SPCFGFAIL"): "$.fail_on",
     ("SPCFG", "SPCFGCOV"): "$.refs.coverage[]",
@@ -90,6 +91,13 @@ RE_OPTIONAL_PROP = re.compile(r"MAY have (?:a|an) `(\w+)` property")
 
 # "of type string or null"
 RE_TYPE_STRING_OR_NULL = re.compile(r"of type string or null")
+
+# "of type number"  /  "of type number, at least 0 and at most 1"
+RE_TYPE_NUMBER = re.compile(r"of type number(?:, at least (\d+(?:\.\d+)?) and at most (\d+(?:\.\d+)?))?")
+
+# "property holding a triage object": an object whose properties the rules of
+# another Entity declare (see CONFIG_SCHEMA_MAP).
+RE_OBJECT_PROP = re.compile(r"property holding (?:a|an) (\w+) object")
 
 # "with allowed values: X, Y"
 RE_ALLOWED_VALUES = re.compile(r"with allowed values:\s*(.+?)\.?$")
@@ -458,6 +466,15 @@ def build_schema(
     return entity_file_schema
 
 
+# What config_property_schema() returns for a property holding an object, until
+# build_config_schema() puts the object's own schema in its place.
+OBJECT_PLACEHOLDER = {"type": "object", "x-unresolved": True}
+
+
+def _number(text: str) -> int | float:
+    return float(text) if "." in text else int(text)
+
+
 def config_property_schema(rule: dict, item_schemas: dict[str, dict]) -> dict:
     """Build the schema of the property a "MUST have" or "MAY have" rule declares.
 
@@ -479,6 +496,19 @@ def config_property_schema(rule: dict, item_schemas: dict[str, dict]) -> dict:
             array["minItems"] = 1
         array["items"] = dict(item_schemas[kind])
         return array
+
+    m = RE_TYPE_NUMBER.search(body)
+    if m:
+        number: dict = {"type": "number"}
+        if m.group(1) is not None:
+            number["minimum"] = _number(m.group(1))
+            number["maximum"] = _number(m.group(2))
+        return number
+
+    if RE_OBJECT_PROP.search(body):
+        # build_config_schema() replaces this with the object's own schema, and
+        # fails when no rule declares its properties.
+        return dict(OBJECT_PLACEHOLDER)
 
     schema: dict = {"type": "string"}
     if RE_TYPE_STRING_OR_NULL.search(body):
@@ -611,6 +641,32 @@ def build_config_schema(
         if evl.get("properties"):
             evl_obj["properties"] = evl["properties"]
         config_properties["evaluator"] = evl_obj
+
+    # $.evaluator.triage → the triage object, nested in the evaluator object
+    tri = sections.get("$.evaluator.triage", {})
+    evl_properties = evl.get("properties", {})
+    declares_triage = evl_properties.get("triage") == OBJECT_PLACEHOLDER
+    # Whether the section exists, not whether it holds a constraint: rules that
+    # declare no property extract to an empty section.
+    if "$.evaluator.triage" in sections and not declares_triage:
+        raise RuntimeError(
+            "SPCFGTRIAGE rules exist but no SPCFGEVAL rule declares a `triage` property holding an object"
+        )
+    if declares_triage:
+        # Guard: without a property the object would accept nothing.
+        if not tri.get("properties"):
+            raise RuntimeError("SPCFGEVAL declares a `triage` object but SPCFGTRIAGE rules declare no property")
+        tri_obj: dict = {"type": "object", "additionalProperties": False}
+        if tri.get("required"):
+            tri_obj["required"] = tri["required"]
+        tri_obj["properties"] = tri["properties"]
+        evl_properties["triage"] = tri_obj
+
+    # Guard: a property holding an object must have been given that object's schema.
+    for schema_path, section in sections.items():
+        for field, prop in section.get("properties", {}).items():
+            if prop == OBJECT_PLACEHOLDER:
+                raise RuntimeError(f"`{field}` of {schema_path} holds an object that no rules describe")
 
     # $.cache → cache object
     cch = sections.get("$.cache", {})
