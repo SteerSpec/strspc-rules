@@ -646,7 +646,9 @@ def build_config_schema(
     tri = sections.get("$.evaluator.triage", {})
     evl_properties = evl.get("properties", {})
     declares_triage = evl_properties.get("triage") == OBJECT_PLACEHOLDER
-    if tri and not declares_triage:
+    # Whether the section exists, not whether it holds a constraint: rules that
+    # declare no property extract to an empty section.
+    if "$.evaluator.triage" in sections and not declares_triage:
         raise RuntimeError(
             "SPCFGTRIAGE rules exist but no SPCFGEVAL rule declares a `triage` property holding an object"
         )

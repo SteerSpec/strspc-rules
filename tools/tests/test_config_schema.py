@@ -301,6 +301,10 @@ class TriageGenerationTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             with_triage(evaluator_rules=EVALUATOR_RULES[:3])
 
+    def test_triage_rules_with_no_property_of_their_own_or_of_the_evaluator_fail(self):
+        with self.assertRaises(RuntimeError):
+            with_triage(evaluator_rules=EVALUATOR_RULES[:3], triage_rules=TRIAGE_RULES[:1])
+
     def test_a_triage_property_with_no_triage_rules_fails(self):
         with self.assertRaises(RuntimeError):
             with_triage(triage_rules=None)
