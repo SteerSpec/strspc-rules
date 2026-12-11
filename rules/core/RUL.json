@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.56.3",
-    "timestamp": "2026-12-11T08:20:43Z",
-    "hash": "blake3:bc3d02518b908dacd0ddd12a08b5b3fd08a07e7c18943ca3e537ac04d2687117"
+    "version": "0.57.1",
+    "timestamp": "2026-12-11T11:17:29Z",
+    "hash": "blake3:fc98a5decb240f5d8f754266901c5dc95e6f49bb985ff3fb86ca6771b750ebf5"
   },
   "rules": [
     {
@@ -383,7 +383,7 @@
     {
       "id": "RUL-042",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "A Rule IS a successor of another Rule when it names that Rule in `supersedes`, directly or through other Rules.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-11",
@@ -400,9 +400,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.32.2",
-        "timestamp": "2026-12-11T08:20:43Z",
-        "hash": "blake3:f4295cf8f25d62571118072fc7a7e00dcaab92afdefcb40be54735ee5d58cbdc"
+        "version": "0.33.0",
+        "timestamp": "2026-12-11T11:17:29Z",
+        "hash": "blake3:07967701bf1a636e1e630b5882b4db2cc89e661722b960646fac3074e9e9c8d6"
       },
       "rules": [
         {
@@ -534,7 +534,7 @@
         {
           "id": "RULST-015",
           "revision": 1,
-          "state": "D",
+          "state": "P",
           "body": "A superseded Rule MUST NOT be Implemented unless one of its successors is Draft or Published.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",

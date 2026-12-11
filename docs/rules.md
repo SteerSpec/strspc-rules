@@ -38,8 +38,8 @@ another sub-entity.
 | `SPCFGCOV` | `SPCFG` | Citation coverage: the entities whose rules a set of files has to cite |
 
 The rules of `STDCWK` and of `SPCFGTRIAGE` are all Draft, so their text may still change. So are `STDREF-016`,
-on how a rule that overrides or supersedes another is mapped, `SPCFGEVAL-006`, which gives the evaluator
-its `triage` object, and `RUL-042`, which defines the successors of a rule.
+on how a rule that overrides or supersedes another is mapped, and `SPCFGEVAL-006`, which gives the evaluator
+its `triage` object.
 
 ```text
 rules/core/
@@ -96,10 +96,10 @@ A Published rule can also go straight to Terminated once a rule that supersedes 
 `RULST-020` adds a second case: a Published rule of a Standard Realm can be Terminated with no
 successor. `strspc diff` does not accept that yet.
 
-Two rules make the hand-over to a successor a requirement: `RULST-014`, Published, and `RULST-015`, still Draft.
+Two rules make the hand-over to a successor a requirement: `RULST-014` and `RULST-015`, both Published.
 A rule can't stay Published once a rule superseding it is Published (`RULST-014`).
 It is Terminated in that change, or made Implemented when the code already complies with it.
-The successors of a rule are the rules that name it in `supersedes`, directly or through other rules (`RUL-042`, Draft).
+The successors of a rule are the rules that name it in `supersedes`, directly or through other rules (`RUL-042`).
 An Implemented rule may stay Implemented while one of its successors is Draft or Published.
 It is Retired at the latest in the change that leaves none of them Draft or Published (`RULST-015`).
 
