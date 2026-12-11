@@ -96,10 +96,11 @@ A Published rule can also go straight to Terminated once a rule that supersedes 
 `RULST-020` adds a second case: a Published rule of a Standard Realm can be Terminated with no
 successor. `strspc diff` does not accept that yet.
 
-Two rules make the hand-over to a successor a requirement: `RULST-014`, Published, and `RULST-015`, still Draft.
+Two rules make the hand-over to a successor a requirement: `RULST-014` and `RULST-015`, both Published.
 A rule can't stay Published once a rule superseding it is Published (`RULST-014`).
 It is Terminated in that change, or made Implemented when the code already complies with it.
-An Implemented rule may stay Implemented while a rule superseding it is Draft or Published.
-It is Retired at the latest in the change that leaves every rule superseding it Implemented or Abandoned (`RULST-015`).
+The successors of a rule are the rules that name it in `supersedes`, directly or through other rules (`RUL-042`).
+An Implemented rule may stay Implemented while one of its successors is Draft or Published.
+It is Retired at the latest in the change that leaves none of them Draft or Published (`RULST-015`).
 
 Rule text is immutable once a rule leaves Draft. CI fails only on Implemented rules (`fail_on: [I]`).

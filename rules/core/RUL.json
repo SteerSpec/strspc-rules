@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.56.0",
-    "timestamp": "2026-12-05T20:21:14Z",
-    "hash": "blake3:ab9a7cff9f44cd0501da7421b8c6983a5e0dca98fbbc31f291fe216b4f72c499"
+    "version": "0.57.1",
+    "timestamp": "2026-12-11T11:17:29Z",
+    "hash": "blake3:fc98a5decb240f5d8f754266901c5dc95e6f49bb985ff3fb86ca6771b750ebf5"
   },
   "rules": [
     {
@@ -379,6 +379,15 @@
       "added_by": "github:pleberre",
       "added_at": "2026-12-03",
       "supersedes": null
+    },
+    {
+      "id": "RUL-042",
+      "revision": 0,
+      "state": "P",
+      "body": "A Rule IS a successor of another Rule when it names that Rule in `supersedes`, directly or through other Rules.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-11",
+      "supersedes": null
     }
   ],
   "sub_entities": [
@@ -391,9 +400,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.32.0",
-        "timestamp": "2026-12-03T14:40:36Z",
-        "hash": "blake3:58c4e29e943cb35420e3da2f57bd7d6c0a44273ab3e5de947df6d2df28d57cec"
+        "version": "0.33.0",
+        "timestamp": "2026-12-11T11:17:29Z",
+        "hash": "blake3:07967701bf1a636e1e630b5882b4db2cc89e661722b960646fac3074e9e9c8d6"
       },
       "rules": [
         {
@@ -524,9 +533,9 @@
         },
         {
           "id": "RULST-015",
-          "revision": 0,
-          "state": "D",
-          "body": "A superseded Rule MUST NOT be Implemented when each Rule that names it in `supersedes` is Implemented or Abandoned.",
+          "revision": 1,
+          "state": "P",
+          "body": "A superseded Rule MUST NOT be Implemented unless one of its successors is Draft or Published.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
           "supersedes": null
@@ -699,10 +708,10 @@
           "id": "RULST-015/01",
           "rule_ref": "RULST-015",
           "type": "rationale",
-          "content": "An Implemented Rule may stay Implemented while a Rule that supersedes it is Draft or Published, so that publishing a new text need not leave the requirement unenforced. Once every such Rule is Implemented, the old text has nothing left to enforce and is Retired (RULST-010). A Rule that is split into several may stay Implemented until the last of them is Implemented; one that is Abandoned is not waited for.",
+          "content": "An Implemented Rule may stay Implemented while one of its successors (RUL-042) is Draft or Published, so that publishing a new text need not leave the requirement unenforced. Once none of them is, the old text has nothing left to enforce and is Retired (RULST-010). A Rule that is split into several may stay Implemented until the last of them is Implemented. A successor that is Abandoned is not waited for, and one that is Terminated while Published hands the wait on to the Rule that supersedes it.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
-          "revision": 0
+          "revision": 1
         },
         {
           "id": "RULST-015/02",

@@ -1,0 +1,25 @@
+# strspc-pr-approval policy for strspc-rules, read from the PR's base branch.
+#
+# The approving account is the code owner, cnslr-bt-chef, so its approval
+# satisfies the required-codeowner-review ruleset on main (strspc-pr-review#229).
+# That is why this file declares the promotion policy alone and extends no
+# preset: the code owner must never approve any other PR. A PR no policy
+# matches is left alone; everything into develop stays with strspc-pr-review.
+#
+# No release policy: strspc-rules has no release-please. The version bump
+# reaches develop in its own PR, and the promotion, titled
+# 'chore(release): X.Y.Z', is the release.
+version: 1
+# The realm at the caller's release (v1.4.2): bump both together.
+realm: github://SteerSpec/strspc-pr-approval@fcdda2efdec666849c58a8c9a9b74718eee34888/rules
+policies:
+  # develop -> main: the head is develop's tip, the title is chore (a scope
+  # such as chore(release) is fine) and not breaking, and every commit came
+  # from a PR with a standing approval, or one pleberre merged through the
+  # ruleset bypass, as in the SteerSpec preset.
+  - id: promotion
+    kind: promotion
+    rules: [APPROVE-005]
+    match: {head: develop, base: main}
+    options:
+      trusted-mergers: [pleberre]

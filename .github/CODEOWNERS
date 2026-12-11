@@ -5,6 +5,8 @@
 # pull request that touches them needs cnslr-bt-chef's approval, not the
 # auto-approver's.
 /.strspc/config.yaml    @cnslr-bt-chef
+# Decides which pull requests cnslr-bt-chef approves as the code owner.
+/.strspc/pr-approval.yml  @cnslr-bt-chef
 /rules/core/realm.json  @cnslr-bt-chef
 # Maintained by hand: build-schema.py --check only checks their stamp.
 /rules/core/_schema/bootstrap.schema.json  @cnslr-bt-chef

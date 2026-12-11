@@ -23,7 +23,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - uses: SteerSpec/strspc-CLI/.github/actions/setup-strspc@0d91fea9fe6760b2e91a7fe58c99674c00418f2f  # CLI #92
+      - uses: SteerSpec/strspc-CLI/.github/actions/setup-strspc@0aba7d127398f44c39a42eb26dc0109c25ccf35f  # CLI #92
         with:
           version: ${{ vars.STRSPC_CLI_VERSION || 'latest' }}
 
