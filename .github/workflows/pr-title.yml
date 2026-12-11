@@ -35,17 +35,21 @@ jobs:
       - name: Header length
         if: github.event.pull_request.base.ref == 'develop'
         env:
-          LC_ALL: C.UTF-8
           TITLE: ${{ github.event.pull_request.title }}
           NUMBER: ${{ github.event.pull_request.number }}
           MAX: 120
+        # Named, so that it runs with pipefail: a failed conversion fails the step.
+        shell: bash
         run: |
-          header="$TITLE (#$NUMBER)"
-          if [ "${#header}" -gt "$MAX" ]; then
-            suffix=" (#$NUMBER)"
-            msg="The squash commit header would be ${#header} characters; the limit is $MAX."
-            msg="$msg Shorten the title to $((MAX - ${#suffix})) characters or fewer."
+          # commitlint measures a JavaScript string: UTF-16 code units, so a
+          # character outside the basic plane counts as two.
+          suffix=" (#$NUMBER)"
+          bytes=$(printf '%s' "$TITLE$suffix" | iconv -f UTF-8 -t UTF-16LE | wc -c)
+          length=$((bytes / 2))
+          if [ "$length" -gt "$MAX" ]; then
+            msg="The squash commit header would be $length UTF-16 code units; the limit is $MAX."
+            msg="$msg Shorten the title to $((MAX - ${#suffix})) or fewer."
             echo "::error title=PR title too long::$msg"
             exit 1
           fi
-          echo "Squash commit header: ${#header} of $MAX characters."
+          echo "Squash commit header: $length of $MAX UTF-16 code units."
