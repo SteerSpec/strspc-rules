@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.57.1",
-    "timestamp": "2026-12-11T11:17:29Z",
-    "hash": "blake3:fc98a5decb240f5d8f754266901c5dc95e6f49bb985ff3fb86ca6771b750ebf5"
+    "version": "0.57.4",
+    "timestamp": "2026-12-12T09:52:59Z",
+    "hash": "blake3:2e48c83959d79430913e89329cff7d2654e78230837b82b4a4c5cad589048f44"
   },
   "rules": [
     {
@@ -400,9 +400,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.33.0",
-        "timestamp": "2026-12-11T11:17:29Z",
-        "hash": "blake3:07967701bf1a636e1e630b5882b4db2cc89e661722b960646fac3074e9e9c8d6"
+        "version": "0.33.3",
+        "timestamp": "2026-12-12T09:52:59Z",
+        "hash": "blake3:35ecfff526de7891acdf7a2b1fc3261a6ffaaa4a01c523f05a67901add5e861a"
       },
       "rules": [
         {
@@ -602,6 +602,15 @@
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
           "supersedes": "RULST-008"
+        },
+        {
+          "id": "RULST-023",
+          "revision": 0,
+          "state": "D",
+          "body": "A Rule MUST NOT enter Implemented unless the governed code has been checked against it.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-12",
+          "supersedes": null
         }
       ],
       "notes": [
@@ -801,6 +810,24 @@
           "content": "RULST-008 says a Terminated Rule is not in force anymore, which implies that it once was. A Published Rule that is superseded enters Terminated without having been Implemented (RULST-012). Retired and Terminated differ by one thing: whether something is left to remove.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
+          "revision": 0
+        },
+        {
+          "id": "RULST-023/01",
+          "rule_ref": "RULST-023",
+          "type": "rationale",
+          "content": "RULST-009 bars the promotion only when a violation is already known, so a Rule that nobody checked could become Implemented. This Rule requires the check.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-12",
+          "revision": 0
+        },
+        {
+          "id": "RULST-023/02",
+          "rule_ref": "RULST-023",
+          "type": "clarification",
+          "content": "A person or a tool may make the check. How a tool makes it and what it does with an inconclusive result are left to strspc-manager.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-12",
           "revision": 0
         }
       ]
