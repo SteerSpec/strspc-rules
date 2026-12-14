@@ -38,8 +38,8 @@ another sub-entity.
 | `SPCFGCOV` | `SPCFG` | Citation coverage: the entities whose rules a set of files has to cite |
 
 The rules of `STDCWK` and of `SPCFGTRIAGE` are all Draft, so their text may still change. So are `STDREF-016`,
-on how a rule that overrides or supersedes another is mapped, `SPCFGEVAL-006`, which gives the evaluator
-its `triage` object, and `RULST-023`, which requires a check of the code before a rule enters Implemented.
+on how a rule that overrides or supersedes another is mapped, and `SPCFGEVAL-006`, which gives the evaluator
+its `triage` object.
 
 ```text
 rules/core/
@@ -90,6 +90,10 @@ flowchart LR
 
 Five Published rules (`RULST-016` to `RULST-020`) state these moves:
 a rule enters each state only from a state the diagram shows before it.
+
+Two more Published rules guard the move to Implemented. A rule does not enter Implemented while the code is
+known to violate it (`RULST-009`), nor before the code has been checked against it (`RULST-023`).
+A person or a tool may make that check.
 
 A Published rule can also go straight to Terminated once a rule that supersedes it has reached Published.
 `RULST-012` states that transition, and `strspc diff` accepts it.

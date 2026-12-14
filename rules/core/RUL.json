@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.57.4",
-    "timestamp": "2026-12-12T09:52:59Z",
-    "hash": "blake3:2e48c83959d79430913e89329cff7d2654e78230837b82b4a4c5cad589048f44"
+    "version": "0.57.5",
+    "timestamp": "2026-12-14T15:15:06Z",
+    "hash": "blake3:687a4474918f8d99f77fa712ebd3486bc2ea5e1527f2847bcdad8e11e89a4698"
   },
   "rules": [
     {
@@ -400,9 +400,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.33.3",
-        "timestamp": "2026-12-12T09:52:59Z",
-        "hash": "blake3:35ecfff526de7891acdf7a2b1fc3261a6ffaaa4a01c523f05a67901add5e861a"
+        "version": "0.34.0",
+        "timestamp": "2026-12-14T15:15:06Z",
+        "hash": "blake3:66a8dfa913acdeabc4171f10e66ce0fcf568285f9b5963fbe01dcb91c70fdf60"
       },
       "rules": [
         {
@@ -606,7 +606,7 @@
         {
           "id": "RULST-023",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule MUST NOT enter Implemented unless the governed code has been checked against it.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-12",
