@@ -91,6 +91,10 @@ flowchart LR
 Five Published rules (`RULST-016` to `RULST-020`) state these moves:
 a rule enters each state only from a state the diagram shows before it.
 
+Two more Published rules guard the move to Implemented. A rule does not enter Implemented while the code is
+known to violate it (`RULST-009`), nor before the code has been checked against it (`RULST-023`).
+A person or a tool may make that check.
+
 A Published rule can also go straight to Terminated once a rule that supersedes it has reached Published.
 `RULST-012` states that transition, and `strspc diff` accepts it.
 `RULST-020` adds a second case: a Published rule of a Standard Realm can be Terminated with no
