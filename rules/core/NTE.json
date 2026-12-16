@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.65.4",
-    "timestamp": "2026-12-16T09:17:08Z",
-    "hash": "blake3:86d5350385156319af9b85f17d48e0dabfb6dbb75984d3f5add4021f5a184064"
+    "version": "0.65.18",
+    "timestamp": "2026-12-16T11:07:34Z",
+    "hash": "blake3:d6798ece5ca6d3706e001fd162468f52536400f769ede588f5c79ba89bea114f"
   },
   "rules": [
     {
@@ -454,12 +454,30 @@
     },
     {
       "id": "NTE-050",
-      "revision": 0,
+      "revision": 1,
       "state": "D",
-      "body": "A change that adds a Note of a type other than `structured` or changes the content of one MUST leave that content no longer than 800 Unicode code points.",
+      "body": "A Note of a type other than `structured` MUST hold no more than 800 Unicode code points after a change that adds it or changes its content or type.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-16",
       "supersedes": "NTE-024"
+    },
+    {
+      "id": "NTE-051",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note associated with a Rule and of a type other than `applies_to` MUST NOT change what that Rule requires or allows.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "supersedes": "NTE-023"
+    },
+    {
+      "id": "NTE-052",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note IS a change to what its Rule requires or allows when it gives a case an answer other than the one that the words of the body give.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "supersedes": null
     }
   ],
   "notes": [
@@ -683,25 +701,79 @@
       "id": "NTE-050/01",
       "rule_ref": "NTE-050",
       "type": "rationale",
-      "content": "NTE-024 asks for a concise Note, which takes judgment to check. A length can be counted. The Rule is about a change, so a Note written before it is left alone until its content changes.",
+      "content": "NTE-024 asks for a concise Note, which takes judgment to check. A length can be counted. The Rule binds a Note only after a change to it, so a Note written before it is left alone until its content or type changes, and a Note that is `structured` after the change stays outside the limit.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-16",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "NTE-050/02",
       "rule_ref": "NTE-050",
       "type": "counter_example",
-      "content": "A change that adds a rationale of 950 code points does not comply. Nor does one that corrects a word in an existing Note of 950 code points and leaves it at 950.",
+      "content": "A change that adds a rationale of 950 code points does not comply. Nor does one that corrects a word in an existing rationale of 950 code points and leaves it at 950, or one that retypes that rationale as a clarification and leaves its content as it is.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-16",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "NTE-050/03",
       "rule_ref": "NTE-050",
       "type": "example",
-      "content": "A change that retypes an existing Note of 950 code points and leaves its content as it is complies. So does one that shortens it to 780.",
+      "content": "A change that shortens an existing Note of 950 code points to 780 complies. So does a change to the same Entity file that leaves that Note as it is.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 1
+    },
+    {
+      "id": "NTE-051/01",
+      "rule_ref": "NTE-051",
+      "type": "rationale",
+      "content": "NTE-023 forbids a Note to modify its Rule and names no exception. A Note of type `applies_to` limits where its Rule applies (NTE-046), and where a Rule applies is part of what it requires, so that type is set apart here. NTE-052 says what counts as a change.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-051/02",
+      "rule_ref": "NTE-051",
+      "type": "counter_example",
+      "content": "Entity ORD owns Rule ORD-004, \"An order MUST have a customer.\" A clarification on it that reads \"Test orders are exempt.\" does not comply: it allows an order that ORD-004 forbids. One that reads \"The customer MUST be active.\" does not comply either: it forbids an order that ORD-004 allows.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-051/03",
+      "rule_ref": "NTE-051",
+      "type": "example",
+      "content": "A rationale on ORD-004 that reads \"An order with no customer cannot be invoiced.\" complies: ORD-004 requires and allows the same with it and without it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-052/01",
+      "rule_ref": "NTE-052",
+      "type": "rationale",
+      "content": "NTE-051 forbids a Note to change what its Rule requires or allows. This Rule gives the test: the words of the body decide a case, and a Note that decides it the other way is a change.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-052/02",
+      "rule_ref": "NTE-052",
+      "type": "counter_example",
+      "content": "RULST-009 forbids a Rule to enter Implemented while the governed code is known to violate it. A Note on it that asks for enforcement to exist before that promotion is a change: for code that complies and is not yet enforced, the words allow the promotion and the Note does not.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-052/03",
+      "rule_ref": "NTE-052",
+      "type": "example",
+      "content": "RULST-020 lets a Published Rule enter Terminated \"when it is superseded\", and its words do not say whether that is read before or after the change. Note RULST-020/03 says it is read on the result of the change. The words give no single answer for that case, so the Note is not a change.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-16",
       "revision": 0
