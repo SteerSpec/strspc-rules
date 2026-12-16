@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.65.18",
-    "timestamp": "2026-12-16T11:07:34Z",
-    "hash": "blake3:d6798ece5ca6d3706e001fd162468f52536400f769ede588f5c79ba89bea114f"
+    "version": "0.65.20",
+    "timestamp": "2026-12-16T12:04:08Z",
+    "hash": "blake3:4f2b2532af0991c068b438e63cd0b4392a05e8c28ec5a6e7eaf833eade738232"
   },
   "rules": [
     {
@@ -512,10 +512,10 @@
       "id": "NTE-019/01",
       "rule_ref": "NTE-019",
       "type": "rationale",
-      "content": "NTE-009 forbids removing a Note, and NTE-011 keeps Note identifiers sequential. A `reference` Note stays out of the evaluator prompt and out of coverage, and keeps the record of the mapping.",
+      "content": "NTE-009 forbids removing a Note, and NTE-011 keeps Note identifiers sequential. The evaluator does not judge code against a `reference` Note, and coverage does not count it, so the retyped Note ends the mapping and keeps its record.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-01",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "NTE-020/01",
@@ -557,10 +557,10 @@
       "id": "NTE-039/01",
       "rule_ref": "NTE-039",
       "type": "rationale",
-      "content": "Only the consumer that defines a `<format>` can say what a valid payload is. SteerSpec checks the form `<format>:<payload>` and nothing inside the payload, so a new notation needs no change to SteerSpec. A `structured` Note stays out of the evaluator prompt and out of coverage, like a `reference` Note.",
+      "content": "Only the consumer that defines a `<format>` can say what a valid payload is. SteerSpec checks the form `<format>:<payload>` and nothing inside the payload, so a new notation needs no change to SteerSpec. The evaluator does not judge code against a `structured` Note, and coverage does not count it, as for a `reference` Note.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "NTE-040/01",
