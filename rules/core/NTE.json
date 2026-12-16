@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.65.0",
-    "timestamp": "2026-12-03T13:27:37Z",
-    "hash": "blake3:589e1f1ce163adc2c79fa6ed6c6bc7f32d1bf2f811916edfcb763160e3a7f743"
+    "version": "0.65.4",
+    "timestamp": "2026-12-16T09:17:08Z",
+    "hash": "blake3:86d5350385156319af9b85f17d48e0dabfb6dbb75984d3f5add4021f5a184064"
   },
   "rules": [
     {
@@ -451,6 +451,15 @@
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
       "supersedes": null
+    },
+    {
+      "id": "NTE-050",
+      "revision": 0,
+      "state": "D",
+      "body": "A change that adds a Note of a type other than `structured` or changes the content of one MUST leave that content no longer than 800 Unicode code points.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "supersedes": "NTE-024"
     }
   ],
   "notes": [
@@ -668,6 +677,33 @@
       "content": "NTE-031 lists the types a Realm Note takes. The types of a Note on a Rule were listed only in the Entity schema, which is generated from the Rules, with no Rule as the source of the list. This Rule lists the types and does not say what each one is for.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "NTE-050/01",
+      "rule_ref": "NTE-050",
+      "type": "rationale",
+      "content": "NTE-024 asks for a concise Note, which takes judgment to check. A length can be counted. The Rule is about a change, so a Note written before it is left alone until its content changes.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-050/02",
+      "rule_ref": "NTE-050",
+      "type": "counter_example",
+      "content": "A change that adds a rationale of 950 code points does not comply. Nor does one that corrects a word in an existing Note of 950 code points and leaves it at 950.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-050/03",
+      "rule_ref": "NTE-050",
+      "type": "example",
+      "content": "A change that retypes an existing Note of 950 code points and leaves its content as it is complies. So does one that shortens it to 780.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
       "revision": 0
     }
   ]
