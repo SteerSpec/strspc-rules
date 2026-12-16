@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.65.17",
-    "timestamp": "2026-12-16T10:46:44Z",
-    "hash": "blake3:9e844641af2a74f45d1c75eca27c3eda2499ef1df11a739d16a918b2b7b72295"
+    "version": "0.65.18",
+    "timestamp": "2026-12-16T11:07:34Z",
+    "hash": "blake3:d6798ece5ca6d3706e001fd162468f52536400f769ede588f5c79ba89bea114f"
   },
   "rules": [
     {
@@ -701,7 +701,7 @@
       "id": "NTE-050/01",
       "rule_ref": "NTE-050",
       "type": "rationale",
-      "content": "NTE-024 asks for a concise Note, which takes judgment to check. A length can be counted. The Rule binds a Note only after a change to it, so a Note written before it is left alone until its content or type changes.",
+      "content": "NTE-024 asks for a concise Note, which takes judgment to check. A length can be counted. The Rule binds a Note only after a change to it, so a Note written before it is left alone until its content or type changes, and a Note that is `structured` after the change stays outside the limit.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-16",
       "revision": 1
