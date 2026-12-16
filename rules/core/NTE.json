@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.65.20",
-    "timestamp": "2026-12-16T12:04:08Z",
-    "hash": "blake3:4f2b2532af0991c068b438e63cd0b4392a05e8c28ec5a6e7eaf833eade738232"
+    "version": "0.66.0",
+    "timestamp": "2026-12-16T12:15:23Z",
+    "hash": "blake3:38885f26b11bb876f5a7491cea5922b73ea6e05ccb547f6445703693ed8581a4"
   },
   "rules": [
     {
@@ -455,7 +455,7 @@
     {
       "id": "NTE-050",
       "revision": 1,
-      "state": "D",
+      "state": "P",
       "body": "A Note of a type other than `structured` MUST hold no more than 800 Unicode code points after a change that adds it or changes its content or type.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-16",
