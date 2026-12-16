@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.18.10",
-    "timestamp": "2026-12-07T17:44:23Z",
-    "hash": "blake3:f99daa58b961bdcb04b9dd2370919bbc44a2ec223b1a2dc8e6726cc1075e79c0"
+    "version": "0.18.11",
+    "timestamp": "2026-12-16T12:22:04Z",
+    "hash": "blake3:7290acb25a1048821897b5d33d98479276c88fb97848c93e328c27cd8877e1dc"
   },
   "rules": [
     {
@@ -274,9 +274,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.6.8",
-        "timestamp": "2026-12-07T17:44:23Z",
-        "hash": "blake3:4dccd1997cb3b510915b4c1e20a0f045040155fad2230db891ce214cc83b57e7"
+        "version": "0.6.9",
+        "timestamp": "2026-12-16T12:22:04Z",
+        "hash": "blake3:c1ea6bb9284cd86b01fb13e9d6e7fa321889679b8a4c8055a81dde89dc367f4b"
       },
       "rules": [
         {
@@ -404,10 +404,10 @@
           "id": "SPCFGEVAL-002/01",
           "rule_ref": "SPCFGEVAL-002",
           "type": "clarification",
-          "content": "Implemented providers: `claude` (Anthropic API), and `static-only` or `null` (no AI evaluation, structural checks only). `openai` and `ollama` are reserved names: strspc-manager rejects them as not implemented.",
+          "content": "Core does not list the provider names; the tool that reads the Configuration decides which names it accepts. SPCFG-014 says which values of `provider` mean that a Configuration has no evaluator.",
           "added_by": "github:pleberre",
           "added_at": "2026-03-23",
-          "revision": 1
+          "revision": 2
         },
         {
           "id": "SPCFGEVAL-003/01",
