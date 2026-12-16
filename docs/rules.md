@@ -38,8 +38,9 @@ another sub-entity.
 | `SPCFGCOV` | `SPCFG` | Citation coverage: the entities whose rules a set of files has to cite |
 
 The rules of `STDCWK` and of `SPCFGTRIAGE` are all Draft, so their text may still change. So are `STDREF-016`,
-on how a rule that overrides or supersedes another is mapped, and `SPCFGEVAL-006`, which gives the evaluator
-its `triage` object.
+on how a rule that overrides or supersedes another is mapped, `SPCFGEVAL-006`, which gives the evaluator
+its `triage` object, and two rules on Notes: `NTE-051` forbids a Note to change what its rule requires or allows,
+and `NTE-052` says when it does.
 
 ```text
 rules/core/

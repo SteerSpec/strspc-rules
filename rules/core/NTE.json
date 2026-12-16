@@ -6,9 +6,9 @@
     "description": "A supplemental explanation attached to a specific rule, providing clarification, context, or elaboration."
   },
   "rule_set": {
-    "version": "0.65.0",
-    "timestamp": "2026-12-03T13:27:37Z",
-    "hash": "blake3:589e1f1ce163adc2c79fa6ed6c6bc7f32d1bf2f811916edfcb763160e3a7f743"
+    "version": "0.66.0",
+    "timestamp": "2026-12-16T12:15:23Z",
+    "hash": "blake3:38885f26b11bb876f5a7491cea5922b73ea6e05ccb547f6445703693ed8581a4"
   },
   "rules": [
     {
@@ -451,6 +451,33 @@
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
       "supersedes": null
+    },
+    {
+      "id": "NTE-050",
+      "revision": 1,
+      "state": "P",
+      "body": "A Note of a type other than `structured` MUST hold no more than 800 Unicode code points after a change that adds it or changes its content or type.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "supersedes": "NTE-024"
+    },
+    {
+      "id": "NTE-051",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note associated with a Rule and of a type other than `applies_to` MUST NOT change what that Rule requires or allows.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "supersedes": "NTE-023"
+    },
+    {
+      "id": "NTE-052",
+      "revision": 0,
+      "state": "D",
+      "body": "A Note IS a change to what its Rule requires or allows when it gives a case an answer other than the one that the words of the body give.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "supersedes": null
     }
   ],
   "notes": [
@@ -485,10 +512,10 @@
       "id": "NTE-019/01",
       "rule_ref": "NTE-019",
       "type": "rationale",
-      "content": "NTE-009 forbids removing a Note, and NTE-011 keeps Note identifiers sequential. A `reference` Note stays out of the evaluator prompt and out of coverage, and keeps the record of the mapping.",
+      "content": "NTE-009 forbids removing a Note, and NTE-011 keeps Note identifiers sequential. The evaluator does not judge code against a `reference` Note, and coverage does not count it, so the retyped Note ends the mapping and keeps its record.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-01",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "NTE-020/01",
@@ -530,10 +557,10 @@
       "id": "NTE-039/01",
       "rule_ref": "NTE-039",
       "type": "rationale",
-      "content": "Only the consumer that defines a `<format>` can say what a valid payload is. SteerSpec checks the form `<format>:<payload>` and nothing inside the payload, so a new notation needs no change to SteerSpec. A `structured` Note stays out of the evaluator prompt and out of coverage, like a `reference` Note.",
+      "content": "Only the consumer that defines a `<format>` can say what a valid payload is. SteerSpec checks the form `<format>:<payload>` and nothing inside the payload, so a new notation needs no change to SteerSpec. The evaluator does not judge code against a `structured` Note, and coverage does not count it, as for a `reference` Note.",
       "added_by": "github:pleberre",
       "added_at": "2026-11-07",
-      "revision": 0
+      "revision": 1
     },
     {
       "id": "NTE-040/01",
@@ -668,6 +695,87 @@
       "content": "NTE-031 lists the types a Realm Note takes. The types of a Note on a Rule were listed only in the Entity schema, which is generated from the Rules, with no Rule as the source of the list. This Rule lists the types and does not say what each one is for.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-01",
+      "revision": 0
+    },
+    {
+      "id": "NTE-050/01",
+      "rule_ref": "NTE-050",
+      "type": "rationale",
+      "content": "NTE-024 asks for a concise Note, which takes judgment to check. A length can be counted. The Rule binds a Note only after a change to it, so a Note written before it is left alone until its content or type changes, and a Note that is `structured` after the change stays outside the limit.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 1
+    },
+    {
+      "id": "NTE-050/02",
+      "rule_ref": "NTE-050",
+      "type": "counter_example",
+      "content": "A change that adds a rationale of 950 code points does not comply. Nor does one that corrects a word in an existing rationale of 950 code points and leaves it at 950, or one that retypes that rationale as a clarification and leaves its content as it is.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 1
+    },
+    {
+      "id": "NTE-050/03",
+      "rule_ref": "NTE-050",
+      "type": "example",
+      "content": "A change that shortens an existing Note of 950 code points to 780 complies. So does a change to the same Entity file that leaves that Note as it is.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 1
+    },
+    {
+      "id": "NTE-051/01",
+      "rule_ref": "NTE-051",
+      "type": "rationale",
+      "content": "NTE-023 forbids a Note to modify its Rule and names no exception. A Note of type `applies_to` limits where its Rule applies (NTE-046), and where a Rule applies is part of what it requires, so that type is set apart here. NTE-052 says what counts as a change.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-051/02",
+      "rule_ref": "NTE-051",
+      "type": "counter_example",
+      "content": "Entity ORD owns Rule ORD-004, \"An order MUST have a customer.\" A clarification on it that reads \"Test orders are exempt.\" does not comply: it allows an order that ORD-004 forbids. One that reads \"The customer MUST be active.\" does not comply either: it forbids an order that ORD-004 allows.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-051/03",
+      "rule_ref": "NTE-051",
+      "type": "example",
+      "content": "A rationale on ORD-004 that reads \"An order with no customer cannot be invoiced.\" complies: ORD-004 requires and allows the same with it and without it.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-052/01",
+      "rule_ref": "NTE-052",
+      "type": "rationale",
+      "content": "NTE-051 forbids a Note to change what its Rule requires or allows. This Rule gives the test: the words of the body decide a case, and a Note that decides it the other way is a change.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-052/02",
+      "rule_ref": "NTE-052",
+      "type": "counter_example",
+      "content": "RULST-009 forbids a Rule to enter Implemented while the governed code is known to violate it. A Note on it that asks for enforcement to exist before that promotion is a change: for code that complies and is not yet enforced, the words allow the promotion and the Note does not.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
+      "revision": 0
+    },
+    {
+      "id": "NTE-052/03",
+      "rule_ref": "NTE-052",
+      "type": "example",
+      "content": "RULST-020 lets a Published Rule enter Terminated \"when it is superseded\", and its words do not say whether that is read before or after the change. Note RULST-020/03 says it is read on the result of the change. The words give no single answer for that case, so the Note is not a change.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-16",
       "revision": 0
     }
   ]
