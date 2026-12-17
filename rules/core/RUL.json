@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.57.8",
-    "timestamp": "2026-12-17T08:13:00Z",
-    "hash": "blake3:495a5c4586694ff85717518bf8347b7d1aad15954edd4d1d844a83cfed646b63"
+    "version": "0.57.12",
+    "timestamp": "2026-12-17T17:28:50Z",
+    "hash": "blake3:22f940064a452bae8f52ced2c3a84f58ee7dcd72845b7337b967b082fb718154"
   },
   "rules": [
     {
@@ -387,6 +387,15 @@
       "body": "A Rule IS a successor of another Rule when it names that Rule in `supersedes`, directly or through other Rules.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-11",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-043",
+      "revision": 0,
+      "state": "D",
+      "body": "An `overrides` declaration on a Rule that is not Abandoned, Retired or Terminated MUST use the qualified form `<realm-id>:<EUID>-NNN` when it names a Rule outside the declaring Entity's Realm tree.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-17",
       "supersedes": null
     }
   ],
@@ -1192,6 +1201,33 @@
       "content": "Entity A owns an Implemented Rule R. Entity B inherits A, and B's Implemented Rule S overrides R. A publishes R2, which supersedes R: the `overrides` of S does not apply to R2 (RUL-041), so R2 is in B's effective rule set beside S. B's Rule S2 supersedes S and declares `overrides` naming R2, with an acknowledgement of its own (RUL-022). Once S2 is Published it replaces R2, and S goes on replacing R until S or R is Retired.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-03",
+      "revision": 0
+    },
+    {
+      "id": "RUL-043/01",
+      "rule_ref": "RUL-043",
+      "type": "rationale",
+      "content": "ENT-007 states the form of an `inherits` reference and NTE-007 that of a reference in a Note of type `supersedes`, `extends` or `related`. No Rule stated it for `overrides`: only the pattern of the entity schema did, and it accepts both forms everywhere. With this Rule, an identifier without a realm id names a Rule of the Realm tree of the declaring Entity, where Entity Unique Identifiers are unique (RLM-013).",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-17",
+      "revision": 0
+    },
+    {
+      "id": "RUL-043/02",
+      "rule_ref": "RUL-043",
+      "type": "example",
+      "content": "Entity ORD of Realm `com.example.shop` inherits Entity BASE of the dependency `com.example.base`. A Rule of ORD that overrides the first Rule of BASE declares `com.example.base:BASE-001`. Entity PAY, of a sub-realm of `com.example.shop`, inherits ORD: a Rule of PAY that overrides the second Rule of ORD may declare `ORD-002`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-17",
+      "revision": 0
+    },
+    {
+      "id": "RUL-043/03",
+      "rule_ref": "RUL-043",
+      "type": "counter_example",
+      "content": "Entity ORD of Realm `com.example.shop` inherits Entity BASE of the dependency `com.example.base`. A Rule of ORD declares `BASE-001` to override the first Rule of BASE. That Rule is outside the Realm tree of `com.example.shop`, so the declaration needs the form `com.example.base:BASE-001`.",
+      "added_by": "github:pleberre",
+      "added_at": "2026-12-17",
       "revision": 0
     }
   ]
