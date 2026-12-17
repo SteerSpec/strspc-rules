@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.57.7",
-    "timestamp": "2026-12-16T12:22:04Z",
-    "hash": "blake3:604902c201729b0f712bcbc992d61e25db107b5329f5b067bd7c6dccff3cc9fa"
+    "version": "0.57.8",
+    "timestamp": "2026-12-17T08:13:00Z",
+    "hash": "blake3:495a5c4586694ff85717518bf8347b7d1aad15954edd4d1d844a83cfed646b63"
   },
   "rules": [
     {
@@ -400,9 +400,9 @@
         "parent": "RUL"
       },
       "rule_set": {
-        "version": "0.34.2",
-        "timestamp": "2026-12-16T12:22:04Z",
-        "hash": "blake3:8da7ebff6338526fc8bd7bb3a629ba225c5b133c8306bbca185610f09869aced"
+        "version": "0.34.3",
+        "timestamp": "2026-12-17T08:13:00Z",
+        "hash": "blake3:2e2a000bc65738c0707d0428d02a528983c6c96573da010f20b92b4c053082e1"
       },
       "rules": [
         {
@@ -753,10 +753,10 @@
           "id": "RULST-018/01",
           "rule_ref": "RULST-018",
           "type": "rationale",
-          "content": "A Rule passes through Published first, so making its text final and recording that the code complies (RULST-009, RULST-023) are two steps. A Retired or Terminated Rule cannot be made Implemented again: a new Rule is added instead.",
+          "content": "A Rule passes through Published first, so making its text final and checking the governed code against it (RULST-009, RULST-023) are two steps. A Retired or Terminated Rule cannot be made Implemented again: a new Rule is added instead.",
           "added_by": "github:pleberre",
           "added_at": "2026-11-30",
-          "revision": 2
+          "revision": 3
         },
         {
           "id": "RULST-019/01",
