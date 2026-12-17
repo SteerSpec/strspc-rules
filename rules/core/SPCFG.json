@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.18.11",
-    "timestamp": "2026-12-16T12:22:04Z",
-    "hash": "blake3:7290acb25a1048821897b5d33d98479276c88fb97848c93e328c27cd8877e1dc"
+    "version": "0.18.15",
+    "timestamp": "2026-12-17T07:50:42Z",
+    "hash": "blake3:b3ea5163945e02e7a51109a8cd3525cfe527941ff5bb72514322b31d9ef3ce6e"
   },
   "rules": [
     {
@@ -482,9 +482,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.6.0",
-        "timestamp": "2026-12-07T16:53:27Z",
-        "hash": "blake3:420366b00050b32b5a81d087a2861c6b46fd886f3fc598e0ae5e75f313aa32f0"
+        "version": "0.7.0",
+        "timestamp": "2026-12-17T07:50:42Z",
+        "hash": "blake3:3ea0dba4a115f62dcfffe5922511590fc05dc08e76b6821233e6909695aa9515"
       },
       "rules": [
         {
@@ -521,6 +521,15 @@
           "body": "A Configuration whose `fail_on` names a state MUST have an evaluator.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
+          "supersedes": null
+        },
+        {
+          "id": "SPCFGFAIL-005",
+          "revision": 0,
+          "state": "P",
+          "body": "A Rule whose enforced state `fail_on` names MUST be treated as violated when a run that would have sent it to the evaluator stops before doing so.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-17",
           "supersedes": null
         }
       ],
@@ -559,6 +568,24 @@
           "content": "A Configuration with `fail_on: [I]` and `provider: null` does not comply. It complies with `provider: claude`, or with no `fail_on`.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-01",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGFAIL-005/01",
+          "rule_ref": "SPCFGFAIL-005",
+          "type": "rationale",
+          "content": "SPCFGFAIL-003 covers a Rule that is sent to the evaluator and gets no result. A run that is cancelled or that passes a time limit can stop before a Rule is sent at all. That Rule would otherwise pass unjudged, and the configuration would read as strict and block nothing. A Rule that the run would not have sent is not a case of this Rule.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-17",
+          "revision": 0
+        },
+        {
+          "id": "SPCFGFAIL-005/02",
+          "rule_ref": "SPCFGFAIL-005",
+          "type": "example",
+          "content": "A CI job reaches its time limit when a run has sent 12 of the 40 Rules it would send. Each of the other 28 whose enforced state `fail_on` names is treated as violated. A Rule in a state that `evaluate_on` leaves out, a Rule of a Standard Realm and a Rule whose verdict the run already holds are not: the run would not have sent them.",
+          "added_by": "github:pleberre",
+          "added_at": "2026-12-17",
           "revision": 0
         }
       ]
