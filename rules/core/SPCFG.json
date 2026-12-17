@@ -6,9 +6,9 @@
     "description": "The consumer-side configuration that declares which rules a project subscribes to and how they are enforced."
   },
   "rule_set": {
-    "version": "0.18.14",
-    "timestamp": "2026-12-17T07:39:34Z",
-    "hash": "blake3:aee4a7fbef171789454b323f87da85db5da0450d254fd77b64c41d0adf5681d8"
+    "version": "0.18.15",
+    "timestamp": "2026-12-17T07:50:42Z",
+    "hash": "blake3:b3ea5163945e02e7a51109a8cd3525cfe527941ff5bb72514322b31d9ef3ce6e"
   },
   "rules": [
     {
@@ -482,9 +482,9 @@
         "parent": "SPCFG"
       },
       "rule_set": {
-        "version": "0.6.3",
-        "timestamp": "2026-12-17T07:39:34Z",
-        "hash": "blake3:2085aad7758c0d219f4b74f8f7714f306b52492773e0063a63761d729411cc85"
+        "version": "0.7.0",
+        "timestamp": "2026-12-17T07:50:42Z",
+        "hash": "blake3:3ea0dba4a115f62dcfffe5922511590fc05dc08e76b6821233e6909695aa9515"
       },
       "rules": [
         {
@@ -526,7 +526,7 @@
         {
           "id": "SPCFGFAIL-005",
           "revision": 0,
-          "state": "D",
+          "state": "P",
           "body": "A Rule whose enforced state `fail_on` names MUST be treated as violated when a run that would have sent it to the evaluator stops before doing so.",
           "added_by": "github:pleberre",
           "added_at": "2026-12-17",
