@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.58.3",
-    "timestamp": "2027-01-02T09:42:31Z",
-    "hash": "blake3:05a362ea13b977b72185815ef1d90b30e775350caff15398672f0884121ad6f6"
+    "version": "0.59.0",
+    "timestamp": "2027-01-02T10:17:35Z",
+    "hash": "blake3:c819a8377fa471967efde82f651da1c065bb4f0430e3cb32bc16b66793e4a3b4"
   },
   "rules": [
     {
@@ -401,7 +401,7 @@
     {
       "id": "RUL-044",
       "revision": 0,
-      "state": "D",
+      "state": "P",
       "body": "The Rule that the qualified form `<realm-id>:<EUID>-NNN` names IS the Rule with the identifier `<EUID>-NNN` in the Realm tree of the Realm `<realm-id>`.",
       "added_by": "github:pleberre",
       "added_at": "2027-01-02",
