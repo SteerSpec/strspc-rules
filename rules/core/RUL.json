@@ -6,9 +6,9 @@
     "description": "A single-phrase behavioral constraint or property definition attached to an entity."
   },
   "rule_set": {
-    "version": "0.58.0",
-    "timestamp": "2026-12-17T17:34:46Z",
-    "hash": "blake3:e592085df2c09aeb3b2e0f87a92b7883a9a1a2fa4026cd02341846092278e4f2"
+    "version": "0.59.0",
+    "timestamp": "2027-01-02T10:17:35Z",
+    "hash": "blake3:c819a8377fa471967efde82f651da1c065bb4f0430e3cb32bc16b66793e4a3b4"
   },
   "rules": [
     {
@@ -396,6 +396,15 @@
       "body": "An `overrides` declaration on a Rule that is not Abandoned, Retired or Terminated MUST use the qualified form `<realm-id>:<EUID>-NNN` when it names a Rule outside the declaring Entity's Realm tree.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-17",
+      "supersedes": null
+    },
+    {
+      "id": "RUL-044",
+      "revision": 0,
+      "state": "P",
+      "body": "The Rule that the qualified form `<realm-id>:<EUID>-NNN` names IS the Rule with the identifier `<EUID>-NNN` in the Realm tree of the Realm `<realm-id>`.",
+      "added_by": "github:pleberre",
+      "added_at": "2027-01-02",
       "supersedes": null
     }
   ],
@@ -1228,6 +1237,24 @@
       "content": "Entity ORD of Realm `com.example.shop` inherits Entity BASE of the dependency `com.example.base`. A Rule of ORD declares `BASE-001` to override the first Rule of BASE. That Rule is outside the Realm tree of `com.example.shop`, so the declaration needs the form `com.example.base:BASE-001`.",
       "added_by": "github:pleberre",
       "added_at": "2026-12-17",
+      "revision": 0
+    },
+    {
+      "id": "RUL-044/01",
+      "rule_ref": "RUL-044",
+      "type": "rationale",
+      "content": "Entity Unique Identifiers are unique across a Realm tree (RLM-013), so `<EUID>-NNN` picks one Rule in the tree and the realm id only picks the tree. Without this Rule, a tool that compares references as text reads `com.example:ACCT-005` and `com.example.auth:ACCT-005` as two Rules.",
+      "added_by": "github:pleberre",
+      "added_at": "2027-01-02",
+      "revision": 0
+    },
+    {
+      "id": "RUL-044/02",
+      "rule_ref": "RUL-044",
+      "type": "example",
+      "content": "Entity ACCT is in `com.example.auth`, a sub-realm of `com.example`. `com.example:ACCT-005` and `com.example.auth:ACCT-005` name the same Rule. So does `com.example.billing:ACCT-005`, written with the id of another sub-realm of the same tree.",
+      "added_by": "github:pleberre",
+      "added_at": "2027-01-02",
       "revision": 0
     }
   ]
